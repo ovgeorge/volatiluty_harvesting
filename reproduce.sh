@@ -20,5 +20,6 @@ else cp ../runs/tables/sim_sched_terminal.parquet ../runs/tables/.stored_termina
 [ "$MODE" = full ] || { ./py ../runs/scripts/merge_quick_terminal.py; }
 ./py ../runs/scripts/s09_terms.py                          # fees, donations, re-peg loss, open loss: chain and simulator
 ./py ../runs/scripts/s14_variance_ratio.py > /dev/null    # variance ratios of the price series
+./py ../runs/scripts/s15_autumn_2026_legacy.py > /dev/null   # legacy pools through autumn 2026 (section 3.3)
 ./py ../docs/make_figures.py
 echo "done: tables in runs/tables, figures in docs"
