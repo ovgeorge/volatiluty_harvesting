@@ -1,3 +1,7 @@
+> Header added later; the text below is unedited. This is the instruction given in December 2026 to an independent adversarial reviewer (another model, Codex gpt-6.1-sol) for the earlier write-up in `report/`; "the owner" is the project owner, and the paths it names are in the reviewer's working copy, not in this repository.
+> Its review (`codex-gpt-6.1-sol-adversarial-review.md`) led to section 4 of the top-level `README.md`. Shorthand (M1 to M5, P0 to P5, HODL = the 50/50 hold) is explained in the "How to read this document" block of `runs/README.md`.
+> `README.md` is current; where this file and `README.md` differ, follow `README.md`.
+
 You are an adversarial reviewer. Your job is to find what is wrong, not to confirm. Work read-only in this folder (/home/george/tmp/minisim-gain-attribution). You may run read-only analysis (python via `uv run --no-project --with numpy --with pandas --with pyarrow python`) on the stored tables, and you may write scratch files only under /tmp. Do not modify anything in this folder or in /home/george/datasets.
 
 ## What was asked

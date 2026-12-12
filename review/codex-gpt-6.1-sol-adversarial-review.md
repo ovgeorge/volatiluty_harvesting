@@ -1,3 +1,7 @@
+> Header added later; the text below is unedited. This is the output of the independent adversarial review (by another model, Codex gpt-6.1-sol) of the earlier write-up in `report/`, in December 2026; "points" are 100 x log growth, HODL is the 50/50 hold, M1 to M5 and P0 to P5 are explained in `runs/README.md` ("How to read this document").
+> It found that P0 minus the mean of P1 does not measure mean reversion, that the plain shuffle gives the opposite sign, and that donations are not additive; section 4 and section 3.2 of the top-level `README.md` are the outcome, and the earlier write-up lists what it changed.
+> `README.md` is current; some points here were fixed later (the vacuous test assertions, the 2-standard-error cutoff), so read this file as history.
+
 The draft does not establish a three-way economic attribution. It establishes contrasts between selected counterfactual paths, plus an unexplained on-chain residual.
 
 Below, “points” means 100 × natural-log growth, matching the report’s convention. I made no file changes.

@@ -1,5 +1,26 @@
 # Where the gains of the six YB BTC Curve pools come from: minisim contrasts and on-chain comparison
 
+> **Notice: this is an earlier write-up, kept as a historical record. It is superseded by the top-level `README.md`, which is current.** It was written on 10 December 2026, before the accounting split and the parameter-schedule runs of README.md existed, and its text is unchanged apart from this notice. It uses the project's earlier shorthand: M1 is virtual price growth, M2 fee counter growth (`xcp_profit`), M3 marked gain, M4 LP against the 50/50 hold (written HODL here), M5 LP against rebalancing rules; P0 is the real path, P1 random signs, P2 plain shuffle; "legacy (v21)" and "May 2026 (v3)" are the two pool generations; the full vocabulary table is in the "How to read this document" block of `runs/README.md`. Numbers are points (100 x natural-log growth per LP share) unless a column says otherwise.
+>
+> The PDF next to this file (`minisim-yb-btc-pools-gain-attribution.pdf`) is the same earlier version and has not been regenerated.
+>
+> Statements below that README.md now contradicts or refines:
+>
+> | Statement in this report | What README.md says now | README.md section |
+> |---|---|---|
+> | Answer 2 and "Reading for legacy WBTC": the contrasts P0 - P1 (-7.5) and P0 - P2 (+7.0), explained by the net move and lost volatility clustering | The same two numbers, but the mechanism is identified: 5.8 of 7.5 and 6.8 of 7.0 points are the open loss still carried at the end date. The test measures where the pool stood when the clock stopped, so neither contrast measures mean reversion | 4 (with 3.3) |
+> | Answer 4 and "On chain against simulator": chain minus donations received minus a simulator without donations; residuals of +9.0 to -8.7 | The simulator is now run with the real donations of each day and the real parameter changes, and chain and simulator are compared term by term (fees, re-peg loss, virtual price growth, open loss). Fees and virtual price end within 0.3 to 1.6 points, except the legacy tBTC fees (3.2 short). Subtracting donations is not valid because donations change the pool's behaviour | 3.1, 3.2 |
+> | Method: May 2026 runs are fixed flat-fee policies over the whole window; "minisim has no parameter schedule" | A second patch gives the simulator a parameter schedule, so the May 2026 pools are replayed with their real fee, profit-share and step-cap changes (four periods, three changes) | 2, 3.2 (record: `runs/sched_README.md`) |
+> | Method: "No donations in the base runs"; donations are an accounting adjustment | "Simulator" in README.md means the run with real daily donations; "simulator, no donations" is a separate run | 2, 3.2 |
+> | Answer 5 and the Ceiling test: RV/8 as a ceiling on the expected marked gain; M1 above RV/8 in 132 of 180 cell means (plain cell means, no cutoff; `sim/validation/README.md` gives 128 of 180 using a 2-standard-error rule) | The ceiling of RV/8 holds for constant product only. For a concentrated pool the yardstick is depth-weighted RV/8, and virtual price growth can exceed RV/8 without any harvesting | 3.4, 5 |
+> | Driving price: "the stored runs do not separate observation noise from basis moves" | The wrapper series has extra 12-second variance that is transient (its variance ratios at one hour and longer are well below those of BTC/USD; table `runs/tables/variance_ratio.csv`); against BTC/USD fees cover the depth-weighted loss to arbitrage within -0.7 to +1.3 points, against the wrapper series they fall 1 to 5 points short. Whether the wiggles are tradable is open | 3.4, 5 |
+> | Table: "64 seeds" for P1 and P2 | Correct for P1 and P2. Block shuffle (P3) and block sign flip (P4) used 16 seeds and time reversal (P5) is a single deterministic run; the roll windows used 32 | 4 |
+> | "The windows end in the middle of the 4 to 5 December fall" and the single-window comparisons | The dependence on the end date is quantified: the legacy WBTC pool was 7.5 points ahead of the 50/50 hold on 1 November 2026 and 12.2 behind on 5 December | 3.3 |
+> | "Assertions still to be fixed" (three test assertions ended in `or True`; "what the review changed" table) | Fixed later; the suite now has 84 tests, each first shown to fail against a deliberately broken build | 6 |
+> | Legacy tBTC: mechanism "not decomposed" | Explained for the most part: after LPs withdrew nine tenths of the pool in early November 2026 its turnover per share was almost four times that of its siblings, which paid for 604 small re-pegs. Who supplied the volume is open. | 3.3, 5 |
+>
+> Wording of this report that a newcomer may not follow: "the owner" is the project owner (the person who commissioned the study); "the review" and "Codex (gpt-6.1-sol)" are an independent adversarial review by another model (`review/`); "life" is a pool's window from first liquidity to 5 December 2026 08:48 UTC; "Regime 4" is the fourth parameter period of a May 2026 pool, from 21 November 2026.
+
 10 December 2026. Revised after an adversarial review by Codex (gpt-6.1-sol); the review is in `review/codex-gpt-6.1-sol-adversarial-review.md` and its effect on this report is listed at the end.
 
 ## Question

@@ -1,3 +1,7 @@
+> Header added later; the text below is unedited. This is the theory note supplied by the project owner at the start of the work (pasted with the request), proposing the ceiling, shuffle and one-path tests that sections 4 and 5 of the top-level `README.md` discuss; HODL is the 50/50 hold.
+> It uses depth 1 + 2A for the concentration c; the value measured against real swaps is 1 + A (README.md sections 1 and 6), so read every c = 1 + 2A below as 1 + A.
+> `README.md` is current; where this note and `README.md` differ, follow `README.md`.
+
 (Owner's note, pasted with the request.)
 
 Terms: V pool value; HODL holding the initial 50/50 basket; r_i step log return, r_H net log return over the holding period; RV = sum r_i^2 (sigma^2 per unit time); f fee rate; U uninformed volume, u = U/(V*H); kappa fee recapture (share of arbitrage loss that arbitrage fees pay back); s price scale, z = ln(price/s); c concentration (depth at the scale relative to xy=k; c = 1 Uniswap, c = 1 + 2A for a 2-coin stableswap core); a repeg step; VR_hold = E[r_H^2]/RV; VR_scale the same ratio with moves measured from the scale; slip repeg slippage in units of RV; phi reserved_profit_fraction; d donation_rate.

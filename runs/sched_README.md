@@ -1,12 +1,43 @@
 # Parameter-schedule runs: one run per pool that carries pool state through the parameter changes
 
-Derived data only; nothing written to `~/datasets`, nothing downloaded. No thresholds or pass/fail gates: counts and differences are reported as found.
+## How to read this document
+
+**What it is.** The record of the parameter-schedule runs: one simulator run per pool over the pool's whole life, in which the simulator changes its fee, profit share, re-peg step cap and donation rate on the dates the real pool changed them, carrying the pool's state across each change. It was written around 10 December 2026. These are the runs that README.md calls "the simulator" (README.md section 2, with the results in sections 3.1 to 3.4 and the tests in section 6). The older sweep in `runs/README.md` instead holds one parameter set fixed for the whole window.
+
+**Units and signs.** Results are natural-log growth per LP share over the window. Columns named `lnM1` to `lnM5_*` are plain log fractions (multiply by 100 for points); columns ending `_u` are the same divided by RV/8 of the driving price (RV is the sum of squared 12-second log returns). Gains are positive and losses negative. `fee_now`, `lpf_now`, `step_now` and `boost_annual_now` are the parameters in force at that row: fee as a fraction (0.0146 is 146 basis points), profit share, step cap, and donation rate as annual log growth.
+
+**Price series.** Each pool is run on two driving prices: `wrapper` (the pool's wrapper token priced in crvUSD) and `btc_usd` (BTC/USD). README.md uses BTC/USD unless it says otherwise.
+
+| Shorthand here | README.md's words |
+|---|---|
+| M1 | virtual price growth. Caution: in section 2 (tests) M1 to M10 are the names of the broken-build mutants, not these measures |
+| M2 | fee counter growth (`xcp_profit`) |
+| M3 | marked gain (pool value at the outside price relative to a fee-less constant-product position) |
+| M4 | LP against the 50/50 hold |
+| M5 | LP against rebalancing rules (`best` is the rule that does best on that path) |
+| HODL | the 50/50 hold (starting basket half crvUSD, half BTC by value, never rebalanced); kept only in column and code names |
+| P0, P1 | the real price path, and random signs (every 12-second return keeps its size and gets a random sign; 64 seeds). No other path types are run here |
+| v21, v3 | legacy pools (Twocrypto v2.1, A = 9) and May 2026 pools (Twocrypto v3, A = 5); `May26` means the May 2026 pools |
+| L | parameter set of the legacy pools (profit share 0.5, no cap on the re-peg step) |
+| R1 to R4 | the four periods of the May 2026 pools (four periods, three changes: 17 Aug, 7 Sep, 21 Nov 2026) |
+| S | the parameter set of a May 2026 scheduled run: R1 at the start, then the changes of R2, R3, R4 on the real dates |
+| life | the pool's window from first liquidity to 5 Dec 2026 08:48 UTC |
+| b0 | no donations |
+| donflat | donations at one constant annual rate over the whole life (the life's total donation growth spread evenly); the stored `don` configuration of `runs/README.md` is the same |
+| dondaily | donations at the real rate of each UTC day. This is the configuration README.md calls "the simulator" |
+| cid | configuration id, `A|<fee>|<parameter set>|<donations>`: the pool's own curve, the fee variant (`nat` the pool's native fee schedule, `real` the realised flat fee), the parameter set, and the donation variant |
+| `_u` suffix | in units of RV/8 |
+| lpf | `lp_profit_fraction`: the share of profit a re-peg must leave in the pool |
+| boost, `boost_rate` | the simulator's name for the donation rate (annual log growth of pool value) |
+| mutant | a deliberately broken copy of the simulator used to confirm that a test can fail |
+
+Derived data only; no primary data was downloaded or written for these runs (primary data is not part of this repository). No thresholds or pass/fail gates: counts and differences are reported as found.
 
 ## 1. Simulator patch `sim/sched-minisim` (diff: `sim/patches/0002-parameter-schedule.patch`, against `sim/patched-minisim`)
 New optional per-configuration key `"schedule": [{"t": <unix s>, "fee": {fee model json}, "lp_profit_fraction": x, "adjustment_step": y, "boost_rate": r}, ...]`, entries ascending in `t` (descending input throws), every field optional. An entry is applied at the first data step with `d.t >= t`, before that step's arbitrage trade (entries with `t` before the first row apply at row 0; several due entries apply in order). `fee` replaces the fee model (with its own `boost_rate`); `boost_rate` (annual) alone calls the new `Fee::setBoostRate` on the current model (`(double)annual/(86400*365)`, the same double division as the JSON constructors). Balances, price_scale, xcp_profit, oracle and the `not_adjusted` flag are untouched. Output: for configurations with a `schedule` key four columns are appended after `ln_boost`: `fee_now` (fee at the current balance), `lpf_now`, `step_now`, `boost_annual_now` (local boost rate x 86400 x 365, includes `boost_mul`); configurations without the key produce byte-identical files to `sim/patched-minisim`. Build: `cd sim/sched-minisim && make minisim` (binary sha256 `153f89688f45...`, `runs/logs/sched_sweep_meta_shard*.json`). Always `--threads 1`.
 
 ## 2. Tests: `sim/harness/tests/test_schedule.py` (`cd sim && ./py -m pytest harness/tests/test_schedule.py`; 53 passed, `logs/sched_tests_pytest.txt`)
-The binary under test can be swapped with `MINISIM_SCHED_BIN`; each test was run against deliberately broken builds (mutants of `sim/sched-minisim`, built outside the project in the session scratch area, `logs/sched_tests_break_checks.txt`). Tolerances are derived in the test file (JSON output is `%.19Lg`, relative print rounding 5e-19; long-double eps 1.08e-19); everything else is exact equality.
+The binary under test can be swapped with `MINISIM_SCHED_BIN`; each test was run against deliberately broken builds (mutants of `sim/sched-minisim`, built in a temporary directory outside the repository, not stored, `logs/sched_tests_break_checks.txt`). Tolerances are derived in the test file (JSON output is `%.19Lg`, relative print rounding 5e-19; long-double eps 1.08e-19); everything else is exact equality.
 
 | test | what it checks | mutant that made it fail |
 |---|---|---|
@@ -24,17 +55,17 @@ Mutants run: M1 parameter columns always written; M2 `setBoostRate` without `/ye
 Units (`scripts/s10_sched_units.py` writes `units_sched/sched__<pool>.json`, `tables/sched_unit_configs.csv`, `sched_regime_fees.csv`, `sched_daily_donation_rates.csv`). Window = `life` of the pool (same start/end slots as `units/life__<pool>.json`); drivers: wrapper/crvUSD of the pool's wrapper and btc_usd; arms P0 and P1 seeds 0..63 (harness `paths.py`, base seed 20261210, same seed scheme as `sweep.py`); curve = pool A (9 legacy, 5 May26). `cid = A|<fee>|<parameter set>|<donation>`:
 * May26 pools (6 configurations, parameter set `S`): schedule entries at the four on-chain regime start timestamps (R1 = first liquidity; the R1 entry repeats the base), each carrying lp_profit_fraction and step cap of the regime (R1 0.3010101009/0.005, R2 0.36/0.005, R3 0.30/0.006, R4 0.4875 wbtc, tbtc and 0.45 cbbtc/0.006). Fee `nat`: R1 std_fee 146/170 bp gamma 0.0542, R2 std_fee 128/328 bp gamma 0.03, R3 flat 130 bp, R4 flat realized volume-weighted fee of the regime; fee `real`: realized fee of each regime, flat (`common.realized_fee` over the `reg<k>__<pool>` window of `windows.csv`; values in `tables/sched_regime_fees.csv`, e.g. wbtc 152.98, 225.54, 129.9999, 61.11 bp).
 * Legacy pools (3 configurations, parameter set `L`): lp_profit_fraction 0.5, no step cap (1e9), fee `real` = the stored realized fee of the window (0.009999991046522626 for wbtc_v21, 99.99991 bp, not exactly 100 bp; see reproduction below).
-* Donation variants: `b0`; `donflat` (annual rate = life donation log growth / years, same number as the stored `don` arm); `dondaily` (a `boost_rate` entry at every UTC midnight, annual rate = that day's donation log growth / (covered seconds / YEAR_S); donations of an interval t0 < ts <= t1 as `donation_log_growth`; days without donations get 0). The first and last day are partial: their rate divides by the seconds actually covered (86400 would lose part of the total). Because replacing the fee model also replaces its boost, every regime fee entry of a `dondaily` configuration carries the day's rate in force. The entry at midnight is applied at the first 12 s step with t >= midnight, so each rate acts from up to 12 s later than the calendar day (the interval ending at that step still carries the previous rate).
+* Donation variants (**Later finding, README.md sections 3.1 and 3.2:** donations are not additive, so the `b0` row is not the `dondaily` row minus the donations; the two differ in how often the pool re-pegs and how much it earns in fees): `b0`; `donflat` (annual rate = life donation log growth / years, same number as the stored `don` arm); `dondaily` (a `boost_rate` entry at every UTC midnight, annual rate = that day's donation log growth / (covered seconds / YEAR_S); donations of an interval t0 < ts <= t1 as `donation_log_growth`; days without donations get 0). The first and last day are partial: their rate divides by the seconds actually covered (86400 would lose part of the total). Because replacing the fee model also replaces its boost, every regime fee entry of a `dondaily` configuration carries the day's rate in force. The entry at midnight is applied at the first 12 s step with t >= midnight, so each rate acts from up to 12 s later than the calendar day (the interval ending at that step still carries the previous rate).
 * 6 pools x 2 drivers x 65 tasks = 780 tasks (390 P0/P1 per driver, `s11_sched_sweep.py`, one task = all configurations of the unit on one path), 3510 terminal rows (legacy 3 cfg x 390, May26 6 cfg x 390 tasks per driver).
 
 Commands (from `sim/`):
 ```
 ./py ../runs/scripts/s10_sched_units.py
-python3 ../runs/scripts/launch_sched.py                  # 19 blades a2..a10,b1..b10, tmux mgain-sched-<k>, logs/receipts runs/logs/sched.<k>.log/.done, claims runs/out_sched/<unit>/claims
+python3 ../runs/scripts/launch_sched.py                  # 19 cluster machines (a2..a10, b1..b10) sharing one disk, tmux session mgain-sched-<k> on each, logs/receipts runs/logs/sched.<k>.log/.done, claims runs/out_sched/<unit>/claims
 ./py ../runs/scripts/s12_sched_collect.py
 ./py ../runs/scripts/s13_sched_repro_check.py wbtc_v21 wrapper
 ```
-Blades loaded 0 to 39 (1-minute load average) at launch; all 19 shards finished with exit code 0 (`logs/sched.*.done`), each task took 12-34 s. The 780 tasks were claimed by shards as 52 49 41 40 36 41 41 55 39 49 47 45 38 33 38 38 34 34 30 (a2..b10 order, `grep 'done sched' logs/sched.<k>.log`). Raw outputs `out_sched/<unit>/parts` (179 MB).
+The cluster machines had a one-minute load average of 0 to 39 at launch; all 19 shards finished with exit code 0 (`logs/sched.*.done`), each task took 12-34 s. The 780 tasks were claimed by shards as 52 49 41 40 36 41 41 55 39 49 47 45 38 33 38 38 34 34 30 (a2..b10 order, `grep 'done sched' logs/sched.<k>.log`). Raw outputs `out_sched/<unit>/parts` (179 MB).
 
 Result: 780 of 780 tasks done, 0 crashed configurations, 0 `ALL_FAILED` rows, failure table `tables/sim_sched_failures.csv` is empty. Non-finite values in the terminal table: only `c_local`, `c_bar`, `ref_c_kappa_window(_u)` for the legacy A = 9 rows (the harness depth table has no A = 9; also NaN in `sim_terminal_life.parquet`), 1170 rows each; nothing else.
 
@@ -46,12 +77,12 @@ Checks of the runs themselves (`tables/sched_checks_*.csv`): parameters in force
 Compared all 86 numeric terminal columns (lnM1..lnM5, turnover, mean_fee, counts, reference estimates, `_u` columns, benchmarks) with `sim_terminal_life.parquet`:
 * stored configuration run with `sim/sched-minisim`: difference exactly 0 in every column; the same with `sim/patched-minisim`: exactly 0.
 * `A|real|L|donflat` of the scheduled units (no schedule): exactly 0.
-* The stored fee is 0.009999991046522626, not 0.01. With a flat 100 bp exactly (what the brief called legacy real fee) the run is different: lnM1 +1.703e-9, lnM2 +4.451e-8, lnM3/lnM4/lnM5_* about -7.39e-11, turnover -1.539e-5, n_trades +9, max_trade_notional -0.794; so the sweep uses the stored realized fee to stay on the stored row.
+* The stored fee is 0.009999991046522626, not 0.01. With a flat 100 bp exactly (what an earlier plan had called the legacy realised fee) the run is different: lnM1 +1.703e-9, lnM2 +4.451e-8, lnM3/lnM4/lnM5_* about -7.39e-11, turnover -1.539e-5, n_trades +9, max_trade_notional -0.794; so the sweep uses the stored realized fee to stay on the stored row.
 * c_local, c_bar, ref_c_kappa_window are NaN in both (no depth table for A = 9).
 
 ## 5. Things noticed
 * `%.19Lg` output cannot round-trip long doubles; test tolerances use the print precision.
 * In a constant-product pool at lp_profit_fraction 0.3 and a 12 s path with sigma 1.5e-3 every trade is followed by a kept re-peg (n_moves = n_trades - 1).
 * `1 + dt*rate` is rounded to long double before `logl`: a relative error of order 1e-11 to 1e-12 in each step's donation increment (at most N x 2^-64 = 1.3e-15 absolute over 24,000 steps in the test). The second-order term sum (dt r)^2/2 is what separates the simulated total from the sum of rate x dt; in the life runs it makes `donflat` runs end 4e-12 to 2.8e-10 below the intended donation log growth, and `dondaily` runs between 4.2e-10 below and 5.1e-10 above it.
-* Stored run `wbtc_v3|donflat` ends at lnM3 -0.076 (b0: -0.003, dondaily: -0.002) with about twice the re-peg count; I did not investigate this single-path difference.
-* Not done: no figures, no comparison with the per-regime runs, no analysis of the numbers.
+* Stored run `wbtc_v3|donflat` ends at lnM3 -0.076 (b0: -0.003, dondaily: -0.002) with about twice the re-peg count; this single-path difference was not investigated here. **Later finding (README.md section 3.3):** it was looked at afterwards. Feeding the May 2026 WBTC simulator the same total donations at a constant rate instead of day by day moves its open loss at the end from 2.9 to 9.4 points (chain: 5.9), so the end state is sensitive to how donations are timed.
+* Not done in this record: no figures, no comparison with the per-regime runs, no analysis of the numbers. **Later finding:** the analysis is in README.md sections 3.1 to 3.4, built from `runs/tables/terms_terminal.csv` and the daily series; the figures are in `docs/`.

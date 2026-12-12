@@ -108,6 +108,31 @@ def main():
     L = []
     L.append(f"""# On-chain side of the YB BTC pool study: six Curve pools, events, swaps, daily panel
 
+## How to read this document
+
+**What it is.** The on-chain side of the study: tables of the six Yield Basis BTC/crvUSD pools on Ethereum (one row per state-changing block, per swap, per liquidity operation, per donation, and per UTC day), decoded from Ethereum logs and checked against raw contract storage, with the reconciliations that show how far they can be trusted. It was built on 10 December 2026 and its data run to 7 December 2026 06:46:47 UTC, about two days past the 5 December 2026 08:48 UTC at which README.md's windows end (that is where the price series ends). It is the source of the on-chain figures in README.md sections 3.1 to 3.3 and 3.5, and of the state check in section 6 (20,351 decoded states against raw storage, no mismatch).
+
+**Units.** Amounts are in crvUSD or in tokens as stated in section 4. Growth columns are plain fractions (0.01 is 1 point in README.md's wording). Fees are in basis points (bp, 0.01%) unless a column says fraction. Values per share are in crvUSD at the pool own price scale, not at the outside market price.
+
+| Shorthand here | README.md's words |
+|---|---|
+| v21, legacy | the legacy pools: Twocrypto v2.1, created 24 Sep 2025, A = 9 |
+| v3, May26 | the May 2026 pools: Twocrypto v3, deployed 21 May and funded 25 May 2026, A = 5 |
+| wbtc, cbbtc, tbtc | the pool whose BTC wrapper is WBTC, cbBTC or tBTC |
+| `price_scale` | the price scale: the price around which the pool is concentrated; a move of it is a re-peg |
+| `price_oracle`, `last_prices` | the pool own moving average of its trade prices, and its marginal price after the last swap |
+| `virtual_price` | virtual price: pool value per share measured at the price scale |
+| `xcp_profit` | the fee counter: the pool on-chain count of fee income, which never goes down |
+| `A_stored` | the stored amplification, 10,000 times the stableswap A of README.md |
+| `reserved_profit_fraction`, profit share | the share of accumulated profit a re-peg must leave in the pool |
+| `adjustment_step` | the largest single re-peg step |
+| donation shares | LP shares the pool mints to itself for a donation and releases over seven days |
+| `lp_supply` | all LP shares, including the donation shares |
+| LT, LevAMM | the Yield Basis leverage contracts that add liquidity to and donate into these pools; outside the scope of README.md |
+| policy | a contract the May 2026 pools consult (a fee and price-scale hook); from 21 Nov 2026 it sets the fee of each trade |
+
+README.md counts as fees the growth of `xcp_profit`, which includes a small amount from liquidity operations; its swap fees alone are the swap-fee part (18.46 of 19.06 points for the legacy WBTC pool). The tables here keep the two apart: fee income below is swap fees only.
+
 Built 2026-12-10 for the comparison of an arbitrage-only AMM simulator with the real record. Every flow below is stated per pool and can be normalised by pool value or LP supply (the replay does not reproduce LP deposits and withdrawals). Data head: block 26,576,636 (2026-12-07 06:46:47 UTC). No threshold, gate or verdict is used anywhere; sections on reconciliation give numbers and distributions and name the largest cases.
 
 Pools: `wbtc_v21`, `cbbtc_v21`, `tbtc_v21` (legacy Twocrypto v2.1.0d, created 2025-09-24) and `wbtc_v3`, `cbbtc_v3`, `tbtc_v3` (May 2026, Twocrypto v3.0.0, deployed 2026-05-21, funded 2026-05-25). Identity, parameters and their histories: `pools.md` / `pools.json`.
@@ -130,14 +155,14 @@ Pools: `wbtc_v21`, `cbbtc_v21`, `tbtc_v21` (legacy Twocrypto v2.1.0d, created 20
 
 ## 2. Sources
 
-Primary data read from `~/datasets` (nothing else was used to build the tables, except the earlier decode noted below):
+Primary data, read from a separate data store that is not part of this repository (paths below are relative to its root; nothing else was used to build the tables, except the earlier decode noted below):
 - `ethereum/mainnet/pool_states/yb_btc_pools_data_acquisition_20261207/raw_storage_slots_yieldbasis_<pool>_*.parquet`: raw `eth_getStorageAt` slots (30 legacy, 35 May26) at 20,351 event blocks 26,395,134-26,576,636 plus anchors every 50,000 blocks; used as the check of every event-state row (section 7a).
 - Pool logs, whole life (all topics): the union of six stored log sources (`logs/yb_six_pools_through_20260930` [267 files, not registered in the manifest], the repeg ledger, the stage-3 v3 logs, the gap-fill batch, the May26 all-logs batch, the panel logs), union built by `btc-pools-data-acquisition-20261207/derived/f1/pool_logs_union_all_topics.parquet` (642,391 logs; all 51 pairwise overlaps agree exactly per that job's tables) and the independent re-fetch `pool_logs/yb_btc_pools_data_acquisition_20261207/six_btc_pools_all_logs_independent_refetch_26395134_26576636.json.gz` (used here as a second check, 7d).
-- **Earlier decode (derived, not primary)**: `states_<pool>.parquet`, `operations_<pool>.parquet` of `/home/george/yb/revenue/work/btc-pools-data-acquisition-20261207/derived/f1/`: the integer replay (exact port of the contract arithmetic) of those logs, giving the full storage vector after every event (30-field panel vector; May26 extras as JSON). Each emitted output, fee and supply equals the replayed value for every operation; the end-of-block state equals raw storage at every raw row (section 7a: {int(A1.raw_rows.sum()):,} rows, {int(A1.rows_with_mismatch.sum())} mismatches). All values in the event table and all pre/post-operation values in the swap, liquidity and donation tables come from it. Pre/post states of operations inside a block are replay values (the chain only has block-end storage).
+- **Earlier decode (derived, not primary)**: `states_<pool>.parquet`, `operations_<pool>.parquet` of `btc-pools-data-acquisition-20261207/derived/f1/` in an earlier analysis outside this repository: the integer replay (exact port of the contract arithmetic) of those logs, giving the full storage vector after every event (30-field panel vector; May26 extras as JSON). Each emitted output, fee and supply equals the replayed value for every operation; the end-of-block state equals raw storage at every raw row (section 7a: {int(A1.raw_rows.sum()):,} rows, {int(A1.rows_with_mismatch.sum())} mismatches). All values in the event table and all pre/post-operation values in the swap, liquidity and donation tables come from it. Pre/post states of operations inside a block are replay values (the chain only has block-end storage).
 - Transactions and receipt logs of all 112,589 swap transactions: `transactions/` and `receipts/yb_pools_full_life_swap_txs_20261207`, `yb_v3_pools_population_stage3_20261207` (for tx sender/receiver/selector and facts).
 - Block times: states and logs; creation times from `headers/normalized/blocks.parquet`.
 - Policy and static pool reads (the only chain reads of this project, 3 files, section 8): `rpc_snapshots/minisim_gain_attribution_20261210/` and `logs/minisim_gain_attribution_20261210/`.
-- Policy source: `blockscout/verified_contracts/0x8c8cd702....json` (YBOraclizedPolicy). Parameter deployment values: `yb/repeg_and_arbitrage/marks_and_policy_ledger/policy_regimes.csv` (derived from stored eth_call anchors).
+- Policy source: `blockscout/verified_contracts/0x8c8cd702....json` (YBOraclizedPolicy). Parameter deployment values: `policy_regimes.csv` of the marks-and-policy ledger of that earlier analysis (derived from stored eth_call anchors).
 - API cross-check: `yieldbasis/api_responses/{{swaps_cryptopool,volume,markets_snapshots_all}}` (fetched 29 Nov 2026).
 
 ## 3. Slot layout used (raw storage)
@@ -153,7 +178,7 @@ Units: crvUSD amounts /1e18; asset amounts /10^8 (WBTC, cbBTC) or /10^18 (tBTC);
 
 Formulas:
 - xcp = D * 1e18 / 2 / sqrt(1e18 * price_scale); virtual_price = 1e18 * xcp / totalSupply (integer arithmetic of the contract).
-- pool value (crvUSD) at price_scale = bal_crvusd + bal_asset * price_scale; at price_oracle the same with the stored oracle. These are inventory marks; the external market price is not used (the user marks that separately).
+- pool value (crvUSD) at price_scale = bal_crvusd + bal_asset * price_scale; at price_oracle the same with the stored oracle. These are inventory marks; the external market price is not used (the study marks that separately, see `runs/README.md`).
 - value per LP share = pool value / lp_supply (lp_supply includes donation shares; `value_per_nondonation_share_*` divides by lp_supply - donation_shares).
 - swap volume (crvUSD) = crvUSD leg of the swap, gross of the fee (sold amount if crvUSD is sold; bought amount + fee if crvUSD is bought). The Yield Basis API instead reports the net amount for the second case (section 7c).
 - fee income (crvUSD) = emitted TokenExchange.fee (in the bought coin) converted at price_scale before the swap if the bought coin is the asset, else as is. Fee rate of one swap = fee/(tokens_bought + fee). These are swap fees only; liquidity-operation fees are inside `xcp_profit` but not in fee income.
@@ -253,8 +278,8 @@ Formulas:
     # ---------------------------------------------------------------- caveats
     L.append("""## 8. What was fetched, gaps and caveats
 
-**Chain reads of this project** (3 stored files, registered in `~/datasets/ethereum/_manifest.csv`, project `minisim-gain-attribution`, 2026-12-10, all at block 26,576,636 or over blocks 26,465,000-26,576,636):
-`mainnet/rpc_snapshots/minisim_gain_attribution_20261210/may26_btc_bank_fee_policies_eth_calls_at_26576636.json.gz` (15 eth_calls: `config()`, `is_killed()`, `AGGREGATOR()`, `POOL()`, `cached_A()` of the three May26 policy contracts), `.../six_btc_pools_version_and_static_getters_eth_calls_at_26576636.json.gz` (120 eth_calls: `version()`, `coins()`, `A()`, `gamma()`, `fee()`, fee params, `ma_time()`, `MATH()`, `VIEW()`, `POLICY()`, `fee_receiver()`, ... of the six pools; reverting getters kept as served), `mainnet/logs/minisim_gain_attribution_20261210/may26_btc_bank_fee_policies_all_logs_26465000_26576636.json.gz` (eth_getLogs of the three policy addresses, all topics: 0 logs). Nothing else was fetched. In the manifest row of the log file `utc_start` is approximate (12 s per block back from block 26,465,258; stated in the note); that row was corrected once by me right after writing.
+**Chain reads of this project** (3 stored files, registered in the manifest of the data store under the project name `minisim-gain-attribution`, 2026-12-10, all at block 26,576,636 or over blocks 26,465,000-26,576,636):
+`mainnet/rpc_snapshots/minisim_gain_attribution_20261210/may26_btc_bank_fee_policies_eth_calls_at_26576636.json.gz` (15 eth_calls: `config()`, `is_killed()`, `AGGREGATOR()`, `POOL()`, `cached_A()` of the three May26 policy contracts), `.../six_btc_pools_version_and_static_getters_eth_calls_at_26576636.json.gz` (120 eth_calls: `version()`, `coins()`, `A()`, `gamma()`, `fee()`, fee params, `ma_time()`, `MATH()`, `VIEW()`, `POLICY()`, `fee_receiver()`, ... of the six pools; reverting getters kept as served), `mainnet/logs/minisim_gain_attribution_20261210/may26_btc_bank_fee_policies_all_logs_26465000_26576636.json.gz` (eth_getLogs of the three policy addresses, all topics: 0 logs). Nothing else was fetched. In the manifest row of the log file `utc_start` is approximate (12 s per block back from block 26,465,258; stated in the note); that row was corrected once right after writing.
 
 **Gaps and caveats**
 1. The event, swap, liquidity and donation tables rest on the earlier integer replay of the logs (section 2). It matches raw storage on every raw row (@@RAWROWS@@ rows) and the independent log re-fetch on every swap since block 26,395,134, but the per-operation pre/post values between two event states are replay values, not chain reads. Blocks before 26,395,134 are checked against raw storage only at the 50,000-block anchors (63-64 per legacy pool, 28-29 per May26 pool) and at the event blocks since 26,395,134.

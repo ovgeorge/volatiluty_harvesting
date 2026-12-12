@@ -1,6 +1,20 @@
 # Market price inputs: crvUSD per wrapper token, 12-second slot grid
 
-All files here are derived data; built by `scripts/build_series.py` then `scripts/analyze.py` (run in that order, `uv run --no-project --with numpy --with pandas --with pyarrow python scripts/<name>.py`). Nothing was downloaded; nothing under `~/datasets` was written.
+## How to read this document
+
+**What it is.** The four 12-second price series that drive the simulator in README.md (section 2, Prices), with the facts needed to judge them: how each is assembled, how often it actually changes, gaps, and realized variance by month. Built in December 2026 from primary data that is not part of this repository. It supports README.md section 3.4, which compares fees with the loss to arbitrage measured on BTC/USD and on each wrapper series; the tables here show why the wrapper series carry extra 12-second variance (their legs update at different rates).
+
+| Term | Meaning |
+|---|---|
+| wrapper | one of the three BTC tokens held by the pools: WBTC, cbBTC or tBTC |
+| wrapper series | the price of the wrapper in crvUSD (`wbtc_crvusd` and so on), in crvUSD per token; README.md calls it the wrapper own-price series |
+| `btc_usd` | BTC/USD, in US dollars; README.md uses it unless it says otherwise |
+| slot, fresh, forward-filled | a slot is one 12-second step of the grid; it is fresh if an Ethereum block exists in it, and forward-filled (the previous price repeated) if not |
+| log return | ln(price at the end of a slot / price at its start), a plain fraction (0.01 is 1 point) |
+| RV | realized variance: the sum of squared log returns inside a calendar month at the stated sampling interval, annualised (a fraction of variance per year, not a volatility and not a percentage) |
+| RV/8 | annualised RV divided by 8, in percent per year; the constant-product loss to arbitrage that README.md uses as its yardstick |
+
+All files here are derived data; built by `scripts/build_series.py` then `scripts/analyze.py` (run in that order, `uv run --no-project --with numpy --with pandas --with pyarrow python scripts/<name>.py`). No primary data was downloaded or written for these files (primary data is not part of this repository).
 
 ## Files
 
@@ -16,9 +30,9 @@ Schema of every npz: `t` int64 unix seconds, strictly increasing, 12 s apart, ev
 
 ## Source and construction
 
-Source: `/home/george/datasets/wrapper_panel/v2/block_panel.parquet` (rows with `t_utc_s` >= 2025-09-23 00:00:00 UTC, blocks 23,422,006 to 26,517,182) concatenated with `/home/george/datasets/wrapper_panel/v2_extension_to_26562877/block_panel.parquet` (blocks 26,517,183 to 26,562,877, 2026-11-29 to 2026-12-05). The extension reproduces the earlier extension exactly on shared blocks per the manifest, so `v2_extension_to_26557225` is not used. `v1` is not used (it lacks the quotes of 2025-09-23 00:00 to 22:58). Block numbers are contiguous across the join (asserted). The panel carries no NaN in the used columns.
+Source: `v2/block_panel.parquet` of the block-level price panel (primary data, not part of this repository; the scripts read it from the directory named by `VH_DATASETS`) (rows with `t_utc_s` >= 2025-09-23 00:00:00 UTC, blocks 23,422,006 to 26,517,182) concatenated with `v2_extension_to_26562877/block_panel.parquet` of the same panel (blocks 26,517,183 to 26,562,877, 2026-11-29 to 2026-12-05). The extension reproduces the earlier extension exactly on shared blocks per the manifest, so `v2_extension_to_26557225` is not used. `v1` is not used (it lacks the quotes of 2025-09-23 00:00 to 22:58). Block numbers are contiguous across the join (asserted). The panel carries no NaN in the used columns.
 
-Formulas, per block row: `wbtc_crvusd = WBTC_USD / crvUSD_USD`, `cbbtc_crvusd = cbBTC_USD / crvUSD_USD`, `tbtc_crvusd = tBTC_USD / crvUSD_USD`, `btc_usd = BTC_USD` (as stored). The panel stamps a block row with the block's own timestamp but uses only observations available strictly before it (Curve quote of the previous block, Binance seconds before the stamp, last completed Coinbase minute), per the panel README (`~/yb/evidence/repeg-cost-toxicity-and-curve-geometry/experiments/wrapper-price-panel/README.md`).
+Formulas, per block row: `wbtc_crvusd = WBTC_USD / crvUSD_USD`, `cbbtc_crvusd = cbBTC_USD / crvUSD_USD`, `tbtc_crvusd = tBTC_USD / crvUSD_USD`, `btc_usd = BTC_USD` (as stored). The panel stamps a block row with the block's own timestamp but uses only observations available strictly before it (Curve quote of the previous block, Binance seconds before the stamp, last completed Coinbase minute), per the README of the panel itself (not part of this repository).
 
 Coverage: 2025-09-23 00:00:11 to 2026-12-05 08:48:23 UTC, 3,156,242 slots, 3,140,872 fresh, 15,370 forward-filled (0.487 percent). Earliest stored date is 2025-09-23 (panel block grid start); latest stored block is 26,562,877. Nothing is missing from the store for this range.
 
