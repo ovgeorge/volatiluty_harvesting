@@ -1,0 +1,10 @@
+{"D": 20000000.0,
+ "common": {"adjustment_step": 0.006, "ma_half_time": 600, "gas_fee": 0, "n": 2, "log": 0, "allowed_extra_profit": 1e-10, "ext_fee": 0.0},
+ "curves": [{"name": "cp", "curve": {"type": "constant_product"}},
+            {"name": "A2", "curve": {"type": "stableswap", "A": 2}},
+            {"name": "A5", "curve": {"type": "stableswap", "A": 5}},
+            {"name": "A10", "curve": {"type": "stableswap", "A": 10}},
+            {"name": "A20", "curve": {"type": "stableswap", "A": 20}}],
+ "fees_bp": [5, 10, 30, 60, 100, 200],
+ "lp_profit_fraction": [0.45, 0.5],
+ "boost_rate": [0, 0.0055]}

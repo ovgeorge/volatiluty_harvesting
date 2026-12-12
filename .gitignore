@@ -1,0 +1,23 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+sim/_upstream/
+sim/upstream-minisim/
+sim/patched-minisim/
+sim/sched-minisim/
+sim/json.hpp
+sim/scratch/
+sim/validation/data/
+sim/validation/out/
+runs/out/
+runs/out_sched/
+*.parquet
+*.npz
+*.csv.gz
+
+# small tables kept in git
+!runs/tables/terms_daily_series.parquet
+!runs/tables/sim_sched_terminal.parquet
+market/*.npz
+onchain/*.parquet
+runs/logs/

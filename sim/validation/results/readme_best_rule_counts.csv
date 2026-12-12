@@ -1,0 +1,91 @@
+window,arm,Llab,best_rule
+full,P0,-,{'per30d': 1}
+full,P1,-,"{'band10': 21, 'band5': 11, 'per30d': 9, 'per1w': 6, 'band2': 5, 'band0.5': 4, 'band1': 3, 'per1d': 3, 'per4h': 1, 'per1h': 1}"
+full,P2,-,"{'band10': 39, 'band5': 7, 'per1w': 7, 'band2': 6, 'per30d': 3, 'band1': 1, 'per1d': 1}"
+full,P3,1d,"{'band10': 28, 'per30d': 10, 'per1w': 10, 'band5': 7, 'band2': 5, 'per1d': 3, 'band1': 1}"
+full,P3,1h,"{'band10': 43, 'per30d': 6, 'band2': 4, 'band5': 4, 'per1w': 4, 'band1': 3}"
+full,P3,1m,"{'band10': 35, 'per30d': 11, 'band5': 6, 'per1w': 6, 'band2': 4, 'band1': 1, 'per1d': 1}"
+full,P3,30d,"{'band10': 33, 'per30d': 23, 'per1w': 4, 'band5': 4}"
+full,P3,4h,"{'band10': 39, 'per30d': 9, 'band2': 4, 'band5': 4, 'per1w': 3, 'per1d': 3, 'band1': 2}"
+full,P3,5m,"{'band10': 26, 'per30d': 14, 'band5': 9, 'band2': 5, 'per1w': 5, 'per1d': 3, 'band1': 2}"
+full,P3,7d,"{'per30d': 22, 'band10': 20, 'per1w': 19, 'band5': 3}"
+full,P4,1d,"{'band10': 17, 'per1d': 13, 'band5': 10, 'band2': 7, 'per30d': 7, 'per1w': 6, 'band1': 4}"
+full,P4,1h,"{'band10': 21, 'per30d': 15, 'band5': 7, 'per1w': 6, 'band0.5': 5, 'band2': 5, 'band1': 3, 'per1d': 2}"
+full,P4,1m,"{'band10': 18, 'per30d': 11, 'band2': 10, 'per1w': 6, 'band1': 5, 'per1d': 5, 'band5': 4, 'band0.5': 3, 'per1h': 2}"
+full,P4,30d,"{'per30d': 42, 'band10': 22}"
+full,P4,4h,"{'band2': 18, 'band10': 16, 'band1': 8, 'per30d': 7, 'band5': 5, 'band0.5': 4, 'per1w': 3, 'per1d': 3}"
+full,P4,5m,"{'band10': 19, 'band5': 11, 'per30d': 11, 'per1w': 5, 'band1': 5, 'band2': 4, 'per4h': 4, 'band0.5': 2, 'per1d': 2, 'per1h': 1}"
+full,P4,7d,"{'band10': 27, 'per30d': 24, 'band5': 10, 'per1w': 3}"
+full,P5,-,{'per30d': 1}
+q0,P0,-,{'per1w': 1}
+q0,P1,-,"{'per30d': 17, 'band2': 15, 'band1': 9, 'per1w': 8, 'per1d': 6, 'band0.5': 4, 'band5': 3, 'per4h': 2}"
+q0,P2,-,"{'band5': 35, 'per30d': 29}"
+q0,P3,1d,"{'band5': 40, 'per30d': 16, 'per1w': 8}"
+q0,P3,1h,"{'band5': 42, 'per30d': 21, 'per1w': 1}"
+q0,P3,1m,"{'per30d': 32, 'band5': 29, 'per1w': 3}"
+q0,P3,30d,{'per1w': 64}
+q0,P3,4h,"{'band5': 50, 'per30d': 13, 'per1w': 1}"
+q0,P3,5m,"{'band5': 35, 'per30d': 28, 'per1w': 1}"
+q0,P3,7d,{'per1w': 64}
+q0,P4,1d,"{'per1d': 24, 'per30d': 11, 'band2': 10, 'per1w': 10, 'band5': 8, 'band1': 1}"
+q0,P4,1h,"{'per30d': 13, 'per1d': 12, 'per1w': 8, 'band1': 7, 'band2': 7, 'band0.5': 6, 'band5': 5, 'per1h': 4, 'per4h': 2}"
+q0,P4,1m,"{'per30d': 16, 'band2': 10, 'per1d': 8, 'per1w': 8, 'band1': 8, 'band5': 7, 'band0.5': 6, 'per4h': 1}"
+q0,P4,30d,{'per1w': 64}
+q0,P4,4h,"{'band2': 19, 'per30d': 14, 'band1': 7, 'band5': 6, 'per1w': 5, 'band0.5': 5, 'per4h': 4, 'per1d': 4}"
+q0,P4,5m,"{'band2': 11, 'band1': 10, 'per30d': 10, 'band0.5': 9, 'per1d': 9, 'per1w': 6, 'band5': 5, 'per4h': 2, 'per1h': 2}"
+q0,P4,7d,"{'per1w': 40, 'per30d': 24}"
+q0,P5,-,{'per1w': 1}
+q1,P0,-,{'per1d': 1}
+q1,P1,-,"{'per1w': 15, 'per30d': 13, 'band2': 11, 'band0.5': 8, 'per1d': 6, 'band1': 6, 'per1h': 2, 'per4h': 2, 'band5': 1}"
+q1,P2,-,"{'per1w': 14, 'band0.5': 13, 'band1': 11, 'band2': 9, 'per30d': 8, 'per1d': 5, 'per4h': 3, 'band5': 1}"
+q1,P3,1d,"{'per1d': 27, 'per1w': 20, 'band2': 12, 'band1': 5}"
+q1,P3,1h,"{'band0.5': 17, 'per1w': 14, 'band1': 12, 'per1d': 10, 'per4h': 4, 'band2': 4, 'per30d': 3}"
+q1,P3,1m,"{'band1': 20, 'per1w': 11, 'band2': 10, 'band0.5': 9, 'per1d': 7, 'per4h': 4, 'per30d': 2, 'band5': 1}"
+q1,P3,30d,{'per1d': 64}
+q1,P3,4h,"{'per1w': 14, 'per1d': 14, 'band1': 12, 'band0.5': 9, 'per30d': 9, 'band2': 6}"
+q1,P3,5m,"{'band0.5': 14, 'per1d': 13, 'per1w': 12, 'band1': 11, 'band2': 9, 'per4h': 4, 'per30d': 1}"
+q1,P3,7d,"{'per1d': 57, 'band1': 5, 'band2': 2}"
+q1,P4,1d,"{'per30d': 20, 'per1w': 15, 'per1d': 15, 'band2': 8, 'band5': 6}"
+q1,P4,1h,"{'per30d': 12, 'band2': 11, 'per1w': 11, 'band0.5': 10, 'per1d': 8, 'band1': 7, 'per4h': 4, 'per1h': 1}"
+q1,P4,1m,"{'band2': 22, 'band0.5': 11, 'per30d': 8, 'per1w': 7, 'band1': 6, 'per1d': 5, 'per4h': 3, 'band5': 1, 'per1h': 1}"
+q1,P4,30d,{'per1d': 64}
+q1,P4,4h,"{'per1w': 15, 'per30d': 14, 'band2': 12, 'band1': 9, 'band0.5': 5, 'per1d': 5, 'per4h': 3, 'band5': 1}"
+q1,P4,5m,"{'per30d': 14, 'band1': 14, 'per1w': 9, 'per1d': 8, 'band2': 7, 'per4h': 6, 'band0.5': 5, 'band5': 1}"
+q1,P4,7d,"{'per1d': 47, 'band2': 10, 'per30d': 7}"
+q1,P5,-,{'band1': 1}
+q2,P0,-,{'per30d': 1}
+q2,P1,-,"{'per1w': 13, 'per30d': 12, 'band2': 9, 'per4h': 7, 'band0.5': 7, 'band1': 5, 'per1d': 5, 'band5': 4, 'per1h': 2}"
+q2,P2,-,"{'per30d': 35, 'per1w': 12, 'band2': 11, 'band1': 3, 'band5': 2, 'per1d': 1}"
+q2,P3,1d,"{'per30d': 30, 'per1w': 16, 'band2': 14, 'band1': 3, 'band5': 1}"
+q2,P3,1h,"{'per30d': 40, 'band2': 11, 'per1w': 6, 'band1': 3, 'per1d': 2, 'band5': 2}"
+q2,P3,1m,"{'per30d': 25, 'band2': 16, 'per1w': 12, 'per1d': 5, 'band1': 4, 'band5': 2}"
+q2,P3,30d,{'per30d': 64}
+q2,P3,4h,"{'per30d': 24, 'per1w': 19, 'band2': 9, 'per1d': 6, 'band1': 5, 'band5': 1}"
+q2,P3,5m,"{'per30d': 33, 'per1w': 15, 'band2': 12, 'band1': 2, 'band5': 1, 'band0.5': 1}"
+q2,P3,7d,{'per30d': 64}
+q2,P4,1d,"{'per30d': 16, 'per4h': 15, 'band2': 9, 'band1': 8, 'band5': 7, 'per1w': 6, 'band0.5': 3}"
+q2,P4,1h,"{'per1w': 15, 'band1': 13, 'per30d': 11, 'band2': 8, 'per1d': 6, 'band0.5': 6, 'per4h': 4, 'per1h': 1}"
+q2,P4,1m,"{'per30d': 14, 'per1w': 11, 'band2': 9, 'band1': 7, 'per1d': 6, 'band5': 5, 'per4h': 4, 'band0.5': 4, 'per1h': 4}"
+q2,P4,30d,{'per30d': 64}
+q2,P4,4h,"{'per30d': 18, 'band1': 13, 'band2': 10, 'per1w': 9, 'per4h': 6, 'per1d': 5, 'band5': 3}"
+q2,P4,5m,"{'band2': 13, 'band0.5': 11, 'per1w': 9, 'per1d': 7, 'per30d': 7, 'band1': 6, 'band5': 5, 'per1h': 4, 'per4h': 2}"
+q2,P4,7d,"{'band1': 30, 'per4h': 19, 'per30d': 15}"
+q2,P5,-,{'per30d': 1}
+q3,P0,-,{'per30d': 1}
+q3,P1,-,"{'band5': 12, 'per1d': 10, 'band2': 10, 'band0.5': 8, 'per1w': 7, 'per30d': 6, 'band10': 5, 'band1': 4, 'per1h': 1, 'per4h': 1}"
+q3,P2,-,{'per30d': 64}
+q3,P3,1d,{'per30d': 64}
+q3,P3,1h,{'per30d': 64}
+q3,P3,1m,{'per30d': 64}
+q3,P3,30d,{'per30d': 64}
+q3,P3,4h,{'per30d': 64}
+q3,P3,5m,"{'per30d': 63, 'per1w': 1}"
+q3,P3,7d,{'per30d': 64}
+q3,P4,1d,"{'band5': 16, 'per30d': 15, 'band1': 11, 'per1w': 11, 'band2': 4, 'per1d': 4, 'band10': 3}"
+q3,P4,1h,"{'per30d': 10, 'band2': 9, 'per1d': 9, 'band1': 9, 'per1w': 8, 'band5': 7, 'band0.5': 6, 'band10': 5, 'per4h': 1}"
+q3,P4,1m,"{'band1': 12, 'band5': 10, 'band10': 8, 'per1d': 8, 'per30d': 7, 'band2': 6, 'per4h': 4, 'per1w': 4, 'band0.5': 4, 'per1h': 1}"
+q3,P4,30d,{'per30d': 64}
+q3,P4,4h,"{'band1': 20, 'band2': 13, 'band5': 9, 'per30d': 7, 'band0.5': 6, 'per1w': 4, 'per1d': 4, 'band10': 1}"
+q3,P4,5m,"{'band5': 13, 'per30d': 10, 'per1w': 8, 'per1d': 8, 'band2': 8, 'band1': 6, 'per1h': 4, 'band10': 3, 'band0.5': 2, 'per4h': 2}"
+q3,P4,7d,"{'per30d': 25, 'per1w': 20, 'band10': 15, 'band5': 4}"
+q3,P5,-,{'per30d': 1}

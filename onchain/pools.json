@@ -1,0 +1,3167 @@
+{
+ "wbtc_v21": {
+  "pool": "wbtc_v21",
+  "address": "0xd9ff8396554a0d18b2cfbec53e1979b7ecce8373",
+  "wrapper": "WBTC",
+  "version": "v21",
+  "coins": [
+   {
+    "index": 0,
+    "symbol": "crvUSD",
+    "address": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "decimals": 18
+   },
+   {
+    "index": 1,
+    "symbol": "WBTC",
+    "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "decimals": 8
+   }
+  ],
+  "lp_token": "the pool contract itself (ERC20, 18 decimals)",
+  "creation_block": 23433430,
+  "creation_time": "2025-09-24T14:15:47Z",
+  "creation_block_source": "derived creation-block search of the earlier acquisition (btc-pools-data-acquisition-20261207 readiness note); time from ~/datasets/ethereum/mainnet/headers/normalized/blocks.parquet",
+  "first_state_block": 23433543,
+  "first_state_time": "2025-09-24T14:38:47Z",
+  "first_liquidity_block": 23433543,
+  "first_liquidity_time": "2025-09-24T14:38:47Z",
+  "last_event_block": 26576636,
+  "last_event_time": "2026-12-07T06:46:47Z",
+  "last_block_with_liquidity": 26576636,
+  "last_block_with_liquidity_time": "2026-12-07T06:46:47Z",
+  "liquidity_at_head": true,
+  "data_head_block": 26576636,
+  "data_head_time": "2026-12-07T06:46:47Z",
+  "min_lp_supply_after_first_liquidity": 2.968108915234478,
+  "code": {
+   "version_string_on_chain": "v2.1.0d",
+   "family": "Curve Twocrypto-type pool (2 coins, LP token = pool, price_scale with oracle-driven re-pegs, donations, Vyper 0.4.3) with StableswapMath: stableswap-type invariant, amplification A only; gamma is stored but unused by the math",
+   "math_contract": "0x79839c2d74531a8222c0f555865aac1834e82e51",
+   "views_contract": "0x35048188c02cbc9239e1e5ecb3761ef9dfdcd31f",
+   "fee_receiver": "0xa2bcd1a4efbd04b63cd03f5aff2561106ebcce00",
+   "policy_slot_at_head": null,
+   "source_note": "legacy: Twocrypto \"v2.1.0d\" (source stored at curve/demand_hedge_cost/.../20261018-bayesian-flow/source/pool.vy); admin fee and re-peg rule as in the source; no LP-xcp floor storage, no reserved_profit_fraction, no policy hook",
+   "invariant": "stableswap invariant on xp = [balance0, balance1*precision*price_scale/1e18]; Ann = A_stored*N/A_MULTIPLIER with A_MULTIPLIER = 1e4, N = 2, i.e. Curve stableswap A = A_stored/1e4 = 9; fee = dynamic fee of Curve crypto pools (mid_fee at balance, out_fee at imbalance, fee_gamma). gamma is unused."
+  },
+  "parameters_at_head": {
+   "A_stored": 90000,
+   "A_curve_stableswap": 9.0,
+   "gamma_stored": 1000000000000000,
+   "mid_fee_bp": 100.0,
+   "out_fee_bp": 100.0,
+   "fee_gamma": 0.003,
+   "allowed_extra_profit": 1e-10,
+   "adjustment_step": 1e-07,
+   "adjustment_step_min": null,
+   "adjustment_step_max": null,
+   "ma_time_stored": 866,
+   "ma_time_stored_meaning": "e-fold time constant in seconds: oracle alpha = exp(-dt/ma_time_stored); half-life = ma_time_stored*ln2",
+   "ma_time_half_life_s": 600.2654583649127,
+   "ma_time_getter_on_chain": 601,
+   "admin_fee_fraction": 0.0,
+   "reserved_profit_fraction": null,
+   "profit_share_reserved_from_repegs": "0.5 (fixed rule in the code: a re-peg is allowed only while vp_after >= max(1, (xcp_profit+1)/2) + allowed_extra_profit, i.e. half of the profit is kept)",
+   "donation": {
+    "duration_s": 604800,
+    "shares_max_ratio": 0.1,
+    "protection_period_s": 3600,
+    "protection_lp_threshold": 0.01,
+    "protection_extension_remainder": null,
+    "donation_shares_at_head": 9.251158454326621
+   },
+   "policy_contract": null
+  },
+  "parameter_history_from_state_series": {
+   "A_stored": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 90000
+    }
+   ],
+   "gamma_stored": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 1000000000000000
+    }
+   ],
+   "mid_fee_bp": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 100.0
+    }
+   ],
+   "out_fee_bp": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 100.0
+    }
+   ],
+   "fee_gamma": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 0.003
+    }
+   ],
+   "allowed_extra_profit": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 1e-10
+    }
+   ],
+   "adjustment_step": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 1e-07
+    }
+   ],
+   "ma_time_stored": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 866
+    }
+   ],
+   "admin_fee": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 0.0
+    }
+   ],
+   "periphery_MATH_slot0": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": "693722885874625905907834533883991400904015752785"
+    }
+   ],
+   "periphery_VIEW_slot1": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": "302676997853188776527081547165702984410450416415"
+    }
+   ],
+   "donation_duration_s": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 604800
+    }
+   ],
+   "donation_shares_max_ratio": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 0.1
+    }
+   ],
+   "donation_protection_period_s": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 600
+    },
+    {
+     "block": 23489712,
+     "time": "2025-10-02T11:10:35Z",
+     "old": 600,
+     "new": 60
+    },
+    {
+     "block": 25332492,
+     "time": "2026-06-16T20:30:59Z",
+     "old": 60,
+     "new": 3600
+    }
+   ],
+   "donation_protection_lp_threshold": [
+    {
+     "block": 23433543,
+     "time": "2025-09-24T14:38:47Z",
+     "old": null,
+     "new": 0.2
+    },
+    {
+     "block": 23489712,
+     "time": "2025-10-02T11:10:35Z",
+     "old": 0.2,
+     "new": 1.0
+    },
+    {
+     "block": 25332492,
+     "time": "2026-06-16T20:30:59Z",
+     "old": 1.0,
+     "new": 0.01
+    }
+   ]
+  },
+  "parameter_history_note": "Each list starts with the first state of the stored series (old=null). The state series starts at the first event block the replay holds; for the May26 pools that is the initialisation block (before the first deposit), so values before it (deployment values) are in deployment_values.",
+  "deployment_values": {
+   "source": "yb/repeg_and_arbitrage/marks_and_policy_ledger/policy_regimes.csv, row \"pool deployment\" (derived from stored eth_call anchors at the deployment block)",
+   "start_block": 23433431,
+   "mid_fee_raw": 100000000,
+   "out_fee_raw": 100000000,
+   "fee_gamma_raw": 3000000000000000,
+   "adjustment_step": "100000000000",
+   "reserved_profit_fraction_raw": null,
+   "admin_fee_raw": 0,
+   "ma_time_raw": 866,
+   "donation_protection_period_s": 600,
+   "donation_protection_lp_threshold_raw": 200000000000000000,
+   "donation_shares_max_ratio_raw": 100000000000000000,
+   "donation_duration_s": 604800,
+   "initial_A_gamma": "30625413022884461711703714669859139031040000"
+  },
+  "parameter_events_from_logs": [
+   {
+    "block": 23433543,
+    "time": null,
+    "kind": "AddLiquidity",
+    "fields": {
+     "token_amounts": [
+      1000000000000000000000,
+      880963
+     ],
+     "fee": 0,
+     "token_supply": 2968108915234478331,
+     "price_scale": 113000000000000006291456,
+     "provider": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d",
+     "receiver": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 23489712,
+    "time": "2025-10-02T11:10:35Z",
+    "kind": "SetDonationProtection",
+    "fields": {
+     "donation_protection_period": 60,
+     "donation_protection_lp_threshold": 1000000000000000000,
+     "donation_shares_max_ratio": 100000000000000000
+    },
+    "tx": "0x483e9250f7171aa5ead41695f5a6aa96675005d1872f7b09a4d370a4b65d3dcd",
+    "note": "operations tape"
+   },
+   {
+    "block": 25332492,
+    "time": "2026-06-16T20:30:59Z",
+    "kind": "SetDonationProtection",
+    "fields": {
+     "donation_protection_period": 3600,
+     "donation_protection_lp_threshold": 10000000000000000,
+     "donation_shares_max_ratio": 100000000000000000
+    },
+    "tx": "0x6a6111a0d4a459df5979599a487f01d491b230523d46b68598669cf38488cf22",
+    "note": "operations tape"
+   }
+  ],
+  "lifetime_totals": {
+   "swaps": 32888,
+   "swap_volume_crvusd": 952969272.8319746,
+   "swap_fees_crvusd": 9859568.439977918,
+   "donation_events": 23528,
+   "donations_crvusd": 2323095.4890377703,
+   "liquidity_events": 32517,
+   "pool_value_at_head_crvusd_price_scale": 1317611.8015432658,
+   "lp_supply_at_head": 2011.6587265072365,
+   "virtual_price_at_head": 1.1126270928796256,
+   "xcp_profit_at_head": 1.2114996149213182
+  },
+  "realised_swap_fee_by_parameter_regime": [
+   {
+    "policy_address": "none",
+    "mid_fee_bp": 100.0,
+    "out_fee_bp": 100.0,
+    "fee_gamma": 0.003,
+    "first_swap_block": 23434246,
+    "last_swap_block": 26576632,
+    "swaps": 32888,
+    "volume_crvusd": 952969272.8319746,
+    "fee_crvusd": 9859568.439977918,
+    "volume_weighted_fee_bp": 103.46155664261731,
+    "swap_fee_bp_quantiles": {
+     "min": 0.0,
+     "p1": 99.75062344139651,
+     "p5": 99.99474249799552,
+     "p25": 99.99952291990331,
+     "p50": 99.9999683009016,
+     "p75": 100.0,
+     "p95": 100.0,
+     "p99": 100.0,
+     "max": 100.0
+    }
+   }
+  ],
+  "realised_swap_fee_by_month": {
+   "2025-09": {
+    "swaps": 75.0,
+    "volume_crvusd": 333243.1205967914,
+    "volume_weighted_fee_bp": 99.75210031946415,
+    "median_fee_bp": 100.0
+   },
+   "2025-10": {
+    "swaps": 4869.0,
+    "volume_crvusd": 116191471.64575517,
+    "volume_weighted_fee_bp": 100.43363564374631,
+    "median_fee_bp": 100.0
+   },
+   "2025-11": {
+    "swaps": 5795.0,
+    "volume_crvusd": 167784665.57398736,
+    "volume_weighted_fee_bp": 103.75319692954511,
+    "median_fee_bp": 99.99991250335769
+   },
+   "2025-12": {
+    "swaps": 5772.0,
+    "volume_crvusd": 178298907.9518691,
+    "volume_weighted_fee_bp": 101.26068733073271,
+    "median_fee_bp": 99.99990649806028
+   },
+   "2026-01": {
+    "swaps": 2461.0,
+    "volume_crvusd": 136006424.10127577,
+    "volume_weighted_fee_bp": 101.04216114246535,
+    "median_fee_bp": 100.0
+   },
+   "2026-02": {
+    "swaps": 2636.0,
+    "volume_crvusd": 83414981.03595251,
+    "volume_weighted_fee_bp": 112.52969711153916,
+    "median_fee_bp": 99.99999214507069
+   },
+   "2026-03": {
+    "swaps": 1947.0,
+    "volume_crvusd": 68987261.52874498,
+    "volume_weighted_fee_bp": 111.47263635380477,
+    "median_fee_bp": 100.0
+   },
+   "2026-04": {
+    "swaps": 1360.0,
+    "volume_crvusd": 79703855.7492436,
+    "volume_weighted_fee_bp": 105.0712004691022,
+    "median_fee_bp": 99.99995556653167
+   },
+   "2026-05": {
+    "swaps": 916.0,
+    "volume_crvusd": 55387428.87958086,
+    "volume_weighted_fee_bp": 100.58815418628467,
+    "median_fee_bp": 99.99997870097971
+   },
+   "2026-06": {
+    "swaps": 2078.0,
+    "volume_crvusd": 41785558.388046496,
+    "volume_weighted_fee_bp": 100.23471508994838,
+    "median_fee_bp": 100.0
+   },
+   "2026-07": {
+    "swaps": 1190.0,
+    "volume_crvusd": 9373911.903537467,
+    "volume_weighted_fee_bp": 99.8483842368247,
+    "median_fee_bp": 100.0
+   },
+   "2026-08": {
+    "swaps": 945.0,
+    "volume_crvusd": 5823764.818843206,
+    "volume_weighted_fee_bp": 97.40639918974618,
+    "median_fee_bp": 99.99946423579979
+   },
+   "2026-09": {
+    "swaps": 693.0,
+    "volume_crvusd": 3727883.5857583475,
+    "volume_weighted_fee_bp": 94.57509593484606,
+    "median_fee_bp": 99.99946653041458
+   },
+   "2026-10": {
+    "swaps": 679.0,
+    "volume_crvusd": 4276393.759532977,
+    "volume_weighted_fee_bp": 97.26558223079162,
+    "median_fee_bp": 99.99946077070082
+   },
+   "2026-11": {
+    "swaps": 1002.0,
+    "volume_crvusd": 1414160.67257381,
+    "volume_weighted_fee_bp": 104.292606839242,
+    "median_fee_bp": 100.0
+   },
+   "2026-12": {
+    "swaps": 470.0,
+    "volume_crvusd": 459360.11667610315,
+    "volume_weighted_fee_bp": 124.7517617726202,
+    "median_fee_bp": 100.0
+   }
+  }
+ },
+ "cbbtc_v21": {
+  "pool": "cbbtc_v21",
+  "address": "0x83f24023d15d835a213df24fd309c47dab5beb32",
+  "wrapper": "cbBTC",
+  "version": "v21",
+  "coins": [
+   {
+    "index": 0,
+    "symbol": "crvUSD",
+    "address": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "decimals": 18
+   },
+   {
+    "index": 1,
+    "symbol": "cbBTC",
+    "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+    "decimals": 8
+   }
+  ],
+  "lp_token": "the pool contract itself (ERC20, 18 decimals)",
+  "creation_block": 23433451,
+  "creation_time": "2025-09-24T14:19:59Z",
+  "creation_block_source": "derived creation-block search of the earlier acquisition (btc-pools-data-acquisition-20261207 readiness note); time from ~/datasets/ethereum/mainnet/headers/normalized/blocks.parquet",
+  "first_state_block": 23433545,
+  "first_state_time": "2025-09-24T14:39:11Z",
+  "first_liquidity_block": 23433545,
+  "first_liquidity_time": "2025-09-24T14:39:11Z",
+  "last_event_block": 26576636,
+  "last_event_time": "2026-12-07T06:46:47Z",
+  "last_block_with_liquidity": 26576636,
+  "last_block_with_liquidity_time": "2026-12-07T06:46:47Z",
+  "liquidity_at_head": true,
+  "data_head_block": 26576636,
+  "data_head_time": "2026-12-07T06:46:47Z",
+  "min_lp_supply_after_first_liquidity": 2.9681408571448964,
+  "code": {
+   "version_string_on_chain": "v2.1.0d",
+   "family": "Curve Twocrypto-type pool (2 coins, LP token = pool, price_scale with oracle-driven re-pegs, donations, Vyper 0.4.3) with StableswapMath: stableswap-type invariant, amplification A only; gamma is stored but unused by the math",
+   "math_contract": "0x79839c2d74531a8222c0f555865aac1834e82e51",
+   "views_contract": "0x35048188c02cbc9239e1e5ecb3761ef9dfdcd31f",
+   "fee_receiver": "0xa2bcd1a4efbd04b63cd03f5aff2561106ebcce00",
+   "policy_slot_at_head": null,
+   "source_note": "legacy: Twocrypto \"v2.1.0d\" (source stored at curve/demand_hedge_cost/.../20261018-bayesian-flow/source/pool.vy); admin fee and re-peg rule as in the source; no LP-xcp floor storage, no reserved_profit_fraction, no policy hook",
+   "invariant": "stableswap invariant on xp = [balance0, balance1*precision*price_scale/1e18]; Ann = A_stored*N/A_MULTIPLIER with A_MULTIPLIER = 1e4, N = 2, i.e. Curve stableswap A = A_stored/1e4 = 9; fee = dynamic fee of Curve crypto pools (mid_fee at balance, out_fee at imbalance, fee_gamma). gamma is unused."
+  },
+  "parameters_at_head": {
+   "A_stored": 90000,
+   "A_curve_stableswap": 9.0,
+   "gamma_stored": 1000000000000000,
+   "mid_fee_bp": 100.0,
+   "out_fee_bp": 100.0,
+   "fee_gamma": 0.003,
+   "allowed_extra_profit": 1e-10,
+   "adjustment_step": 1e-07,
+   "adjustment_step_min": null,
+   "adjustment_step_max": null,
+   "ma_time_stored": 866,
+   "ma_time_stored_meaning": "e-fold time constant in seconds: oracle alpha = exp(-dt/ma_time_stored); half-life = ma_time_stored*ln2",
+   "ma_time_half_life_s": 600.2654583649127,
+   "ma_time_getter_on_chain": 601,
+   "admin_fee_fraction": 0.0,
+   "reserved_profit_fraction": null,
+   "profit_share_reserved_from_repegs": "0.5 (fixed rule in the code: a re-peg is allowed only while vp_after >= max(1, (xcp_profit+1)/2) + allowed_extra_profit, i.e. half of the profit is kept)",
+   "donation": {
+    "duration_s": 604800,
+    "shares_max_ratio": 0.1,
+    "protection_period_s": 3600,
+    "protection_lp_threshold": 0.01,
+    "protection_extension_remainder": null,
+    "donation_shares_at_head": 133.10899754445398
+   },
+   "policy_contract": null
+  },
+  "parameter_history_from_state_series": {
+   "A_stored": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 90000
+    }
+   ],
+   "gamma_stored": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 1000000000000000
+    }
+   ],
+   "mid_fee_bp": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 100.0
+    }
+   ],
+   "out_fee_bp": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 100.0
+    }
+   ],
+   "fee_gamma": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 0.003
+    }
+   ],
+   "allowed_extra_profit": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 1e-10
+    }
+   ],
+   "adjustment_step": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 1e-07
+    }
+   ],
+   "ma_time_stored": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 866
+    }
+   ],
+   "admin_fee": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 0.0
+    }
+   ],
+   "periphery_MATH_slot0": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": "693722885874625905907834533883991400904015752785"
+    }
+   ],
+   "periphery_VIEW_slot1": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": "302676997853188776527081547165702984410450416415"
+    }
+   ],
+   "donation_duration_s": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 604800
+    }
+   ],
+   "donation_shares_max_ratio": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 0.1
+    }
+   ],
+   "donation_protection_period_s": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 600
+    },
+    {
+     "block": 23489712,
+     "time": "2025-10-02T11:10:35Z",
+     "old": 600,
+     "new": 60
+    },
+    {
+     "block": 25332492,
+     "time": "2026-06-16T20:30:59Z",
+     "old": 60,
+     "new": 3600
+    }
+   ],
+   "donation_protection_lp_threshold": [
+    {
+     "block": 23433545,
+     "time": "2025-09-24T14:39:11Z",
+     "old": null,
+     "new": 0.2
+    },
+    {
+     "block": 23489712,
+     "time": "2025-10-02T11:10:35Z",
+     "old": 0.2,
+     "new": 1.0
+    },
+    {
+     "block": 25332492,
+     "time": "2026-06-16T20:30:59Z",
+     "old": 1.0,
+     "new": 0.01
+    }
+   ]
+  },
+  "parameter_history_note": "Each list starts with the first state of the stored series (old=null). The state series starts at the first event block the replay holds; for the May26 pools that is the initialisation block (before the first deposit), so values before it (deployment values) are in deployment_values.",
+  "deployment_values": {
+   "source": "yb/repeg_and_arbitrage/marks_and_policy_ledger/policy_regimes.csv, row \"pool deployment\" (derived from stored eth_call anchors at the deployment block)",
+   "start_block": 23433452,
+   "mid_fee_raw": 100000000,
+   "out_fee_raw": 100000000,
+   "fee_gamma_raw": 3000000000000000,
+   "adjustment_step": "100000000000",
+   "reserved_profit_fraction_raw": null,
+   "admin_fee_raw": 0,
+   "ma_time_raw": 866,
+   "donation_protection_period_s": 600,
+   "donation_protection_lp_threshold_raw": 200000000000000000,
+   "donation_shares_max_ratio_raw": 100000000000000000,
+   "donation_duration_s": 604800,
+   "initial_A_gamma": "30625413022884461711703714669859139031040000"
+  },
+  "parameter_events_from_logs": [
+   {
+    "block": 23433545,
+    "time": null,
+    "kind": "AddLiquidity",
+    "fields": {
+     "token_amounts": [
+      1000000000000000000000,
+      880982
+     ],
+     "fee": 0,
+     "token_supply": 2968140857144896655,
+     "price_scale": 113000000000000006291456,
+     "provider": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d",
+     "receiver": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 23489712,
+    "time": "2025-10-02T11:10:35Z",
+    "kind": "SetDonationProtection",
+    "fields": {
+     "donation_protection_period": 60,
+     "donation_protection_lp_threshold": 1000000000000000000,
+     "donation_shares_max_ratio": 100000000000000000
+    },
+    "tx": "0x483e9250f7171aa5ead41695f5a6aa96675005d1872f7b09a4d370a4b65d3dcd",
+    "note": "operations tape"
+   },
+   {
+    "block": 25332492,
+    "time": "2026-06-16T20:30:59Z",
+    "kind": "SetDonationProtection",
+    "fields": {
+     "donation_protection_period": 3600,
+     "donation_protection_lp_threshold": 10000000000000000,
+     "donation_shares_max_ratio": 100000000000000000
+    },
+    "tx": "0x6a6111a0d4a459df5979599a487f01d491b230523d46b68598669cf38488cf22",
+    "note": "operations tape"
+   }
+  ],
+  "lifetime_totals": {
+   "swaps": 40063,
+   "swap_volume_crvusd": 1580413170.2020214,
+   "swap_fees_crvusd": 16294661.33841127,
+   "donation_events": 22650,
+   "donations_crvusd": 4136208.435102683,
+   "liquidity_events": 30403,
+   "pool_value_at_head_crvusd_price_scale": 21114814.449169714,
+   "lp_supply_at_head": 31911.194160735096,
+   "virtual_price_at_head": 1.112152476864228,
+   "xcp_profit_at_head": 1.2076538485567756
+  },
+  "realised_swap_fee_by_parameter_regime": [
+   {
+    "policy_address": "none",
+    "mid_fee_bp": 100.0,
+    "out_fee_bp": 100.0,
+    "fee_gamma": 0.003,
+    "first_swap_block": 23434111,
+    "last_swap_block": 26576568,
+    "swaps": 40063,
+    "volume_crvusd": 1580413170.2020214,
+    "fee_crvusd": 16294661.33841127,
+    "volume_weighted_fee_bp": 103.10380630609623,
+    "swap_fee_bp_quantiles": {
+     "min": 0.0,
+     "p1": 99.97787419490018,
+     "p5": 99.99699171385,
+     "p25": 99.99964894107512,
+     "p50": 99.99999035529765,
+     "p75": 100.0,
+     "p95": 100.0,
+     "p99": 100.0,
+     "max": 100.0
+    }
+   }
+  ],
+  "realised_swap_fee_by_month": {
+   "2025-09": {
+    "swaps": 86.0,
+    "volume_crvusd": 367018.62888498435,
+    "volume_weighted_fee_bp": 99.86225446821652,
+    "median_fee_bp": 99.99990380486066
+   },
+   "2025-10": {
+    "swaps": 5000.0,
+    "volume_crvusd": 115608680.88609673,
+    "volume_weighted_fee_bp": 100.47469864784138,
+    "median_fee_bp": 100.0
+   },
+   "2025-11": {
+    "swaps": 8695.0,
+    "volume_crvusd": 245352074.60983577,
+    "volume_weighted_fee_bp": 101.28713560723303,
+    "median_fee_bp": 99.99989686696358
+   },
+   "2025-12": {
+    "swaps": 8227.0,
+    "volume_crvusd": 281454274.6598214,
+    "volume_weighted_fee_bp": 100.13221488127033,
+    "median_fee_bp": 99.99998840779006
+   },
+   "2026-01": {
+    "swaps": 3228.0,
+    "volume_crvusd": 221060854.5285144,
+    "volume_weighted_fee_bp": 100.43488300763322,
+    "median_fee_bp": 100.0
+   },
+   "2026-02": {
+    "swaps": 2647.0,
+    "volume_crvusd": 159781739.03277254,
+    "volume_weighted_fee_bp": 111.89499624784158,
+    "median_fee_bp": 100.0
+   },
+   "2026-03": {
+    "swaps": 1875.0,
+    "volume_crvusd": 132881935.09448887,
+    "volume_weighted_fee_bp": 111.25836271345338,
+    "median_fee_bp": 100.0
+   },
+   "2026-04": {
+    "swaps": 1204.0,
+    "volume_crvusd": 147365733.16913503,
+    "volume_weighted_fee_bp": 105.27060185780311,
+    "median_fee_bp": 99.99997939557477
+   },
+   "2026-05": {
+    "swaps": 851.0,
+    "volume_crvusd": 115020046.61239307,
+    "volume_weighted_fee_bp": 100.06193078115444,
+    "median_fee_bp": 99.9999829499531
+   },
+   "2026-06": {
+    "swaps": 2052.0,
+    "volume_crvusd": 69864944.09415706,
+    "volume_weighted_fee_bp": 100.11123212221293,
+    "median_fee_bp": 100.0
+   },
+   "2026-07": {
+    "swaps": 1192.0,
+    "volume_crvusd": 22734984.015405763,
+    "volume_weighted_fee_bp": 99.8663890048678,
+    "median_fee_bp": 100.0
+   },
+   "2026-08": {
+    "swaps": 904.0,
+    "volume_crvusd": 15867394.523380488,
+    "volume_weighted_fee_bp": 96.8294838859543,
+    "median_fee_bp": 99.99989374171517
+   },
+   "2026-09": {
+    "swaps": 917.0,
+    "volume_crvusd": 12415274.877767716,
+    "volume_weighted_fee_bp": 94.69514027220096,
+    "median_fee_bp": 99.99984698250594
+   },
+   "2026-10": {
+    "swaps": 853.0,
+    "volume_crvusd": 13159969.757544182,
+    "volume_weighted_fee_bp": 96.94867984693406,
+    "median_fee_bp": 100.0
+   },
+   "2026-11": {
+    "swaps": 1415.0,
+    "volume_crvusd": 17658597.702459168,
+    "volume_weighted_fee_bp": 105.26860793628848,
+    "median_fee_bp": 100.0
+   },
+   "2026-12": {
+    "swaps": 917.0,
+    "volume_crvusd": 9819648.009364376,
+    "volume_weighted_fee_bp": 128.45389004969024,
+    "median_fee_bp": 100.0
+   }
+  }
+ },
+ "tbtc_v21": {
+  "pool": "tbtc_v21",
+  "address": "0xf1f435b05d255a5dbde37333c0f61da6f69c6127",
+  "wrapper": "tBTC",
+  "version": "v21",
+  "coins": [
+   {
+    "index": 0,
+    "symbol": "crvUSD",
+    "address": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "decimals": 18
+   },
+   {
+    "index": 1,
+    "symbol": "tBTC",
+    "address": "0x18084fba666a33d37592fa2633fd49a74dd93a88",
+    "decimals": 18
+   }
+  ],
+  "lp_token": "the pool contract itself (ERC20, 18 decimals)",
+  "creation_block": 23433457,
+  "creation_time": "2025-09-24T14:21:11Z",
+  "creation_block_source": "derived creation-block search of the earlier acquisition (btc-pools-data-acquisition-20261207 readiness note); time from ~/datasets/ethereum/mainnet/headers/normalized/blocks.parquet",
+  "first_state_block": 23433548,
+  "first_state_time": "2025-09-24T14:39:47Z",
+  "first_liquidity_block": 23433548,
+  "first_liquidity_time": "2025-09-24T14:39:47Z",
+  "last_event_block": 26576612,
+  "last_event_time": "2026-12-07T06:41:59Z",
+  "last_block_with_liquidity": 26576612,
+  "last_block_with_liquidity_time": "2026-12-07T06:41:59Z",
+  "liquidity_at_head": true,
+  "data_head_block": 26576636,
+  "data_head_time": "2026-12-07T06:46:47Z",
+  "min_lp_supply_after_first_liquidity": 2.972048019996016,
+  "code": {
+   "version_string_on_chain": "v2.1.0d",
+   "family": "Curve Twocrypto-type pool (2 coins, LP token = pool, price_scale with oracle-driven re-pegs, donations, Vyper 0.4.3) with StableswapMath: stableswap-type invariant, amplification A only; gamma is stored but unused by the math",
+   "math_contract": "0x79839c2d74531a8222c0f555865aac1834e82e51",
+   "views_contract": "0x35048188c02cbc9239e1e5ecb3761ef9dfdcd31f",
+   "fee_receiver": "0xa2bcd1a4efbd04b63cd03f5aff2561106ebcce00",
+   "policy_slot_at_head": null,
+   "source_note": "legacy: Twocrypto \"v2.1.0d\" (source stored at curve/demand_hedge_cost/.../20261018-bayesian-flow/source/pool.vy); admin fee and re-peg rule as in the source; no LP-xcp floor storage, no reserved_profit_fraction, no policy hook",
+   "invariant": "stableswap invariant on xp = [balance0, balance1*precision*price_scale/1e18]; Ann = A_stored*N/A_MULTIPLIER with A_MULTIPLIER = 1e4, N = 2, i.e. Curve stableswap A = A_stored/1e4 = 9; fee = dynamic fee of Curve crypto pools (mid_fee at balance, out_fee at imbalance, fee_gamma). gamma is unused."
+  },
+  "parameters_at_head": {
+   "A_stored": 90000,
+   "A_curve_stableswap": 9.0,
+   "gamma_stored": 1000000000000000,
+   "mid_fee_bp": 100.0,
+   "out_fee_bp": 100.0,
+   "fee_gamma": 0.003,
+   "allowed_extra_profit": 1e-10,
+   "adjustment_step": 1e-07,
+   "adjustment_step_min": null,
+   "adjustment_step_max": null,
+   "ma_time_stored": 866,
+   "ma_time_stored_meaning": "e-fold time constant in seconds: oracle alpha = exp(-dt/ma_time_stored); half-life = ma_time_stored*ln2",
+   "ma_time_half_life_s": 600.2654583649127,
+   "ma_time_getter_on_chain": 601,
+   "admin_fee_fraction": 0.0,
+   "reserved_profit_fraction": null,
+   "profit_share_reserved_from_repegs": "0.5 (fixed rule in the code: a re-peg is allowed only while vp_after >= max(1, (xcp_profit+1)/2) + allowed_extra_profit, i.e. half of the profit is kept)",
+   "donation": {
+    "duration_s": 604800,
+    "shares_max_ratio": 0.1,
+    "protection_period_s": 3600,
+    "protection_lp_threshold": 0.01,
+    "protection_extension_remainder": null,
+    "donation_shares_at_head": 1.3523410206725286
+   },
+   "policy_contract": null
+  },
+  "parameter_history_from_state_series": {
+   "A_stored": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 90000
+    }
+   ],
+   "gamma_stored": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 1000000000000000
+    }
+   ],
+   "mid_fee_bp": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 100.0
+    }
+   ],
+   "out_fee_bp": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 100.0
+    }
+   ],
+   "fee_gamma": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 0.003
+    }
+   ],
+   "allowed_extra_profit": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 1e-10
+    }
+   ],
+   "adjustment_step": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 1e-07
+    }
+   ],
+   "ma_time_stored": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 866
+    }
+   ],
+   "admin_fee": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 0.0
+    }
+   ],
+   "periphery_MATH_slot0": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": "693722885874625905907834533883991400904015752785"
+    }
+   ],
+   "periphery_VIEW_slot1": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": "302676997853188776527081547165702984410450416415"
+    }
+   ],
+   "donation_duration_s": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 604800
+    }
+   ],
+   "donation_shares_max_ratio": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 0.1
+    }
+   ],
+   "donation_protection_period_s": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 600
+    },
+    {
+     "block": 23489712,
+     "time": "2025-10-02T11:10:35Z",
+     "old": 600,
+     "new": 60
+    },
+    {
+     "block": 25332492,
+     "time": "2026-06-16T20:30:59Z",
+     "old": 60,
+     "new": 3600
+    }
+   ],
+   "donation_protection_lp_threshold": [
+    {
+     "block": 23433548,
+     "time": "2025-09-24T14:39:47Z",
+     "old": null,
+     "new": 0.2
+    },
+    {
+     "block": 23489712,
+     "time": "2025-10-02T11:10:35Z",
+     "old": 0.2,
+     "new": 1.0
+    },
+    {
+     "block": 25332492,
+     "time": "2026-06-16T20:30:59Z",
+     "old": 1.0,
+     "new": 0.01
+    }
+   ]
+  },
+  "parameter_history_note": "Each list starts with the first state of the stored series (old=null). The state series starts at the first event block the replay holds; for the May26 pools that is the initialisation block (before the first deposit), so values before it (deployment values) are in deployment_values.",
+  "deployment_values": {
+   "source": "yb/repeg_and_arbitrage/marks_and_policy_ledger/policy_regimes.csv, row \"pool deployment\" (derived from stored eth_call anchors at the deployment block)",
+   "start_block": 23433458,
+   "mid_fee_raw": 100000000,
+   "out_fee_raw": 100000000,
+   "fee_gamma_raw": 3000000000000000,
+   "adjustment_step": "100000000000",
+   "reserved_profit_fraction_raw": null,
+   "admin_fee_raw": 0,
+   "ma_time_raw": 866,
+   "donation_protection_period_s": 600,
+   "donation_protection_lp_threshold_raw": 200000000000000000,
+   "donation_shares_max_ratio_raw": 100000000000000000,
+   "donation_duration_s": 604800,
+   "initial_A_gamma": "30625413022884461711703714669859139031040000"
+  },
+  "parameter_events_from_logs": [
+   {
+    "block": 23433548,
+    "time": null,
+    "kind": "AddLiquidity",
+    "fields": {
+     "token_amounts": [
+      1000000000000000000000,
+      8833062515395392
+     ],
+     "fee": 0,
+     "token_supply": 2972048019996016058,
+     "price_scale": 113000000000000006291456,
+     "provider": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d",
+     "receiver": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 23489712,
+    "time": "2025-10-02T11:10:35Z",
+    "kind": "SetDonationProtection",
+    "fields": {
+     "donation_protection_period": 60,
+     "donation_protection_lp_threshold": 1000000000000000000,
+     "donation_shares_max_ratio": 100000000000000000
+    },
+    "tx": "0x483e9250f7171aa5ead41695f5a6aa96675005d1872f7b09a4d370a4b65d3dcd",
+    "note": "operations tape"
+   },
+   {
+    "block": 25332492,
+    "time": "2026-06-16T20:30:59Z",
+    "kind": "SetDonationProtection",
+    "fields": {
+     "donation_protection_period": 3600,
+     "donation_protection_lp_threshold": 10000000000000000,
+     "donation_shares_max_ratio": 100000000000000000
+    },
+    "tx": "0x6a6111a0d4a459df5979599a487f01d491b230523d46b68598669cf38488cf22",
+    "note": "operations tape"
+   }
+  ],
+  "lifetime_totals": {
+   "swaps": 40012,
+   "swap_volume_crvusd": 805791659.1790057,
+   "swap_fees_crvusd": 8335534.084006062,
+   "donation_events": 20118,
+   "donations_crvusd": 2289802.559989525,
+   "liquidity_events": 26091,
+   "pool_value_at_head_crvusd_price_scale": 607679.9858650593,
+   "lp_supply_at_head": 1102.0615375616217,
+   "virtual_price_at_head": 1.1219163978698954,
+   "xcp_profit_at_head": 1.234707179953323
+  },
+  "realised_swap_fee_by_parameter_regime": [
+   {
+    "policy_address": "none",
+    "mid_fee_bp": 100.0,
+    "out_fee_bp": 100.0,
+    "fee_gamma": 0.003,
+    "first_swap_block": 23434255,
+    "last_swap_block": 26576557,
+    "swaps": 40012,
+    "volume_crvusd": 805791659.1790057,
+    "fee_crvusd": 8335534.084006062,
+    "volume_weighted_fee_bp": 103.44527631992194,
+    "swap_fee_bp_quantiles": {
+     "min": 99.99999965238194,
+     "p1": 99.99999999999582,
+     "p5": 99.9999999999996,
+     "p25": 99.99999999999994,
+     "p50": 100.0,
+     "p75": 100.0,
+     "p95": 100.0,
+     "p99": 100.0,
+     "max": 100.0
+    }
+   }
+  ],
+  "realised_swap_fee_by_month": {
+   "2025-09": {
+    "swaps": 72.0,
+    "volume_crvusd": 233196.71359033152,
+    "volume_weighted_fee_bp": 99.9420704321377,
+    "median_fee_bp": 99.99999999999994
+   },
+   "2025-10": {
+    "swaps": 5432.0,
+    "volume_crvusd": 104533213.23963077,
+    "volume_weighted_fee_bp": 100.17601285438639,
+    "median_fee_bp": 100.0
+   },
+   "2025-11": {
+    "swaps": 6945.0,
+    "volume_crvusd": 130965604.11420302,
+    "volume_weighted_fee_bp": 103.42995057112178,
+    "median_fee_bp": 100.0
+   },
+   "2025-12": {
+    "swaps": 7517.0,
+    "volume_crvusd": 134618449.9129029,
+    "volume_weighted_fee_bp": 103.135021849756,
+    "median_fee_bp": 100.0
+   },
+   "2026-01": {
+    "swaps": 4364.0,
+    "volume_crvusd": 104726429.53403327,
+    "volume_weighted_fee_bp": 100.38844678904982,
+    "median_fee_bp": 100.0
+   },
+   "2026-02": {
+    "swaps": 3494.0,
+    "volume_crvusd": 80623855.53231752,
+    "volume_weighted_fee_bp": 110.91378118056909,
+    "median_fee_bp": 100.0
+   },
+   "2026-03": {
+    "swaps": 2925.0,
+    "volume_crvusd": 65275965.49361591,
+    "volume_weighted_fee_bp": 110.30724328803049,
+    "median_fee_bp": 100.0
+   },
+   "2026-04": {
+    "swaps": 1238.0,
+    "volume_crvusd": 73932032.26552483,
+    "volume_weighted_fee_bp": 104.68943427785447,
+    "median_fee_bp": 100.0
+   },
+   "2026-05": {
+    "swaps": 942.0,
+    "volume_crvusd": 52596845.44837683,
+    "volume_weighted_fee_bp": 100.06943904605313,
+    "median_fee_bp": 100.0
+   },
+   "2026-06": {
+    "swaps": 1964.0,
+    "volume_crvusd": 32754963.21389181,
+    "volume_weighted_fee_bp": 100.11737629970912,
+    "median_fee_bp": 100.0
+   },
+   "2026-07": {
+    "swaps": 1197.0,
+    "volume_crvusd": 8888298.96293563,
+    "volume_weighted_fee_bp": 99.84273714438811,
+    "median_fee_bp": 100.0
+   },
+   "2026-08": {
+    "swaps": 733.0,
+    "volume_crvusd": 5747192.461379059,
+    "volume_weighted_fee_bp": 95.94917550820651,
+    "median_fee_bp": 99.99999999999999
+   },
+   "2026-09": {
+    "swaps": 721.0,
+    "volume_crvusd": 3421005.8360686493,
+    "volume_weighted_fee_bp": 92.93113390672175,
+    "median_fee_bp": 99.99999999999999
+   },
+   "2026-10": {
+    "swaps": 635.0,
+    "volume_crvusd": 3248895.7021688838,
+    "volume_weighted_fee_bp": 94.9887623592758,
+    "median_fee_bp": 100.0
+   },
+   "2026-11": {
+    "swaps": 1360.0,
+    "volume_crvusd": 3498284.128977922,
+    "volume_weighted_fee_bp": 99.82308844710879,
+    "median_fee_bp": 100.0
+   },
+   "2026-12": {
+    "swaps": 473.0,
+    "volume_crvusd": 727426.6193884551,
+    "volume_weighted_fee_bp": 106.47450730177428,
+    "median_fee_bp": 100.0
+   }
+  }
+ },
+ "wbtc_v3": {
+  "pool": "wbtc_v3",
+  "address": "0x313698667d7fdd6789a9bc70821309ff891e729a",
+  "wrapper": "WBTC",
+  "version": "v3",
+  "coins": [
+   {
+    "index": 0,
+    "symbol": "crvUSD",
+    "address": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "decimals": 18
+   },
+   {
+    "index": 1,
+    "symbol": "WBTC",
+    "address": "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599",
+    "decimals": 8
+   }
+  ],
+  "lp_token": "the pool contract itself (ERC20, 18 decimals)",
+  "creation_block": 25145898,
+  "creation_time": "2026-05-21T20:04:35Z",
+  "creation_block_source": "derived creation-block search of the earlier acquisition (btc-pools-data-acquisition-20261207 readiness note); time from ~/datasets/ethereum/mainnet/headers/normalized/blocks.parquet",
+  "first_state_block": 25170944,
+  "first_state_time": "2026-05-25T07:52:23Z",
+  "first_liquidity_block": 25170949,
+  "first_liquidity_time": "2026-05-25T07:53:23Z",
+  "last_event_block": 26576625,
+  "last_event_time": "2026-12-07T06:44:35Z",
+  "last_block_with_liquidity": 26576625,
+  "last_block_with_liquidity_time": "2026-12-07T06:44:35Z",
+  "liquidity_at_head": true,
+  "data_head_block": 26576636,
+  "data_head_time": "2026-12-07T06:46:47Z",
+  "min_lp_supply_after_first_liquidity": 0.2779118565300876,
+  "code": {
+   "version_string_on_chain": "v3.0.0",
+   "family": "Curve Twocrypto-type pool (2 coins, LP token = pool, price_scale with oracle-driven re-pegs, donations, Vyper 0.4.3) with StableswapMath: stableswap-type invariant, amplification A only; gamma is stored but unused by the math",
+   "math_contract": "0xbfddf58cb6ef84e115ff47c10e49a80b2653ea13",
+   "views_contract": "0x1d788b7ab488baf5e6c3609cf7f9c9b940c4c867",
+   "fee_receiver": "0xa2bcd1a4efbd04b63cd03f5aff2561106ebcce00",
+   "policy_slot_at_head": "0x8c8cd70277b02e24aa9afe3dbad1ee10443eff2d",
+   "source_note": "May26: Twocrypto \"v3.0.0\" (source port in yb/repeg_and_arbitrage/historical_exposure_panel/src/replacement_vendor/cryptopool.py); adds policy hook (price_scale target and fee), lp_xcp_profit floor, reserved_profit_fraction, donation parameters, LP allowlist",
+   "invariant": "stableswap invariant on xp = [balance0, balance1*precision*price_scale/1e18]; Ann = A_stored*N/A_MULTIPLIER with A_MULTIPLIER = 1e4, N = 2, i.e. Curve stableswap A = A_stored/1e4 = 5; fee = dynamic fee of Curve crypto pools (mid_fee at balance, out_fee at imbalance, fee_gamma). gamma is unused."
+  },
+  "parameters_at_head": {
+   "A_stored": 50000,
+   "A_curve_stableswap": 5.0,
+   "gamma_stored": 11111111111,
+   "mid_fee_bp": 130.0,
+   "out_fee_bp": 130.0,
+   "fee_gamma": 0.03,
+   "allowed_extra_profit": null,
+   "adjustment_step": null,
+   "adjustment_step_min": 1e-10,
+   "adjustment_step_max": 0.006,
+   "ma_time_stored": 865,
+   "ma_time_stored_meaning": "e-fold time constant in seconds: oracle alpha = exp(-dt/ma_time_stored); half-life = ma_time_stored*ln2",
+   "ma_time_half_life_s": 599.5723111843527,
+   "ma_time_getter_on_chain": 600,
+   "admin_fee_fraction": 0.0,
+   "reserved_profit_fraction": 0.4875,
+   "profit_share_reserved_from_repegs": 0.4875,
+   "donation": {
+    "duration_s": 604800,
+    "shares_max_ratio": 0.1,
+    "protection_period_s": 600,
+    "protection_lp_threshold": 0.2,
+    "protection_extension_remainder": 0.0737729586188816,
+    "donation_shares_at_head": 14.259184418091461
+   },
+   "policy_contract": "0x8c8cd70277b02e24aa9afe3dbad1ee10443eff2d"
+  },
+  "parameter_history_from_state_series": {
+   "A_stored": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 50000
+    }
+   ],
+   "gamma_stored": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 11111111111
+    }
+   ],
+   "mid_fee_bp": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 146.0
+    },
+    {
+     "block": 25776707,
+     "time": "2026-08-17T18:50:35Z",
+     "old": 146.0,
+     "new": 128.0
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 128.0,
+     "new": 130.0
+    }
+   ],
+   "out_fee_bp": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 170.0
+    },
+    {
+     "block": 25776707,
+     "time": "2026-08-17T18:50:35Z",
+     "old": 170.0,
+     "new": 328.0
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 328.0,
+     "new": 130.0
+    }
+   ],
+   "fee_gamma": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 0.054202748
+    },
+    {
+     "block": 25776707,
+     "time": "2026-08-17T18:50:35Z",
+     "old": 0.054202748,
+     "new": 0.03
+    }
+   ],
+   "adjustment_step_min": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 1e-10
+    }
+   ],
+   "adjustment_step_max": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 0.005
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 0.005,
+     "new": 0.006
+    }
+   ],
+   "ma_time_stored": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 865
+    }
+   ],
+   "admin_fee": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 0.0
+    }
+   ],
+   "reserved_profit_fraction": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 0.3010101009
+    },
+    {
+     "block": 25776707,
+     "time": "2026-08-17T18:50:35Z",
+     "old": 0.3010101009,
+     "new": 0.36
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 0.36,
+     "new": 0.3
+    },
+    {
+     "block": 26465258,
+     "time": "2026-11-21T18:26:11Z",
+     "old": 0.3,
+     "new": 0.4875
+    }
+   ],
+   "policy_contract": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": null
+    },
+    {
+     "block": 25776707,
+     "time": "2026-08-17T18:50:35Z",
+     "old": null,
+     "new": "0xe050e36847df1aeec5c57414a6370dddf2ab7532"
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": "0xe050e36847df1aeec5c57414a6370dddf2ab7532",
+     "new": "0x0436c0648afd66de23f86f23cb42884304743efa"
+    },
+    {
+     "block": 26465258,
+     "time": "2026-11-21T18:26:11Z",
+     "old": "0x0436c0648afd66de23f86f23cb42884304743efa",
+     "new": "0x8c8cd70277b02e24aa9afe3dbad1ee10443eff2d"
+    }
+   ],
+   "donation_duration_s": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 604800
+    }
+   ],
+   "donation_shares_max_ratio": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 0.1
+    }
+   ],
+   "donation_protection_period_s": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 600
+    }
+   ],
+   "donation_protection_lp_threshold": [
+    {
+     "block": 25170944,
+     "time": "2026-05-25T07:52:23Z",
+     "old": null,
+     "new": 0.2
+    }
+   ]
+  },
+  "parameter_history_note": "Each list starts with the first state of the stored series (old=null). The state series starts at the first event block the replay holds; for the May26 pools that is the initialisation block (before the first deposit), so values before it (deployment values) are in deployment_values.",
+  "deployment_values": {
+   "source": "yb/repeg_and_arbitrage/marks_and_policy_ledger/policy_regimes.csv, row \"pool deployment\" (derived from stored eth_call anchors at the deployment block)",
+   "start_block": 25145899,
+   "mid_fee_raw": 146000000,
+   "out_fee_raw": 170000000,
+   "fee_gamma_raw": 54202748000000000,
+   "adjustment_step": "[100000000, 5000000000000000]",
+   "reserved_profit_fraction_raw": 5000000000,
+   "admin_fee_raw": 5000000000,
+   "ma_time_raw": 865,
+   "donation_protection_period_s": 600,
+   "donation_protection_lp_threshold_raw": 200000000000000000,
+   "donation_shares_max_ratio_raw": 100000000000000000,
+   "donation_duration_s": 604800,
+   "initial_A_gamma": "17014118346046923173168730371588421683911111"
+  },
+  "parameter_events_from_logs": [
+   {
+    "block": 25170944,
+    "time": null,
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3010101009,
+     "admin_fee": 0
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170944,
+    "time": null,
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x0000000000000000000000000000000000000000"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170944,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170944,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0x651d4b8168488fa163d85304662e8278d4c55baa"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170944,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0xf96ff1189f1c2977b37e5df01962e1895bcc3d6a"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170944,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0x0000000000000000000000000000000000000000"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170949,
+    "time": null,
+    "kind": "AddLiquidity",
+    "fields": {
+     "token_amounts": [
+      77235000000000001310,
+      100000
+     ],
+     "fee": 0,
+     "token_supply": 277911856530087613,
+     "price_scale": 77235000000000001310720,
+     "provider": "0x651d4b8168488fa163d85304662e8278d4c55baa",
+     "receiver": "0x7b9817eb5c49a99875138a5d52bf64a8b2cffffe"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25776707,
+    "time": "2026-08-17T18:50:35Z",
+    "kind": "NewParameters",
+    "fields": {
+     "mid_fee": 128000000,
+     "out_fee": 328000000,
+     "fee_gamma": 30000000000000000,
+     "adjustment_step_min": 100000000,
+     "adjustment_step_max": 5000000000000000,
+     "ma_time": 865
+    },
+    "tx": "0xf36b7a1cdc562dc9a7892b2c3feb2a507fc47590492806bd3762004ec55d9396",
+    "note": "operations tape"
+   },
+   {
+    "block": 25776707,
+    "time": "2026-08-17T18:50:35Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3600000000,
+     "admin_fee": 0
+    },
+    "tx": "0xf36b7a1cdc562dc9a7892b2c3feb2a507fc47590492806bd3762004ec55d9396",
+    "note": "operations tape"
+   },
+   {
+    "block": 25776707,
+    "time": "2026-08-17T18:50:35Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0xe050e36847df1aeec5c57414a6370dddf2ab7532"
+    },
+    "tx": "0xf36b7a1cdc562dc9a7892b2c3feb2a507fc47590492806bd3762004ec55d9396",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "NewParameters",
+    "fields": {
+     "mid_fee": 130000000,
+     "out_fee": 130000000,
+     "fee_gamma": 30000000000000000,
+     "adjustment_step_min": 100000000,
+     "adjustment_step_max": 6000000000000000,
+     "ma_time": 865
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3000000000,
+     "admin_fee": 0
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x0436c0648afd66de23f86f23cb42884304743efa"
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 26465258,
+    "time": "2026-11-21T18:26:11Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 4875000000,
+     "admin_fee": 0
+    },
+    "tx": "0x829f4db1eff170292184da6e1a39ae5a5bb4bc0066e9dba5e795b63e141f9b4b",
+    "note": "operations tape"
+   },
+   {
+    "block": 26465258,
+    "time": "2026-11-21T18:26:11Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x8c8cd70277b02e24aa9afe3dbad1ee10443eff2d"
+    },
+    "tx": "0x829f4db1eff170292184da6e1a39ae5a5bb4bc0066e9dba5e795b63e141f9b4b",
+    "note": "operations tape"
+   }
+  ],
+  "lifetime_totals": {
+   "swaps": 8656,
+   "swap_volume_crvusd": 236292136.15338454,
+   "swap_fees_crvusd": 2726447.234910882,
+   "donation_events": 6309,
+   "donations_crvusd": 208665.87110731815,
+   "liquidity_events": 11394,
+   "pool_value_at_head_crvusd_price_scale": 46281370.66190156,
+   "lp_supply_at_head": 85347.6283389066,
+   "virtual_price_at_head": 1.0234370486192268,
+   "xcp_profit_at_head": 1.0652024365667914
+  },
+  "realised_swap_fee_by_parameter_regime": [
+   {
+    "policy_address": "none",
+    "mid_fee_bp": 146.0,
+    "out_fee_bp": 170.0,
+    "fee_gamma": 0.054202748,
+    "first_swap_block": 25171336,
+    "last_swap_block": 25776572,
+    "swaps": 2412,
+    "volume_crvusd": 55857914.679603234,
+    "fee_crvusd": 876938.5842292884,
+    "volume_weighted_fee_bp": 156.99450816582424,
+    "swap_fee_bp_quantiles": {
+     "min": 0.0,
+     "p1": 0.0,
+     "p5": 145.99975944313434,
+     "p25": 146.0356793400515,
+     "p50": 148.61211542695358,
+     "p75": 158.37103497345038,
+     "p95": 162.68294228917608,
+     "p99": 163.73614008780817,
+     "max": 164.392198
+    }
+   },
+   {
+    "policy_address": "0xe050e36847df1aeec5c57414a6370dddf2ab7532",
+    "mid_fee_bp": 128.0,
+    "out_fee_bp": 328.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 25776877,
+    "last_swap_block": 25928284,
+    "swaps": 653,
+    "volume_crvusd": 14044230.067545585,
+    "fee_crvusd": 292770.89146223164,
+    "volume_weighted_fee_bp": 208.46346866588837,
+    "swap_fee_bp_quantiles": {
+     "min": 0.0,
+     "p1": 0.0,
+     "p5": 0.0,
+     "p25": 128.8275845,
+     "p50": 217.1379862540653,
+     "p75": 278.76420377457237,
+     "p95": 294.3619632246924,
+     "p99": 295.7626912887398,
+     "max": 296.64015412700707
+    }
+   },
+   {
+    "policy_address": "0x0436c0648afd66de23f86f23cb42884304743efa",
+    "mid_fee_bp": 130.0,
+    "out_fee_bp": 130.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 25928773,
+    "last_swap_block": 26465131,
+    "swaps": 3033,
+    "volume_crvusd": 66140084.13636328,
+    "fee_crvusd": 830444.7364897658,
+    "volume_weighted_fee_bp": 125.55846387761005,
+    "swap_fee_bp_quantiles": {
+     "min": 0.0,
+     "p1": 129.44959787357962,
+     "p5": 129.99902279539745,
+     "p25": 129.99977679131047,
+     "p50": 129.99999999999997,
+     "p75": 130.0,
+     "p95": 130.0,
+     "p99": 130.0,
+     "max": 130.0
+    }
+   },
+   {
+    "policy_address": "0x8c8cd70277b02e24aa9afe3dbad1ee10443eff2d",
+    "mid_fee_bp": 130.0,
+    "out_fee_bp": 130.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 26465450,
+    "last_swap_block": 26576625,
+    "swaps": 2558,
+    "volume_crvusd": 100249907.26987244,
+    "fee_crvusd": 726293.0227295961,
+    "volume_weighted_fee_bp": 72.4482488322326,
+    "swap_fee_bp_quantiles": {
+     "min": 0.0,
+     "p1": 29.998435392144955,
+     "p5": 29.9993741037517,
+     "p25": 30.0,
+     "p50": 30.677584,
+     "p75": 48.75162515891082,
+     "p95": 199.99992475091918,
+     "p99": 200.0,
+     "max": 200.0
+    }
+   }
+  ],
+  "realised_swap_fee_by_month": {
+   "2026-05": {
+    "swaps": 83.0,
+    "volume_crvusd": 838929.8938509574,
+    "volume_weighted_fee_bp": 146.16903738574706,
+    "median_fee_bp": 146.01468
+   },
+   "2026-06": {
+    "swaps": 1140.0,
+    "volume_crvusd": 30662199.3835516,
+    "volume_weighted_fee_bp": 163.18475094249843,
+    "median_fee_bp": 158.18803107196567
+   },
+   "2026-07": {
+    "swaps": 942.0,
+    "volume_crvusd": 21696410.852226954,
+    "volume_weighted_fee_bp": 150.00817555769203,
+    "median_fee_bp": 146.08178137591588
+   },
+   "2026-08": {
+    "swaps": 734.0,
+    "volume_crvusd": 15703738.791012086,
+    "volume_weighted_fee_bp": 194.3788836128183,
+    "median_fee_bp": 146.03068367916984
+   },
+   "2026-09": {
+    "swaps": 1081.0,
+    "volume_crvusd": 17598418.970637213,
+    "volume_weighted_fee_bp": 128.05443594057812,
+    "median_fee_bp": 129.99996190451782
+   },
+   "2026-10": {
+    "swaps": 1019.0,
+    "volume_crvusd": 18329469.773481674,
+    "volume_weighted_fee_bp": 120.81072807136684,
+    "median_fee_bp": 129.99999999999977
+   },
+   "2026-11": {
+    "swaps": 2075.0,
+    "volume_crvusd": 69455383.38724875,
+    "volume_weighted_fee_bp": 84.80973928455822,
+    "median_fee_bp": 92.59973181537566
+   },
+   "2026-12": {
+    "swaps": 1582.0,
+    "volume_crvusd": 62007585.1013753,
+    "volume_weighted_fee_bp": 88.25829956679209,
+    "median_fee_bp": 31.36900841898711
+   }
+  },
+  "bank_policy_config_at_head": {
+   "policy": "0x8c8cd70277b02e24aa9afe3dbad1ee10443eff2d",
+   "contract": "YBOraclizedPolicy (Blockscout verified source: ~/datasets/blockscout/verified_contracts/0x8c8cd70277b02e24aa9afe3dbad1ee10443eff2d.json)",
+   "read": "eth_call config() at block 26,576,636 (stored: rpc_snapshots/minisim_gain_attribution_20261210), no SetPolicyConfig/other policy log in blocks 26,465,000-26,576,636",
+   "fee": {
+    "base_fee_bp": 30.0,
+    "capture": 0.875,
+    "fallback_fee_bp": 200.0,
+    "relax_time_s": 90
+   },
+   "driver": {
+    "fast_half_life_s": 7200,
+    "slow_half_life_s": 18000,
+    "trend_gate": 0.0028,
+    "step_cap": 0.003,
+    "report_lifetime_s": 5400
+   },
+   "active_from_block": 26465258,
+   "fee_rule_text": "a swap toward the oracle report pays base_fee plus capture*(edge above base_fee), at most fallback_fee; every other operation pays fallback_fee; discount fades with sqrt(report age), gone at relax_time"
+  }
+ },
+ "cbbtc_v3": {
+  "pool": "cbbtc_v3",
+  "address": "0x862cb4e988fb66e72f128d1183829f8c05b6c6a0",
+  "wrapper": "cbBTC",
+  "version": "v3",
+  "coins": [
+   {
+    "index": 0,
+    "symbol": "crvUSD",
+    "address": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "decimals": 18
+   },
+   {
+    "index": 1,
+    "symbol": "cbBTC",
+    "address": "0xcbb7c0000ab88b473b1f5afd9ef808440eed33bf",
+    "decimals": 8
+   }
+  ],
+  "lp_token": "the pool contract itself (ERC20, 18 decimals)",
+  "creation_block": 25145899,
+  "creation_time": "2026-05-21T20:04:47Z",
+  "creation_block_source": "derived creation-block search of the earlier acquisition (btc-pools-data-acquisition-20261207 readiness note); time from ~/datasets/ethereum/mainnet/headers/normalized/blocks.parquet",
+  "first_state_block": 25170951,
+  "first_state_time": "2026-05-25T07:53:47Z",
+  "first_liquidity_block": 25170954,
+  "first_liquidity_time": "2026-05-25T07:54:23Z",
+  "last_event_block": 26576636,
+  "last_event_time": "2026-12-07T06:46:47Z",
+  "last_block_with_liquidity": 26576636,
+  "last_block_with_liquidity_time": "2026-12-07T06:46:47Z",
+  "liquidity_at_head": true,
+  "data_head_block": 26576636,
+  "data_head_time": "2026-12-07T06:46:47Z",
+  "min_lp_supply_after_first_liquidity": 0.2779118565300876,
+  "code": {
+   "version_string_on_chain": "v3.0.0",
+   "family": "Curve Twocrypto-type pool (2 coins, LP token = pool, price_scale with oracle-driven re-pegs, donations, Vyper 0.4.3) with StableswapMath: stableswap-type invariant, amplification A only; gamma is stored but unused by the math",
+   "math_contract": "0xbfddf58cb6ef84e115ff47c10e49a80b2653ea13",
+   "views_contract": "0x1d788b7ab488baf5e6c3609cf7f9c9b940c4c867",
+   "fee_receiver": "0xa2bcd1a4efbd04b63cd03f5aff2561106ebcce00",
+   "policy_slot_at_head": "0xe28a23c5bfd057dd0ed398fa6bb9d33abb41c044",
+   "source_note": "May26: Twocrypto \"v3.0.0\" (source port in yb/repeg_and_arbitrage/historical_exposure_panel/src/replacement_vendor/cryptopool.py); adds policy hook (price_scale target and fee), lp_xcp_profit floor, reserved_profit_fraction, donation parameters, LP allowlist",
+   "invariant": "stableswap invariant on xp = [balance0, balance1*precision*price_scale/1e18]; Ann = A_stored*N/A_MULTIPLIER with A_MULTIPLIER = 1e4, N = 2, i.e. Curve stableswap A = A_stored/1e4 = 5; fee = dynamic fee of Curve crypto pools (mid_fee at balance, out_fee at imbalance, fee_gamma). gamma is unused."
+  },
+  "parameters_at_head": {
+   "A_stored": 50000,
+   "A_curve_stableswap": 5.0,
+   "gamma_stored": 11111111111,
+   "mid_fee_bp": 130.0,
+   "out_fee_bp": 130.0,
+   "fee_gamma": 0.03,
+   "allowed_extra_profit": null,
+   "adjustment_step": null,
+   "adjustment_step_min": 1e-10,
+   "adjustment_step_max": 0.006,
+   "ma_time_stored": 865,
+   "ma_time_stored_meaning": "e-fold time constant in seconds: oracle alpha = exp(-dt/ma_time_stored); half-life = ma_time_stored*ln2",
+   "ma_time_half_life_s": 599.5723111843527,
+   "ma_time_getter_on_chain": 600,
+   "admin_fee_fraction": 0.0,
+   "reserved_profit_fraction": 0.45,
+   "profit_share_reserved_from_repegs": 0.45,
+   "donation": {
+    "duration_s": 604800,
+    "shares_max_ratio": 0.1,
+    "protection_period_s": 600,
+    "protection_lp_threshold": 0.2,
+    "protection_extension_remainder": 0.07594300121359539,
+    "donation_shares_at_head": 20.507668135035967
+   },
+   "policy_contract": "0xe28a23c5bfd057dd0ed398fa6bb9d33abb41c044"
+  },
+  "parameter_history_from_state_series": {
+   "A_stored": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 50000
+    }
+   ],
+   "gamma_stored": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 11111111111
+    }
+   ],
+   "mid_fee_bp": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 146.0
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": 146.0,
+     "new": 128.0
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 128.0,
+     "new": 130.0
+    }
+   ],
+   "out_fee_bp": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 170.0
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": 170.0,
+     "new": 328.0
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 328.0,
+     "new": 130.0
+    }
+   ],
+   "fee_gamma": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 0.054202748
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": 0.054202748,
+     "new": 0.03
+    }
+   ],
+   "adjustment_step_min": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 1e-10
+    }
+   ],
+   "adjustment_step_max": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 0.005
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 0.005,
+     "new": 0.006
+    }
+   ],
+   "ma_time_stored": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 865
+    }
+   ],
+   "admin_fee": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 0.0
+    }
+   ],
+   "reserved_profit_fraction": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 0.3010101009
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": 0.3010101009,
+     "new": 0.36
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 0.36,
+     "new": 0.3
+    },
+    {
+     "block": 26465258,
+     "time": "2026-11-21T18:26:11Z",
+     "old": 0.3,
+     "new": 0.45
+    }
+   ],
+   "policy_contract": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": null
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": null,
+     "new": "0x162ed6039dfd2591cdde024cef9af20a6abf1827"
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": "0x162ed6039dfd2591cdde024cef9af20a6abf1827",
+     "new": "0x038f549d21b9c22a26ada4da2ebf7cfd1c3ca22d"
+    },
+    {
+     "block": 26465258,
+     "time": "2026-11-21T18:26:11Z",
+     "old": "0x038f549d21b9c22a26ada4da2ebf7cfd1c3ca22d",
+     "new": "0xe28a23c5bfd057dd0ed398fa6bb9d33abb41c044"
+    }
+   ],
+   "donation_duration_s": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 604800
+    }
+   ],
+   "donation_shares_max_ratio": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 0.1
+    }
+   ],
+   "donation_protection_period_s": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 600
+    }
+   ],
+   "donation_protection_lp_threshold": [
+    {
+     "block": 25170951,
+     "time": "2026-05-25T07:53:47Z",
+     "old": null,
+     "new": 0.2
+    }
+   ]
+  },
+  "parameter_history_note": "Each list starts with the first state of the stored series (old=null). The state series starts at the first event block the replay holds; for the May26 pools that is the initialisation block (before the first deposit), so values before it (deployment values) are in deployment_values.",
+  "deployment_values": {
+   "source": "yb/repeg_and_arbitrage/marks_and_policy_ledger/policy_regimes.csv, row \"pool deployment\" (derived from stored eth_call anchors at the deployment block)",
+   "start_block": 25145900,
+   "mid_fee_raw": 146000000,
+   "out_fee_raw": 170000000,
+   "fee_gamma_raw": 54202748000000000,
+   "adjustment_step": "[100000000, 5000000000000000]",
+   "reserved_profit_fraction_raw": 5000000000,
+   "admin_fee_raw": 5000000000,
+   "ma_time_raw": 865,
+   "donation_protection_period_s": 600,
+   "donation_protection_lp_threshold_raw": 200000000000000000,
+   "donation_shares_max_ratio_raw": 100000000000000000,
+   "donation_duration_s": 604800,
+   "initial_A_gamma": "17014118346046923173168730371588421683911111"
+  },
+  "parameter_events_from_logs": [
+   {
+    "block": 25170951,
+    "time": null,
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3010101009,
+     "admin_fee": 0
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170951,
+    "time": null,
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x0000000000000000000000000000000000000000"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170951,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170951,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0x722fc3640ba007c3e9867ccdb0dca59f2e2f29f9"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170951,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0x04ca7a7e602335a261b63128e89d43b6fe1e2c87"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170951,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0x0000000000000000000000000000000000000000"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170954,
+    "time": null,
+    "kind": "AddLiquidity",
+    "fields": {
+     "token_amounts": [
+      77235000000000001310,
+      100000
+     ],
+     "fee": 0,
+     "token_supply": 277911856530087613,
+     "price_scale": 77235000000000001310720,
+     "provider": "0x722fc3640ba007c3e9867ccdb0dca59f2e2f29f9",
+     "receiver": "0x49f51d7e279252f3c9a09678fdc65b4dbd5cb196"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25860759,
+    "time": "2026-08-29T11:57:59Z",
+    "kind": "NewParameters",
+    "fields": {
+     "mid_fee": 128000000,
+     "out_fee": 328000000,
+     "fee_gamma": 30000000000000000,
+     "adjustment_step_min": 100000000,
+     "adjustment_step_max": 5000000000000000,
+     "ma_time": 865
+    },
+    "tx": "0x4633bf5ec4d1f9668b20b4968456c9a66bd9ae47fcf09a54b598ccfe551feb02",
+    "note": "operations tape"
+   },
+   {
+    "block": 25860759,
+    "time": "2026-08-29T11:57:59Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3600000000,
+     "admin_fee": 0
+    },
+    "tx": "0x4633bf5ec4d1f9668b20b4968456c9a66bd9ae47fcf09a54b598ccfe551feb02",
+    "note": "operations tape"
+   },
+   {
+    "block": 25860759,
+    "time": "2026-08-29T11:57:59Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x162ed6039dfd2591cdde024cef9af20a6abf1827"
+    },
+    "tx": "0x4633bf5ec4d1f9668b20b4968456c9a66bd9ae47fcf09a54b598ccfe551feb02",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "NewParameters",
+    "fields": {
+     "mid_fee": 130000000,
+     "out_fee": 130000000,
+     "fee_gamma": 30000000000000000,
+     "adjustment_step_min": 100000000,
+     "adjustment_step_max": 6000000000000000,
+     "ma_time": 865
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3000000000,
+     "admin_fee": 0
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x038f549d21b9c22a26ada4da2ebf7cfd1c3ca22d"
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 26465258,
+    "time": "2026-11-21T18:26:11Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 4500000000,
+     "admin_fee": 0
+    },
+    "tx": "0x829f4db1eff170292184da6e1a39ae5a5bb4bc0066e9dba5e795b63e141f9b4b",
+    "note": "operations tape"
+   },
+   {
+    "block": 26465258,
+    "time": "2026-11-21T18:26:11Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0xe28a23c5bfd057dd0ed398fa6bb9d33abb41c044"
+    },
+    "tx": "0x829f4db1eff170292184da6e1a39ae5a5bb4bc0066e9dba5e795b63e141f9b4b",
+    "note": "operations tape"
+   }
+  ],
+  "lifetime_totals": {
+   "swaps": 10205,
+   "swap_volume_crvusd": 391166449.5811379,
+   "swap_fees_crvusd": 4746391.417533608,
+   "donation_events": 7682,
+   "donations_crvusd": 254861.2741423831,
+   "liquidity_events": 12701,
+   "pool_value_at_head_crvusd_price_scale": 81764647.77484253,
+   "lp_supply_at_head": 138746.53294254397,
+   "virtual_price_at_head": 1.0249232280558713,
+   "xcp_profit_at_head": 1.0706547450212178
+  },
+  "realised_swap_fee_by_parameter_regime": [
+   {
+    "policy_address": "none",
+    "mid_fee_bp": 146.0,
+    "out_fee_bp": 170.0,
+    "fee_gamma": 0.054202748,
+    "first_swap_block": 25171386,
+    "last_swap_block": 25860572,
+    "swaps": 2601,
+    "volume_crvusd": 131797837.82896627,
+    "fee_crvusd": 2066837.5139222075,
+    "volume_weighted_fee_bp": 156.8187724448361,
+    "swap_fee_bp_quantiles": {
+     "min": 141.50943396226415,
+     "p1": 145.99993435988915,
+     "p5": 146.00328915509013,
+     "p25": 146.14279200000001,
+     "p50": 154.437171,
+     "p75": 159.98586681128305,
+     "p95": 162.8340215,
+     "p99": 163.96763107654266,
+     "max": 164.276425
+    }
+   },
+   {
+    "policy_address": "0x162ed6039dfd2591cdde024cef9af20a6abf1827",
+    "mid_fee_bp": 128.0,
+    "out_fee_bp": 328.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 25861170,
+    "last_swap_block": 25928341,
+    "swaps": 342,
+    "volume_crvusd": 8051244.235252704,
+    "fee_crvusd": 181157.74544465155,
+    "volume_weighted_fee_bp": 225.00589989736608,
+    "swap_fee_bp_quantiles": {
+     "min": 0.0,
+     "p1": 130.0,
+     "p5": 219.21071869419842,
+     "p25": 233.03759740057322,
+     "p50": 245.31277500000002,
+     "p75": 248.372374,
+     "p95": 256.968869,
+     "p99": 261.2924118,
+     "max": 262.27529699999997
+    }
+   },
+   {
+    "policy_address": "0x038f549d21b9c22a26ada4da2ebf7cfd1c3ca22d",
+    "mid_fee_bp": 130.0,
+    "out_fee_bp": 130.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 25928342,
+    "last_swap_block": 26465228,
+    "swaps": 4424,
+    "volume_crvusd": 119977975.25149566,
+    "fee_crvusd": 1577775.0310925932,
+    "volume_weighted_fee_bp": 131.5053890337197,
+    "swap_fee_bp_quantiles": {
+     "min": 0.0,
+     "p1": 129.8612394515029,
+     "p5": 129.9988309935492,
+     "p25": 129.9997658203991,
+     "p50": 130.0,
+     "p75": 130.0,
+     "p95": 130.0,
+     "p99": 130.0,
+     "max": 130.0
+    }
+   },
+   {
+    "policy_address": "0xe28a23c5bfd057dd0ed398fa6bb9d33abb41c044",
+    "mid_fee_bp": 130.0,
+    "out_fee_bp": 130.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 26465283,
+    "last_swap_block": 26576636,
+    "swaps": 2838,
+    "volume_crvusd": 131339392.26542327,
+    "fee_crvusd": 920621.127074156,
+    "volume_weighted_fee_bp": 70.09482160642835,
+    "swap_fee_bp_quantiles": {
+     "min": 29.99614306485945,
+     "p1": 29.998482672881433,
+     "p5": 29.999380257960542,
+     "p25": 30.0,
+     "p50": 30.000747016015513,
+     "p75": 38.796755000000005,
+     "p95": 199.99992599941208,
+     "p99": 200.0,
+     "max": 200.0
+    }
+   }
+  ],
+  "realised_swap_fee_by_month": {
+   "2026-05": {
+    "swaps": 66.0,
+    "volume_crvusd": 2096310.5435973941,
+    "volume_weighted_fee_bp": 146.2016702453067,
+    "median_fee_bp": 146.022888
+   },
+   "2026-06": {
+    "swaps": 1116.0,
+    "volume_crvusd": 55171810.93288224,
+    "volume_weighted_fee_bp": 164.70860804599081,
+    "median_fee_bp": 159.992256
+   },
+   "2026-07": {
+    "swaps": 770.0,
+    "volume_crvusd": 37847544.89912357,
+    "volume_weighted_fee_bp": 154.3235903276537,
+    "median_fee_bp": 146.16738062032618
+   },
+   "2026-08": {
+    "swaps": 700.0,
+    "volume_crvusd": 36682171.45336307,
+    "volume_weighted_fee_bp": 148.1332654271116,
+    "median_fee_bp": 146.76493193567845
+   },
+   "2026-09": {
+    "swaps": 1750.0,
+    "volume_crvusd": 41906037.34484218,
+    "volume_weighted_fee_bp": 148.1253370266696,
+    "median_fee_bp": 130.0
+   },
+   "2026-10": {
+    "swaps": 1829.0,
+    "volume_crvusd": 50296024.40086721,
+    "volume_weighted_fee_bp": 130.10102601454966,
+    "median_fee_bp": 130.0
+   },
+   "2026-11": {
+    "swaps": 2213.0,
+    "volume_crvusd": 83099398.32989058,
+    "volume_weighted_fee_bp": 83.73979625900198,
+    "median_fee_bp": 81.93049022000191
+   },
+   "2026-12": {
+    "swaps": 1761.0,
+    "volume_crvusd": 84067151.67657164,
+    "volume_weighted_fee_bp": 84.28859459663913,
+    "median_fee_bp": 30.002544885948335
+   }
+  },
+  "bank_policy_config_at_head": {
+   "policy": "0xe28a23c5bfd057dd0ed398fa6bb9d33abb41c044",
+   "contract": "YBOraclizedPolicy (Blockscout verified source: ~/datasets/blockscout/verified_contracts/0xe28a23c5bfd057dd0ed398fa6bb9d33abb41c044.json)",
+   "read": "eth_call config() at block 26,576,636 (stored: rpc_snapshots/minisim_gain_attribution_20261210), no SetPolicyConfig/other policy log in blocks 26,465,000-26,576,636",
+   "fee": {
+    "base_fee_bp": 30.0,
+    "capture": 0.875,
+    "fallback_fee_bp": 200.0,
+    "relax_time_s": 90
+   },
+   "driver": {
+    "fast_half_life_s": 7200,
+    "slow_half_life_s": 18000,
+    "trend_gate": 0.0042,
+    "step_cap": 0.003,
+    "report_lifetime_s": 5400
+   },
+   "active_from_block": 26465258,
+   "fee_rule_text": "a swap toward the oracle report pays base_fee plus capture*(edge above base_fee), at most fallback_fee; every other operation pays fallback_fee; discount fades with sqrt(report age), gone at relax_time"
+  }
+ },
+ "tbtc_v3": {
+  "pool": "tbtc_v3",
+  "address": "0x4f52c3a81e33521e5a9a47fd9d3be475d2279c2e",
+  "wrapper": "tBTC",
+  "version": "v3",
+  "coins": [
+   {
+    "index": 0,
+    "symbol": "crvUSD",
+    "address": "0xf939e0a03fb07f59a73314e73794be0e57ac1b4e",
+    "decimals": 18
+   },
+   {
+    "index": 1,
+    "symbol": "tBTC",
+    "address": "0x18084fba666a33d37592fa2633fd49a74dd93a88",
+    "decimals": 18
+   }
+  ],
+  "lp_token": "the pool contract itself (ERC20, 18 decimals)",
+  "creation_block": 25145901,
+  "creation_time": "2026-05-21T20:05:11Z",
+  "creation_block_source": "derived creation-block search of the earlier acquisition (btc-pools-data-acquisition-20261207 readiness note); time from ~/datasets/ethereum/mainnet/headers/normalized/blocks.parquet",
+  "first_state_block": 25170959,
+  "first_state_time": "2026-05-25T07:55:23Z",
+  "first_liquidity_block": 25170969,
+  "first_liquidity_time": "2026-05-25T07:57:23Z",
+  "last_event_block": 26576621,
+  "last_event_time": "2026-12-07T06:43:47Z",
+  "last_block_with_liquidity": 26576621,
+  "last_block_with_liquidity_time": "2026-12-07T06:43:47Z",
+  "liquidity_at_head": true,
+  "data_head_block": 26576636,
+  "data_head_time": "2026-12-07T06:46:47Z",
+  "min_lp_supply_after_first_liquidity": 0.2779118565300876,
+  "code": {
+   "version_string_on_chain": "v3.0.0",
+   "family": "Curve Twocrypto-type pool (2 coins, LP token = pool, price_scale with oracle-driven re-pegs, donations, Vyper 0.4.3) with StableswapMath: stableswap-type invariant, amplification A only; gamma is stored but unused by the math",
+   "math_contract": "0xbfddf58cb6ef84e115ff47c10e49a80b2653ea13",
+   "views_contract": "0x1d788b7ab488baf5e6c3609cf7f9c9b940c4c867",
+   "fee_receiver": "0xa2bcd1a4efbd04b63cd03f5aff2561106ebcce00",
+   "policy_slot_at_head": "0x4eacfb0b18302d8203ed1e203ba2fd9d5ecfa86c",
+   "source_note": "May26: Twocrypto \"v3.0.0\" (source port in yb/repeg_and_arbitrage/historical_exposure_panel/src/replacement_vendor/cryptopool.py); adds policy hook (price_scale target and fee), lp_xcp_profit floor, reserved_profit_fraction, donation parameters, LP allowlist",
+   "invariant": "stableswap invariant on xp = [balance0, balance1*precision*price_scale/1e18]; Ann = A_stored*N/A_MULTIPLIER with A_MULTIPLIER = 1e4, N = 2, i.e. Curve stableswap A = A_stored/1e4 = 5; fee = dynamic fee of Curve crypto pools (mid_fee at balance, out_fee at imbalance, fee_gamma). gamma is unused."
+  },
+  "parameters_at_head": {
+   "A_stored": 50000,
+   "A_curve_stableswap": 5.0,
+   "gamma_stored": 11111111111,
+   "mid_fee_bp": 130.0,
+   "out_fee_bp": 130.0,
+   "fee_gamma": 0.03,
+   "allowed_extra_profit": null,
+   "adjustment_step": null,
+   "adjustment_step_min": 1e-10,
+   "adjustment_step_max": 0.006,
+   "ma_time_stored": 865,
+   "ma_time_stored_meaning": "e-fold time constant in seconds: oracle alpha = exp(-dt/ma_time_stored); half-life = ma_time_stored*ln2",
+   "ma_time_half_life_s": 599.5723111843527,
+   "ma_time_getter_on_chain": 600,
+   "admin_fee_fraction": 0.0,
+   "reserved_profit_fraction": 0.4875,
+   "profit_share_reserved_from_repegs": 0.4875,
+   "donation": {
+    "duration_s": 604800,
+    "shares_max_ratio": 0.1,
+    "protection_period_s": 600,
+    "protection_lp_threshold": 0.2,
+    "protection_extension_remainder": 0.0193417139686992,
+    "donation_shares_at_head": 9.293533658518495
+   },
+   "policy_contract": "0x4eacfb0b18302d8203ed1e203ba2fd9d5ecfa86c"
+  },
+  "parameter_history_from_state_series": {
+   "A_stored": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 50000
+    }
+   ],
+   "gamma_stored": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 11111111111
+    }
+   ],
+   "mid_fee_bp": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 146.0
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": 146.0,
+     "new": 128.0
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 128.0,
+     "new": 130.0
+    }
+   ],
+   "out_fee_bp": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 170.0
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": 170.0,
+     "new": 328.0
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 328.0,
+     "new": 130.0
+    }
+   ],
+   "fee_gamma": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 0.054202748
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": 0.054202748,
+     "new": 0.03
+    }
+   ],
+   "adjustment_step_min": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 1e-10
+    }
+   ],
+   "adjustment_step_max": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 0.005
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 0.005,
+     "new": 0.006
+    }
+   ],
+   "ma_time_stored": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 865
+    }
+   ],
+   "admin_fee": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 0.0
+    }
+   ],
+   "reserved_profit_fraction": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 0.3010101009
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": 0.3010101009,
+     "new": 0.36
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": 0.36,
+     "new": 0.3
+    },
+    {
+     "block": 26465258,
+     "time": "2026-11-21T18:26:11Z",
+     "old": 0.3,
+     "new": 0.4875
+    }
+   ],
+   "policy_contract": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": null
+    },
+    {
+     "block": 25860759,
+     "time": "2026-08-29T11:57:59Z",
+     "old": null,
+     "new": "0x8c95768c89ebd4bfea909a7d1f196ebabf8214b6"
+    },
+    {
+     "block": 25928341,
+     "time": "2026-09-07T22:03:47Z",
+     "old": "0x8c95768c89ebd4bfea909a7d1f196ebabf8214b6",
+     "new": "0xe99ee179f1cc62d4a1d3e67dd5541ecb63aca396"
+    },
+    {
+     "block": 26465258,
+     "time": "2026-11-21T18:26:11Z",
+     "old": "0xe99ee179f1cc62d4a1d3e67dd5541ecb63aca396",
+     "new": "0x4eacfb0b18302d8203ed1e203ba2fd9d5ecfa86c"
+    }
+   ],
+   "donation_duration_s": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 604800
+    }
+   ],
+   "donation_shares_max_ratio": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 0.1
+    }
+   ],
+   "donation_protection_period_s": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 600
+    }
+   ],
+   "donation_protection_lp_threshold": [
+    {
+     "block": 25170959,
+     "time": "2026-05-25T07:55:23Z",
+     "old": null,
+     "new": 0.2
+    }
+   ]
+  },
+  "parameter_history_note": "Each list starts with the first state of the stored series (old=null). The state series starts at the first event block the replay holds; for the May26 pools that is the initialisation block (before the first deposit), so values before it (deployment values) are in deployment_values.",
+  "deployment_values": {
+   "source": "yb/repeg_and_arbitrage/marks_and_policy_ledger/policy_regimes.csv, row \"pool deployment\" (derived from stored eth_call anchors at the deployment block)",
+   "start_block": 25145902,
+   "mid_fee_raw": 146000000,
+   "out_fee_raw": 170000000,
+   "fee_gamma_raw": 54202748000000000,
+   "adjustment_step": "[100000000, 5000000000000000]",
+   "reserved_profit_fraction_raw": 5000000000,
+   "admin_fee_raw": 5000000000,
+   "ma_time_raw": 865,
+   "donation_protection_period_s": 600,
+   "donation_protection_lp_threshold_raw": 200000000000000000,
+   "donation_shares_max_ratio_raw": 100000000000000000,
+   "donation_duration_s": 604800,
+   "initial_A_gamma": "17014118346046923173168730371588421683911111"
+  },
+  "parameter_events_from_logs": [
+   {
+    "block": 25170959,
+    "time": null,
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3010101009,
+     "admin_fee": 0
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170959,
+    "time": null,
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x0000000000000000000000000000000000000000"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170959,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0xa39e4d6bb25a8e55552d6d9ab1f5f8889dddc80d"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170959,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0x771f7290428d830ecd41e980745c327e507823ec"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170959,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0x1b9518f6b179552c6a903f213d4ea5503ab7f96e"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170959,
+    "time": null,
+    "kind": "LPAllowlistChanged",
+    "fields": {
+     "allowed": true,
+     "user": "0x0000000000000000000000000000000000000000"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25170969,
+    "time": null,
+    "kind": "AddLiquidity",
+    "fields": {
+     "token_amounts": [
+      77235000000000001310,
+      1000000000000000
+     ],
+     "fee": 0,
+     "token_supply": 277911856530087613,
+     "price_scale": 77235000000000001310720,
+     "provider": "0x771f7290428d830ecd41e980745c327e507823ec",
+     "receiver": "0x0e357af536592f275c6aa07b8ac2ca6eb3d0cf5a"
+    },
+    "tx": null,
+    "note": "initialisation (before first deposit; not in operations tape)"
+   },
+   {
+    "block": 25860759,
+    "time": "2026-08-29T11:57:59Z",
+    "kind": "NewParameters",
+    "fields": {
+     "mid_fee": 128000000,
+     "out_fee": 328000000,
+     "fee_gamma": 30000000000000000,
+     "adjustment_step_min": 100000000,
+     "adjustment_step_max": 5000000000000000,
+     "ma_time": 865
+    },
+    "tx": "0x4633bf5ec4d1f9668b20b4968456c9a66bd9ae47fcf09a54b598ccfe551feb02",
+    "note": "operations tape"
+   },
+   {
+    "block": 25860759,
+    "time": "2026-08-29T11:57:59Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3600000000,
+     "admin_fee": 0
+    },
+    "tx": "0x4633bf5ec4d1f9668b20b4968456c9a66bd9ae47fcf09a54b598ccfe551feb02",
+    "note": "operations tape"
+   },
+   {
+    "block": 25860759,
+    "time": "2026-08-29T11:57:59Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x8c95768c89ebd4bfea909a7d1f196ebabf8214b6"
+    },
+    "tx": "0x4633bf5ec4d1f9668b20b4968456c9a66bd9ae47fcf09a54b598ccfe551feb02",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "NewParameters",
+    "fields": {
+     "mid_fee": 130000000,
+     "out_fee": 130000000,
+     "fee_gamma": 30000000000000000,
+     "adjustment_step_min": 100000000,
+     "adjustment_step_max": 6000000000000000,
+     "ma_time": 865
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 3000000000,
+     "admin_fee": 0
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 25928341,
+    "time": "2026-09-07T22:03:47Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0xe99ee179f1cc62d4a1d3e67dd5541ecb63aca396"
+    },
+    "tx": "0x985fe4245dc16d0ca3b710bdcc7e11031d700e5922005f61eba948281752dace",
+    "note": "operations tape"
+   },
+   {
+    "block": 26465258,
+    "time": "2026-11-21T18:26:11Z",
+    "kind": "SetFeeParameters",
+    "fields": {
+     "reserved_profit_fraction": 4875000000,
+     "admin_fee": 0
+    },
+    "tx": "0x829f4db1eff170292184da6e1a39ae5a5bb4bc0066e9dba5e795b63e141f9b4b",
+    "note": "operations tape"
+   },
+   {
+    "block": 26465258,
+    "time": "2026-11-21T18:26:11Z",
+    "kind": "SetPolicyContract",
+    "fields": {
+     "policy": "0x4eacfb0b18302d8203ed1e203ba2fd9d5ecfa86c"
+    },
+    "tx": "0x829f4db1eff170292184da6e1a39ae5a5bb4bc0066e9dba5e795b63e141f9b4b",
+    "note": "operations tape"
+   }
+  ],
+  "lifetime_totals": {
+   "swaps": 8427,
+   "swap_volume_crvusd": 131692610.844448,
+   "swap_fees_crvusd": 1789521.7041537366,
+   "donation_events": 4077,
+   "donations_crvusd": 120643.04972225,
+   "liquidity_events": 7920,
+   "pool_value_at_head_crvusd_price_scale": 29351502.844356924,
+   "lp_supply_at_head": 53682.00339826071,
+   "virtual_price_at_head": 1.0209891861749725,
+   "xcp_profit_at_head": 1.0587204806717707
+  },
+  "realised_swap_fee_by_parameter_regime": [
+   {
+    "policy_address": "none",
+    "mid_fee_bp": 146.0,
+    "out_fee_bp": 170.0,
+    "fee_gamma": 0.054202748,
+    "first_swap_block": 25171402,
+    "last_swap_block": 25860572,
+    "swaps": 2730,
+    "volume_crvusd": 52323998.1712763,
+    "fee_crvusd": 824924.3232534458,
+    "volume_weighted_fee_bp": 157.65697425360258,
+    "swap_fee_bp_quantiles": {
+     "min": 145.4799568007115,
+     "p1": 146.0,
+     "p5": 146.00219874999993,
+     "p25": 146.13587325,
+     "p50": 154.86127249999998,
+     "p75": 161.42791300000002,
+     "p95": 163.6778375,
+     "p99": 164.09534759999997,
+     "max": 164.27257699999998
+    }
+   },
+   {
+    "policy_address": "0x8c95768c89ebd4bfea909a7d1f196ebabf8214b6",
+    "mid_fee_bp": 128.0,
+    "out_fee_bp": 328.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 25860922,
+    "last_swap_block": 25928079,
+    "swaps": 225,
+    "volume_crvusd": 541638.3472915589,
+    "fee_crvusd": 13779.268169838891,
+    "volume_weighted_fee_bp": 254.3997897996251,
+    "swap_fee_bp_quantiles": {
+     "min": 291.19964799999997,
+     "p1": 291.24909121,
+     "p5": 291.40488645,
+     "p25": 292.52300249999996,
+     "p50": 293.42722349999997,
+     "p75": 294.7019125,
+     "p95": 295.1648460499999,
+     "p99": 295.69971597999995,
+     "max": 295.872307
+    }
+   },
+   {
+    "policy_address": "0xe99ee179f1cc62d4a1d3e67dd5541ecb63aca396",
+    "mid_fee_bp": 130.0,
+    "out_fee_bp": 130.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 25928423,
+    "last_swap_block": 26464781,
+    "swaps": 3254,
+    "volume_crvusd": 42999689.502782255,
+    "fee_crvusd": 546137.1762321093,
+    "volume_weighted_fee_bp": 127.0095627543478,
+    "swap_fee_bp_quantiles": {
+     "min": 129.9999999999755,
+     "p1": 129.99999999999977,
+     "p5": 129.99999999999991,
+     "p25": 130.0,
+     "p50": 130.0,
+     "p75": 130.0,
+     "p95": 130.0,
+     "p99": 130.0,
+     "max": 130.0
+    }
+   },
+   {
+    "policy_address": "0x4eacfb0b18302d8203ed1e203ba2fd9d5ecfa86c",
+    "mid_fee_bp": 130.0,
+    "out_fee_bp": 130.0,
+    "fee_gamma": 0.03,
+    "first_swap_block": 26465643,
+    "last_swap_block": 26576621,
+    "swaps": 2218,
+    "volume_crvusd": 35827284.823097885,
+    "fee_crvusd": 404680.9364983426,
+    "volume_weighted_fee_bp": 112.95328085745545,
+    "swap_fee_bp_quantiles": {
+     "min": 29.999999999999805,
+     "p1": 29.99999999999997,
+     "p5": 30.0,
+     "p25": 41.98753399999993,
+     "p50": 61.401512499999995,
+     "p75": 88.09943949999999,
+     "p95": 200.0,
+     "p99": 200.0,
+     "max": 200.0
+    }
+   }
+  ],
+  "realised_swap_fee_by_month": {
+   "2026-05": {
+    "swaps": 65.0,
+    "volume_crvusd": 747005.7398191077,
+    "volume_weighted_fee_bp": 146.15552834902599,
+    "median_fee_bp": 146.02555
+   },
+   "2026-06": {
+    "swaps": 1166.0,
+    "volume_crvusd": 23011036.95247456,
+    "volume_weighted_fee_bp": 165.0395735570683,
+    "median_fee_bp": 159.9589115
+   },
+   "2026-07": {
+    "swaps": 881.0,
+    "volume_crvusd": 16617570.365302602,
+    "volume_weighted_fee_bp": 155.3995873599056,
+    "median_fee_bp": 146.181279
+   },
+   "2026-08": {
+    "swaps": 670.0,
+    "volume_crvusd": 11948385.113680031,
+    "volume_weighted_fee_bp": 147.29763844838266,
+    "median_fee_bp": 149.01687049999998
+   },
+   "2026-09": {
+    "swaps": 1116.0,
+    "volume_crvusd": 10025367.189766347,
+    "volume_weighted_fee_bp": 127.92134880708305,
+    "median_fee_bp": 130.0
+   },
+   "2026-10": {
+    "swaps": 1118.0,
+    "volume_crvusd": 11254658.143642798,
+    "volume_weighted_fee_bp": 123.5056645980667,
+    "median_fee_bp": 130.0
+   },
+   "2026-11": {
+    "swaps": 2129.0,
+    "volume_crvusd": 33580891.7975672,
+    "volume_weighted_fee_bp": 115.99604293801546,
+    "median_fee_bp": 129.99999999999997
+   },
+   "2026-12": {
+    "swaps": 1282.0,
+    "volume_crvusd": 24507695.542195357,
+    "volume_weighted_fee_bp": 125.60343381937876,
+    "median_fee_bp": 60.153620999999994
+   }
+  },
+  "bank_policy_config_at_head": {
+   "policy": "0x4eacfb0b18302d8203ed1e203ba2fd9d5ecfa86c",
+   "contract": "YBOraclizedPolicy (Blockscout verified source: ~/datasets/blockscout/verified_contracts/0x4eacfb0b18302d8203ed1e203ba2fd9d5ecfa86c.json)",
+   "read": "eth_call config() at block 26,576,636 (stored: rpc_snapshots/minisim_gain_attribution_20261210), no SetPolicyConfig/other policy log in blocks 26,465,000-26,576,636",
+   "fee": {
+    "base_fee_bp": 30.0,
+    "capture": 0.875,
+    "fallback_fee_bp": 200.0,
+    "relax_time_s": 90
+   },
+   "driver": {
+    "fast_half_life_s": 7200,
+    "slow_half_life_s": 18000,
+    "trend_gate": 0.0028,
+    "step_cap": 0.003,
+    "report_lifetime_s": 5400
+   },
+   "active_from_block": 26465258,
+   "fee_rule_text": "a swap toward the oracle report pays base_fee plus capture*(edge above base_fee), at most fallback_fee; every other operation pays fallback_fee; discount fades with sqrt(report age), gone at relax_time"
+  }
+ }
+}

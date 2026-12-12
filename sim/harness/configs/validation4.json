@@ -1,0 +1,6 @@
+{"D": 20000000.0,
+ "curves": [{"name": "cp", "curve": {"type": "constant_product"}},
+            {"name": "A5", "curve": {"type": "stableswap", "A": 5}}],
+ "fees_bp": [10, 60],
+ "lp_profit_fraction": [0.45],
+ "boost_rate": [0]}

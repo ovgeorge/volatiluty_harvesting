@@ -1,0 +1,7 @@
+pool,market,snapshots,both_balances_exactly_equal,first_sample_block,last_sample_block,abs_rel_diff_crvusd_balance_q00,abs_rel_diff_crvusd_balance_q01,abs_rel_diff_crvusd_balance_q05,abs_rel_diff_crvusd_balance_q25,abs_rel_diff_crvusd_balance_q50,abs_rel_diff_crvusd_balance_q75,abs_rel_diff_crvusd_balance_q95,abs_rel_diff_crvusd_balance_q99,abs_rel_diff_crvusd_balance_q100,abs_rel_diff_asset_balance_q00,abs_rel_diff_asset_balance_q01,abs_rel_diff_asset_balance_q05,abs_rel_diff_asset_balance_q25,abs_rel_diff_asset_balance_q50,abs_rel_diff_asset_balance_q75,abs_rel_diff_asset_balance_q95,abs_rel_diff_asset_balance_q99,abs_rel_diff_asset_balance_q100
+wbtc_v21,3,383,383,23786423,26522273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+cbbtc_v21,4,383,383,23786423,26522273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+tbtc_v21,5,383,383,23786423,26522273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,1.1102230246251565e-16,2.220446049250313e-16,2.220446049250313e-16,2.220446049250313e-16
+wbtc_v3,7,189,189,25175573,26522273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+cbbtc_v3,8,189,189,25175573,26522273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+tbtc_v3,9,189,189,25175573,26522273,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,2.220446049250313e-16,2.220446049250313e-16,2.220446049250313e-16

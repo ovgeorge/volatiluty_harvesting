@@ -1,0 +1,180 @@
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/minisim.cpp sched-minisim/minisim.cpp
+--- patched-minisim/minisim.cpp	2026-12-10 14:21:40.872999919 +0000
++++ sched-minisim/minisim.cpp	2026-12-10 20:36:20.581236740 +0000
+@@ -68,6 +68,17 @@
+     money imbalance_integral = 0;
+ };
+ 
++// PATCH (parameter schedule): one switch of the pool parameters at the first data step with d.t >= t.
++// Absent fields leave the parameter as it is.  Pool state (balances, price_scale, xcp_profit, oracle,
++// not_adjusted) is never touched.
++struct ScheduleEntry {
++    u64                  t = 0;
++    std::unique_ptr<Fee> fee;                 // replaces the fee model (with its own boost_rate)
++    bool                 has_lpf = false;   money lpf = 0;
++    bool                 has_step = false;  money step = 0;
++    bool                 has_boost = false; money boost = 0;   // annual rate, applied after "fee" if both are given
++};
++
+ struct Trader {
+     Trader(const JSON &jconf, const Prices &p0) :
+         ext_fee(jconf["ext_fee"]),
+@@ -93,6 +104,32 @@
+         else
+             this->lp_profit_fraction = 0.5L;
+ 
++        if (jconf.contains("schedule")) {
++            has_schedule = true;
++            const int ns = jconf["schedule"].size();
++            for (int k = 0; k < ns; k++) {
++                ScheduleEntry e;
++                e.t = (u64)(double)jconf["schedule"][k]["t"];
++                if (jconf["schedule"][k].contains("fee")) {
++                    e.fee.reset(Fee::make(jconf["schedule"][k]["fee"]));
++                    if (!e.fee) throw std::runtime_error("Failed to initialize scheduled fee model");
++                }
++                if (jconf["schedule"][k].contains("lp_profit_fraction")) {
++                    e.has_lpf = true;  e.lpf = (long double)jconf["schedule"][k]["lp_profit_fraction"];
++                }
++                if (jconf["schedule"][k].contains("adjustment_step")) {
++                    e.has_step = true; e.step = (long double)jconf["schedule"][k]["adjustment_step"];
++                }
++                if (jconf["schedule"][k].contains("boost_rate")) {
++                    e.has_boost = true; e.boost = (long double)jconf["schedule"][k]["boost_rate"];
++                }
++                if (!schedule.empty() && e.t < schedule.back().t) {
++                    throw std::runtime_error("schedule entries must be in ascending order of t");
++                }
++                schedule.push_back(std::move(e));
++            }
++        }
++
+         log = jconf["log"];
+         this->dx = D * 1e-8L;
+         this->not_adjusted = false;
+@@ -117,6 +154,9 @@
+     const money gas_fee;
+     money lp_profit_fraction;
+     bool not_adjusted;
++    bool has_schedule = false;
++    std::vector<ScheduleEntry> schedule;
++    size_t next_sched = 0;
+     std::unique_ptr<Curve> curve;
+     std::unique_ptr<Fee>   fee_model;
+     AMMState state0;
+@@ -225,6 +265,15 @@
+             last_time = d.t - mapped_data[i-1].t;
+         }
+ 
++        // PATCH (parameter schedule): switch parameters before this step's arbitrage trade
++        while (next_sched < schedule.size() && d.t >= schedule[next_sched].t) {
++            ScheduleEntry& e = schedule[next_sched++];
++            if (e.fee)       fee_model = std::move(e.fee);
++            if (e.has_boost) fee_model->setBoostRate(e.boost);
++            if (e.has_lpf)   lp_profit_fraction = e.lpf;
++            if (e.has_step)  adjustment_step = e.step;
++        }
++
+         auto apply_tweak_trade = [&](const FullAMMState& oldst, FullAMMState& st) {
+             money ps_before = st.amm.price[1];
+             money cur_get_p = curve->computeP(st.amm);
+@@ -329,6 +378,13 @@
+             diag.int_fee += fee_model->computeFee(state.amm) * last_time;
+             diag.p_ext   = d.price;
+             diag.is_last = (i + 1 == total_elements);
++            if (has_schedule) {   // PATCH: parameters in force
++                diag.sched = true;
++                diag.fee_now = fee_model->computeFee(state.amm);
++                diag.lpf_now = lp_profit_fraction;
++                diag.step_now = adjustment_step;
++                diag.boost_annual_now = local_boost_rate * 86400.L * 365.L;
++            }
+             output->recordPoint(d.t, initial_state, state, oracle, xcp_profit, local_boost_rate, diag);
+         }
+ 
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/sim-output.cpp sched-minisim/sim-output.cpp
+--- patched-minisim/sim-output.cpp	2026-12-10 14:21:40.851999678 +0000
++++ sched-minisim/sim-output.cpp	2026-12-10 20:35:26.578621017 +0000
+@@ -100,7 +100,7 @@
+     // PATCH: appended fields, full long-double precision, plus diagnostics.
+     fprintf(m_file, ", \"i\": %ld, \"p\": %.19Lg, \"x0\": %.19Lg, \"x1\": %.19Lg, \"s\": %.19Lg, \"xcp_real\": %.19Lg, \"xcp_profit\": %.19Lg"
+                     ", \"n_trades\": %lu, \"notional\": %.19Lg, \"max_trade_notional\": %.19Lg, \"n_moves\": %lu, \"abs_move\": %.19Lg"
+-                    ", \"int_dev\": %.19Lg, \"int_fee\": %.19Lg, \"ln_boost\": %.19Lg}",
++                    ", \"int_dev\": %.19Lg, \"int_fee\": %.19Lg, \"ln_boost\": %.19Lg",
+             idx,
+             diag.p_ext,
+             state.amm.xs[0],
+@@ -111,6 +111,12 @@
+             (unsigned long)diag.n_trades, diag.notional, diag.max_trade_notional,
+             (unsigned long)diag.n_moves, diag.abs_move,
+             diag.int_dev, diag.int_fee, diag.ln_boost);
++    if( diag.sched ) {
++        // PATCH (parameter schedule): parameters in force, only for configurations with a "schedule"
++        fprintf(m_file, ", \"fee_now\": %.19Lg, \"lpf_now\": %.19Lg, \"step_now\": %.19Lg, \"boost_annual_now\": %.19Lg",
++                diag.fee_now, diag.lpf_now, diag.step_now, diag.boost_annual_now);
++    }
++    fprintf(m_file, "}");
+ }
+ 
+ std::unique_ptr<SimOuput> makeOutputJSON(const std::string& path, int skip) {
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/sim-output.hpp sched-minisim/sim-output.hpp
+--- patched-minisim/sim-output.hpp	2026-12-10 14:21:40.832999460 +0000
++++ sched-minisim/sim-output.hpp	2026-12-10 20:35:17.576518378 +0000
+@@ -17,6 +17,12 @@
+     money ln_boost = 0;          // ln of cumulative donation multiplier
+     money p_ext = 0;             // external price at this point
+     bool  is_last = false;       // last input point
++    // PATCH (parameter schedule): parameters in force; written only when the configuration has a "schedule"
++    bool  sched = false;
++    money fee_now = 0;           // fee at the current balance
++    money lpf_now = 0;           // lp_profit_fraction in force
++    money step_now = 0;          // adjustment_step cap in force
++    money boost_annual_now = 0;  // annual donation rate in force (local rate x 365 x 86400)
+ };
+ 
+ // Interface for generating detailed output
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/simulation.cpp sched-minisim/simulation.cpp
+--- patched-minisim/simulation.cpp	2026-12-10 14:21:09.910644278 +0000
++++ sched-minisim/simulation.cpp	2026-12-10 20:35:17.559518184 +0000
+@@ -518,6 +518,13 @@
+ }
+ 
+ 
++void StdFee::setBoostRate(money annual) {
++    boost_rate = (double)annual / (86400L * 365L);
++}
++void FlatFee::setBoostRate(money annual) {
++    boost_rate = (double)annual / (86400L * 365L);
++}
++
+ FlatFee::FlatFee(money _fee,
+                  money _boost_rate
+     ) :
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/simulation.hpp sched-minisim/simulation.hpp
+--- patched-minisim/simulation.hpp	2026-12-10 14:21:09.911644289 +0000
++++ sched-minisim/simulation.hpp	2026-12-10 20:35:17.546518036 +0000
+@@ -219,6 +219,8 @@
+     money computeTradeFee(const AMMState& state, const Trade& trade) const;
+     // Compute local boost rate for donations to a pool
+     virtual money localBoostRate(const AMMState& state) const = 0;
++    // PATCH (parameter schedule): set the donation rate; annual rate, converted exactly as the JSON constructors do.
++    virtual void setBoostRate(money annual) = 0;
+ };
+ 
+ 
+@@ -235,6 +237,7 @@
+ 
+     virtual money computeFee(const AMMState& state)     const override;
+     virtual money localBoostRate(const AMMState& state) const override;
++    virtual void setBoostRate(money annual) override;
+ 
+     money mid_fee;
+     money out_fee;
+@@ -253,6 +256,7 @@
+ 
+     virtual money computeFee(const AMMState& state)     const override;
+     virtual money localBoostRate(const AMMState& state) const override;
++    virtual void setBoostRate(money annual) override;
+ 
+     money fee;
+     money boost_rate;

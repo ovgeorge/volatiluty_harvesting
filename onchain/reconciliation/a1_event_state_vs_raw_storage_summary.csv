@@ -1,0 +1,7 @@
+pool,raw_rows,rows_on_state_block,rows_all_fields_equal,rows_with_mismatch,max_fields_mismatching
+cbbtc_v21,5056,4994,5056,0,0
+cbbtc_v3,4345,4316,4345,0,0
+tbtc_v21,1716,1652,1716,0,0
+tbtc_v3,3433,3403,3433,0,0
+wbtc_v21,1848,1787,1848,0,0
+wbtc_v3,3953,3923,3953,0,0
