@@ -101,11 +101,11 @@ TERMS = ["F", "D", "R", "M1", "Open", "M3", "H", "M4", "leak", "unlev", "lev", "
 
 
 def main():
-    out, term, resid = [], [], []
+    out, term, resid, skipped = [], [], [], []
     for kind in ["life", "regime", "legacy_cut", "sched"]:
         f = f"{T}/sim_sched_series.parquet" if kind == "sched" else f"{T}/sim_P0_series_{kind}.parquet"
         if not os.path.exists(f):
-            print("skip", kind, "(no", f, ")"); continue
+            print("keep stored rows of", kind, "(no", f, ")"); skipped.append(kind); continue
         sim = pd.read_parquet(f)
         sim = sim[sim.cid.str.startswith("A|real|") | sim.cid.str.startswith("A|nat|") | sim.cid.str.startswith("cp|real|")]
         for (unit, src), gu in sim.groupby(["unit", "source"], sort=False):
@@ -135,9 +135,17 @@ def main():
                 keep = np.unique(np.r_[np.arange(0, len(p_), 24), len(p_) - 1])
                 out.append(p_.iloc[keep])
             print(unit, driver, len(parts) - 1, "sim configs", flush=True)
-    ser = pd.concat(out, ignore_index=True); ser.to_parquet(f"{T}/terms_daily_series.parquet")
-    te = pd.DataFrame(term); te.to_csv(f"{T}/terms_terminal.csv", index=False)
-    rs = pd.DataFrame(resid); rs.to_csv(f"{T}/terms_sim_minus_chain.csv", index=False)
+    ser = pd.concat(out, ignore_index=True); te = pd.DataFrame(term); rs = pd.DataFrame(resid)
+    if skipped:   # kinds whose simulator series are not present here: keep their rows from the stored tables
+        def keep(new, path, read):
+            if not os.path.exists(path):
+                return new
+            old = read(path); old = old[old.kind.isin(skipped)]
+            return pd.concat([old, new], ignore_index=True)
+        ser = keep(ser, f"{T}/terms_daily_series.parquet", pd.read_parquet)
+        te = keep(te, f"{T}/terms_terminal.csv", pd.read_csv); rs = keep(rs, f"{T}/terms_sim_minus_chain.csv", pd.read_csv)
+    ser.to_parquet(f"{T}/terms_daily_series.parquet"); te.to_csv(f"{T}/terms_terminal.csv", index=False)
+    rs.to_csv(f"{T}/terms_sim_minus_chain.csv", index=False)
     print(len(ser), len(te), len(rs))
 
 
