@@ -17,7 +17,7 @@ Fees add. Losses from re-pegging and the net move of the price subtract. In the 
 Fees and virtual price: yes, to within about a point and a half.² How far the pool sits from the market on a given day, and so what the LP share is worth that day: no. → sections 3.2, 3.3
 
 **3. Do fees pay for the loss to arbitrage, and is anything harvested on top?**
-Fees covered 96% to 102% of it in the three legacy pools, so they paid for the loss and harvested nothing on top. In the younger May 2026 pools the cover was 106% to 125%, a surplus of 0.3 to 1.3 points.³ → section 3.4
+Fees covered 96% to 102% of it in the three legacy pools, so they paid for the loss and harvested nothing on top. In the younger May 2026 pools fees were 106% to 125% of the loss. The loss itself was small, about 5 points of the LP share's value in six months, so the surplus is 0.3 to 1.3 points of that value (for the cbBTC pool: fees 6.6, loss 5.3).³ → section 3.4
 
 **4. How much of the result is due to mean reversion of the price?**
 One price history cannot tell. The two usual "shuffle the returns" tests give opposite signs. → section 4
