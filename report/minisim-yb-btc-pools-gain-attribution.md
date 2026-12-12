@@ -17,7 +17,7 @@
 > | Table: "64 seeds" for P1 and P2 | Correct for P1 and P2. Block shuffle (P3) and block sign flip (P4) used 16 seeds and time reversal (P5) is a single deterministic run; the roll windows used 32 | 4 |
 > | "The windows end in the middle of the 4 to 5 December fall" and the single-window comparisons | The dependence on the end date is quantified: the legacy WBTC pool was 7.5 points ahead of the 50/50 hold on 1 November 2026 and 12.2 behind on 5 December | 3.3 |
 > | "Assertions still to be fixed" (three test assertions ended in `or True`; "what the review changed" table) | Fixed later; the suite now has 84 tests, each first shown to fail against a deliberately broken build | 6 |
-> | Legacy tBTC: mechanism "not decomposed" | Explained for the most part: after LPs withdrew nine tenths of the pool in early November 2026 its turnover per share was almost four times that of its siblings, which paid for 604 small re-pegs. Who supplied the volume is open. | 3.3, 5 |
+> | Legacy tBTC: mechanism "not decomposed" | Described but not explained: after LPs withdrew nine tenths of the pool in early November 2026 its turnover per share was almost four times that of its siblings and it re-pegged in 839 blocks. Cause and effect are not separated, and who supplied the volume is open. | 3.3, 5 |
 >
 > Wording of this report that a newcomer may not follow: "the owner" is the project owner (the person who commissioned the study); "the review" and "Codex (gpt-6.1-sol)" are an independent adversarial review by another model (`review/`); "life" is a pool's window from first liquidity to 5 December 2026 08:48 UTC; "Regime 4" is the fourth parameter period of a May 2026 pool, from 21 November 2026.
 

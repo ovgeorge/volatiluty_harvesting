@@ -1,5 +1,8 @@
 # Parameter-schedule runs: one run per pool that carries pool state through the parameter changes
 
+
+> **Correction, 12 December 2026.** The patch described below originally applied the `lp_profit_fraction` in force to the pool's whole profit history. The contract of the May 2026 pools instead raises its floor by the fraction in force at each profit increment. The patch now carries the floor across a change of fraction (`lpf_floor_offset` in `minisim.cpp`), the two tests of the rule were rewritten, and all runs were repeated. Legacy configurations (constant fraction) are unchanged to the last digit. For the May 2026 configurations the end values moved (re-peg loss up by 0.7 to 0.8 points on BTC/USD with daily donations); numbers quoted in the text below for those configurations are from before the correction where they differ from `runs/tables/`. README.md section 3.2 has the current values.
+
 ## How to read this document
 
 **What it is.** The record of the parameter-schedule runs: one simulator run per pool over the pool's whole life, in which the simulator changes its fee, profit share, re-peg step cap and donation rate on the dates the real pool changed them, carrying the pool's state across each change. It was written around 10 December 2026. These are the runs that README.md calls "the simulator" (README.md section 2, with the results in sections 3.1 to 3.4 and the tests in section 6). The older sweep in `runs/README.md` instead holds one parameter set fixed for the whole window.

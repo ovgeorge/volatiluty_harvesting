@@ -1,6 +1,6 @@
-diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/minisim.cpp sched-minisim/minisim.cpp
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' -x .patched patched-minisim/minisim.cpp sched-minisim/minisim.cpp
 --- patched-minisim/minisim.cpp	2026-12-10 14:21:40.872999919 +0000
-+++ sched-minisim/minisim.cpp	2026-12-10 20:36:20.581236740 +0000
++++ sched-minisim/minisim.cpp	2026-12-12 20:34:44.037704447 +0000
 @@ -68,6 +68,17 @@
      money imbalance_integral = 0;
  };
@@ -52,9 +52,13 @@ diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/minisim.c
          log = jconf["log"];
          this->dx = D * 1e-8L;
          this->not_adjusted = false;
-@@ -117,6 +154,9 @@
+@@ -116,7 +153,13 @@
+     const money ext_fee;
      const money gas_fee;
      money lp_profit_fraction;
++    // PATCH (parameter schedule): keeps the profit floor continuous when lp_profit_fraction changes, as in the
++    // contract, where the floor rises by the fraction in force at each profit increment.  Zero without a schedule.
++    money lpf_floor_offset = 0.0L;
      bool not_adjusted;
 +    bool has_schedule = false;
 +    std::vector<ScheduleEntry> schedule;
@@ -62,7 +66,7 @@ diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/minisim.c
      std::unique_ptr<Curve> curve;
      std::unique_ptr<Fee>   fee_model;
      AMMState state0;
-@@ -225,6 +265,15 @@
+@@ -225,6 +268,15 @@
              last_time = d.t - mapped_data[i-1].t;
          }
  
@@ -71,14 +75,14 @@ diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/minisim.c
 +            ScheduleEntry& e = schedule[next_sched++];
 +            if (e.fee)       fee_model = std::move(e.fee);
 +            if (e.has_boost) fee_model->setBoostRate(e.boost);
-+            if (e.has_lpf)   lp_profit_fraction = e.lpf;
++            if (e.has_lpf) { lpf_floor_offset += (xcp_profit - 1.L) * (lp_profit_fraction - e.lpf); lp_profit_fraction = e.lpf; }
 +            if (e.has_step)  adjustment_step = e.step;
 +        }
 +
          auto apply_tweak_trade = [&](const FullAMMState& oldst, FullAMMState& st) {
              money ps_before = st.amm.price[1];
              money cur_get_p = curve->computeP(st.amm);
-@@ -329,6 +378,13 @@
+@@ -329,6 +381,13 @@
              diag.int_fee += fee_model->computeFee(state.amm) * last_time;
              diag.p_ext   = d.price;
              diag.is_last = (i + 1 == total_elements);
@@ -92,7 +96,25 @@ diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/minisim.c
              output->recordPoint(d.t, initial_state, state, oracle, xcp_profit, local_boost_rate, diag);
          }
  
-diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/sim-output.cpp sched-minisim/sim-output.cpp
+@@ -383,7 +442,7 @@
+ 
+     {
+         money xcp_profit_real = state.xcp / initial_state.xcp;
+-        if (not not_adjusted and (xcp_profit_real > xcp_profit * lp_profit_fraction + (1.L - lp_profit_fraction) + allowed_extra_profit)) {
++        if (not not_adjusted and (xcp_profit_real > xcp_profit * lp_profit_fraction + (1.L - lp_profit_fraction) + lpf_floor_offset + allowed_extra_profit)) {
+             not_adjusted = true;
+         }
+         if (not not_adjusted) {
+@@ -401,7 +460,7 @@
+ 
+     {
+         money xcp_profit_real = state.xcp / initial_state.xcp;
+-        if (xcp_profit_real <= xcp_profit * lp_profit_fraction + (1.L - lp_profit_fraction)) {
++        if (xcp_profit_real <= xcp_profit * lp_profit_fraction + (1.L - lp_profit_fraction) + lpf_floor_offset) {
+             //  If real profit is less than equilibrium - revert params back
+             state = old_state;
+             not_adjusted = false;
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' -x .patched patched-minisim/sim-output.cpp sched-minisim/sim-output.cpp
 --- patched-minisim/sim-output.cpp	2026-12-10 14:21:40.851999678 +0000
 +++ sched-minisim/sim-output.cpp	2026-12-10 20:35:26.578621017 +0000
 @@ -100,7 +100,7 @@
@@ -117,7 +139,7 @@ diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/sim-outpu
  }
  
  std::unique_ptr<SimOuput> makeOutputJSON(const std::string& path, int skip) {
-diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/sim-output.hpp sched-minisim/sim-output.hpp
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' -x .patched patched-minisim/sim-output.hpp sched-minisim/sim-output.hpp
 --- patched-minisim/sim-output.hpp	2026-12-10 14:21:40.832999460 +0000
 +++ sched-minisim/sim-output.hpp	2026-12-10 20:35:17.576518378 +0000
 @@ -17,6 +17,12 @@
@@ -133,7 +155,7 @@ diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/sim-outpu
  };
  
  // Interface for generating detailed output
-diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/simulation.cpp sched-minisim/simulation.cpp
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' -x .patched patched-minisim/simulation.cpp sched-minisim/simulation.cpp
 --- patched-minisim/simulation.cpp	2026-12-10 14:21:09.910644278 +0000
 +++ sched-minisim/simulation.cpp	2026-12-10 20:35:17.559518184 +0000
 @@ -518,6 +518,13 @@
@@ -150,7 +172,7 @@ diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/simulatio
  FlatFee::FlatFee(money _fee,
                   money _boost_rate
      ) :
-diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' patched-minisim/simulation.hpp sched-minisim/simulation.hpp
+diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' -x .patched patched-minisim/simulation.hpp sched-minisim/simulation.hpp
 --- patched-minisim/simulation.hpp	2026-12-10 14:21:09.911644289 +0000
 +++ sched-minisim/simulation.hpp	2026-12-10 20:35:17.546518036 +0000
 @@ -219,6 +219,8 @@

@@ -2,37 +2,37 @@
 
 ![Where the LP's result came from: legacy WBTC pool on chain](docs/anatomy_legacy_wbtc_chain.png)
 
-*One Curve pool (WBTC/crvUSD, used by Yield Basis) over fourteen months, per pool LP share. Above zero: fees, and donations (a transfer from YB's own interest payments, not income). Below zero: loss booked when the pool re-pegged, loss not yet booked, and what BTC's 60% fall cost a liquidity provider compared with holding the starting 50/50 basket. The thick line is the LP against that 50/50 hold; the dashed line is the pool's virtual price. On 1 November 2026 the LP was 7.5 points ahead of the 50/50 hold; five weeks and one fall later, 12.2 behind.*
+*One Curve pool (WBTC/crvUSD, used by Yield Basis) over fourteen months, per pool LP share. Above zero: fees, and donations (a transfer from YB's own interest payments, not income). Below zero: loss attributed to re-pegs, loss the pool carries from standing away from the market, and what BTC's 60% fall cost a liquidity provider compared with holding the starting 50/50 basket. The thick line is the LP against that 50/50 hold; the dashed line is the pool's virtual price growth. On 1 November 2026 the LP was 7.5 points ahead of the 50/50 hold; five weeks and one fall later, 12.2 behind.*
 
-This repository studies the six Yield Basis (YB) BTC/crvUSD pools on Ethereum, from each pool's launch to 5 December 2026, with a simulator in which the only traders are arbitrageurs. It was written in December 2026. Everything on this page can be rebuilt with one command (section 7).
+This repository studies the six Yield Basis (YB) BTC/crvUSD pools on Ethereum, from each pool's launch to 5 December 2026, with a simulator in which the only traders are arbitrageurs. It was written in December 2026. Section 7 says which results one command rebuilds from the input data and which are stored.
 
 **Scope.** "LP" here means a holder of the plain pool LP token. YB's leverage on top of the pool is outside this study, with one consequence to keep in mind: the pool share's value includes the donations it received but not the interest that paid for them. The simulator has no flow other than arbitrage.
 
 ## The questions and the answers
 
 **1. Where does an LP's gain or loss against a 50/50 hold come from?**
-Fees add. Losses from re-pegging and the net move of the price subtract. In the legacy WBTC pool fees brought +19 points and re-pegging losses took −25. Donations also raise the pool share (+4), but they are not income: YB pays them from the interest on its own crvUSD debt, so for a YB holder they are money moved from one pocket to the other.¹ → [section 3.1](#31-the-accounting-split)
+Fees add. Losses from re-pegging and the net move of the price subtract. In the legacy WBTC pool fees brought +19 points and re-pegging losses took −25. Donations also raise the pool share (+4), but they are not income: they are an interest charge that YB books on its own position and pays into the pool, so for YB holders they are money moved from one pocket to the other.¹ → [section 3.1](#31-the-accounting-split)
 
 **2. Does a simulator with arbitrageurs only reproduce the pools?**
 Fees and virtual price: yes, to within about a point and a half.² How far the pool sits from the market on a given day, and so what the LP share is worth that day: no. → sections 3.2, 3.3
 
 **3. Do fees pay for the loss to arbitrage, and is anything harvested on top?**
-Fees covered 96% to 102% of it in the three legacy pools, so they paid for the loss and harvested nothing on top. In the younger May 2026 pools fees were 106% to 125% of the loss. The loss itself was small, about 5 points of the LP share's value in six months, so the surplus is 0.3 to 1.3 points of that value (for the cbBTC pool: fees 6.6, loss 5.3).³ → section 3.4
+In the three legacy pools fees roughly broke even with the estimated loss to arbitrage, 93% to 102% of it, so nothing was harvested on top. In the younger May 2026 pools fees were 100% to 125% of it; that loss was about 5 points of the LP share's value in six months, so the surplus is at most 1.3 points of that value.³ → section 3.4
 
 **4. How much of the result is due to mean reversion of the price?**
 One price history cannot tell. The two usual "shuffle the returns" tests give opposite signs. → section 4
 
 **5. Is the swap flow all arbitrage?**
-Mostly. About nine tenths of the legacy pools' swap fees came from swaps that closed a price gap. → section 3.5
+It mostly trades in the direction arbitrage would. About nine tenths of the legacy pools' swap fees came from swaps that closed a gap to the outside price. Who the traders were is not known. → section 3.5
 
 **6. Can this simulator choose A and the fee?**
-No. With arbitrage as the only flow, the pool cannot beat the 50/50 hold on average. Choosing parameters needs a model of the other flow. → section 5
+Not for an LP's return. With arbitrage as the only flow and a price without drift, more trading only loses more to arbitrageurs, so the model's answer is always "trade less". Choosing parameters needs a model of the other flow. → section 5
 
-<sub>¹ Over the pool's life to 5 December 2026: fees +19.1, donations +4.2, re-peg loss booked −12.3 and not yet booked −12.9, net price move −10.2; total −12.2.
+<sub>¹ Over the pool's life to 5 December 2026: fees +19.1, donations +4.2, loss attributed to re-pegs −12.3, loss carried from standing away from the market −12.9, net price move −10.2; total −12.2 (from unrounded terms).
 ² With the real donations and parameter changes fed in. The exception is the legacy tBTC pool, whose fees the simulator puts 3.2 points low.
-³ Fees divided by the loss to arbitrage at the pool's actual depth, measured against BTC/USD. Against the wrapper tokens' own noisier prices the cover is 74% to 87% (1 to 5 points short).</sub>
+³ The loss is an estimate: RV/8 of BTC/USD weighted by the pool's depth (section 3.4). The range covers two ways of counting fees (the pool's fee counter, or swap fees only). Against the wrapper tokens' own noisier prices fees are 69% to 87% of the estimate.</sub>
 
-All numbers are in **points: 100 × natural-log growth per LP share since the start of the window** (1 point ≈ 1%). Gains are positive and losses negative, except in columns explicitly named "loss" or "cost", where a positive number is a loss.
+Unless another unit is given, numbers are in **points: 100 × natural-log growth per LP share since the start of the window** (1 point ≈ 1%). Gains are positive and losses negative, except in columns explicitly named "loss" or "cost", where a positive number is a loss. Distances between market price and price scale are also in points (100 × log ratio). For scale: the legacy WBTC LP's −12.2 points against the 50/50 hold means 11.5% less money than the hold at the end.
 
 ---
 
@@ -44,21 +44,21 @@ Skip this if you know how Curve cryptoswap pools work.
 
 **50/50 hold.** The comparison "what if the LP had kept the two assets in a wallet": the basket that was half crvUSD and half BTC by value at the start, never rebalanced. (Often called HODL; we avoid the word because it can be read as holding BTC only.)
 
-**Loss to arbitrage.** When the outside price moves, the pool's quote is stale. An arbitrageur trades against the pool until its price matches the outside price again. The pool always sells the asset that went up and buys the one that went down, slightly late. For a constant-product pool (x·y = k) this costs the LP about **RV/8** compared with a portfolio rebalanced for free, where RV is the realized variance of the log price (sum of squared log returns over the window). RV/8 is the natural yardstick in this study. For the legacy pools' life, RV/8 on BTC/USD was 3.2 points.
+**Loss to arbitrage.** When the outside price moves, the pool's quote is stale. An arbitrageur trades against the pool until its price matches the outside price again. The pool always sells the asset that went up and buys the one that went down, slightly late. For a constant-product pool (x·y = k) without fees, arbitraged at every step, this costs the LP about **RV/8** compared with a portfolio rebalanced for free at the same steps, where RV is the realized variance of the log price (sum of squared log returns over the window; the approximation is for small steps). RV/8 is the yardstick in this study. It is a model quantity, not a measurement of what arbitrageurs took. For the legacy pools' life, RV/8 on BTC/USD was 3.2 points.
 
 **Volatility harvesting.** The same rebalancing seen from the other side. A portfolio that keeps rebalancing to 50/50 gains when the price swings and comes back. A pool is such a portfolio, and the fee is what it charges for the rebalancing. Fees above the loss to arbitrage are "harvested".
 
-**How much a fee recovers.** With fee *f* the pool trades only when the outside price leaves a band of about ±*f* around the pool price. For a random walk whose standard deviation per 12-second step is σ, the share of RV/8 recovered as fees is about κ = η/(1+η), with η = √2·*f*/σ. A larger fee earns more per trade and trades less often.
+**How much a fee recovers.** With fee *f* the pool trades only when the outside price leaves a band of about ±*f* around the pool price. For a random walk with constant volatility, standard deviation σ per 12-second step, a constant-product pool keeps about the share κ = η/(1+η) of RV/8, with η = √2·*f*/σ. This is an approximation from the literature, checked on generated paths in section 6. A larger fee earns more per trade and trades less often.
 
 **Mean reversion and trend.** If the price tends to come back, the LP gains twice: fees were collected out and back, and the net move, which is what costs the LP against the 50/50 hold, is small. If the price trends, the net move is large. On one history you cannot tell a tendency to come back from luck.
 
-**Concentration, price scale, re-peg.** A cryptoswap pool is deeper than constant product around one price, its **price scale**. "Deeper" means: for the same pool value, a given small price change needs a larger trade. The YB pools use a stableswap-type curve with amplification A; at the scale they are **1 + A** times as deep as constant product (10× for A = 9, 6× for A = 5), and depth falls off as the market moves away. More depth means more fees and more loss to arbitrage for the same price movement. When the market has moved away, the pool can move its scale toward the market. This is a **re-peg**. It makes the loss on the old position permanent, so the contract allows it only while the pool keeps a set share of its accumulated profit.
+**Concentration, price scale, re-peg.** A cryptoswap pool is deeper than constant product around one price, its **price scale**. "Deeper" means: for the same pool value, a given small price change needs a larger trade. The YB pools use a stableswap-type curve with amplification A; for a small trade at the scale they are **1 + A** times as deep as constant product (10× for A = 9, 6× for A = 5), and depth falls off as the market moves away (to about 2× at 25 points and 1× at 50 points for A = 9). More depth means more fees and more loss to arbitrage for the same price movement. When the market has moved away, the pool can move its scale toward the market. This is a **re-peg**. It makes the loss on the old position permanent, so the contract allows it only while the pool keeps a set share of its accumulated profit. The legacy contract keeps half. The May 2026 contract keeps an adjustable fraction, applied to each piece of profit as it is earned.
 
 *Units of A.* A here is the usual stableswap amplification. The contracts store it multiplied by 10,000 (90,000 and 50,000). We checked against real swaps that the simulator's A = 9 and 5 are the on-chain values (section 6).
 
-**Virtual price and the fee counter.** The pool tracks its value per share measured at the price scale: the **virtual price**. A second on-chain number, `xcp_profit`, counts all fee income and never goes down. Virtual price growth is the fee counter's growth, plus donations, minus what re-pegs gave up.
+**Virtual price and the fee counter.** The pool computes a size number from its balances and its price scale (`xcp`, the value of an equivalent balanced pool). **Virtual price** is that number per LP share. A second on-chain number, `xcp_profit`, counts fee income (swap fees and the fees on unbalanced deposits and withdrawals) and never goes down. Virtual price growth is the fee counter's growth, plus donations, minus what re-pegs gave up. On this page "virtual price growth" is computed per LP share excluding donation shares that the pool holds and has not yet released; for the legacy WBTC pool it is 10.97, against 10.54 for the virtual price the contract stores.
 
-**Donations.** YB adds value to these pools continuously without receiving shares. The money is the interest on the crvUSD that YB borrows to lever its position, a cost borne by YB's own holders. So a donation is a transfer, not a return: it raises the value of the pool share by what the same holders paid as interest. We show donations as a separate line and never count them as earnings of the pool. They still matter for the pool's behaviour, because they are extra budget for re-pegs (section 3.2).
+**Donations.** YB's vault contracts pay crvUSD into these pools in many small payments (84,000 over the six pools, typically a few dollars) and receive no shares for it; the pool holds the new shares itself and releases them to all LPs over seven days. The money is an interest charge on the crvUSD debt of YB's own leveraged position, at a rate set by YB's admin (3.5% then 7% a year for the legacy pools, 0.8% to 2.6% for the May 2026 pools). There is no outside borrower: the charge lowers the equity of YB's holders, and all of it is donated. YB held more than 99.4% of each pool's LP shares throughout. So a donation is a transfer, not a return: it raises the value of the pool share by what YB's holders were charged. (Each legacy pool is shared by two YB vaults, and 2% to 19% of what one vault pays goes to the other's holders.) Checked on chain: the donations of every pool equal the interest collected, payment by payment. We show donations as a separate line and never count them as earnings of the pool. They still matter for the pool's behaviour, because they are extra budget for re-pegs (section 3.2).
 
 **The two pool generations.**
 
@@ -77,20 +77,20 @@ Details per pool: [`onchain/pools.md`](onchain/pools.md).
 
 ## 2. Method
 
-**Windows.** Each pool from first liquidity to 5 December 2026, 08:48 UTC, where our price series ends. The end date falls in the middle of a sharp fall; section 3.3 shows how much that matters. Over the legacy window BTC fell 0.92 in log terms (−60%); over the May 2026 window 0.54 (−41%).
+**Windows.** Each pool from first liquidity to 5 December 2026, 08:48 UTC, where our price series ends. The end date falls in the middle of a sharp fall; section 3.3 shows how much that matters. Over the legacy window BTC fell 0.92 in log terms (−60%); over the May 2026 window 0.54 (−41.5%).
 
-**Prices.** Two series on a 12-second grid: BTC/USD, and each wrapper's own price in crvUSD. Unless a table says otherwise, numbers are for BTC/USD. Section 3.4 shows where the choice matters.
+**Prices.** Two series on a 12-second grid: BTC/USD, and each wrapper's own price in crvUSD, assembled from several feeds. Using BTC/USD treats one wrapper token as one BTC and one crvUSD as one dollar. Unless a table says otherwise, numbers are for BTC/USD. Section 3.4 shows where the choice matters.
 
-**On-chain side.** Pool state after every event, decoded from Ethereum logs and checked against raw contract storage (section 6). Value per LP share is pool balances at the outside price divided by LP supply, so deposits and withdrawals by other LPs do not enter.
+**On-chain side.** Pool state after every event, decoded from Ethereum logs and checked against raw contract storage (section 6). Value per LP share is pool balances at the outside price divided by LP supply (excluding unreleased donation shares), so balanced deposits and withdrawals by other LPs cancel out. Unbalanced ones pay a fee, which is in the fee counter.
 
 **Simulator.** [minisim](https://github.com/Shimuuar/cryptopool-simulator/tree/minisim/minisim), with the pool's curve, fee and re-peg rule. Its assumptions:
 
-- one arbitrageur trades at every 12-second step, up to the edge of the fee band, with no gas cost and no size limit;
+- at every 12-second step one arbitrageur trades up to the edge of the fee band if that is profitable, with no gas cost (the legacy WBTC run makes 27,000 trades in 3.1 million steps);
 - no other swaps, and no deposits or withdrawals;
 - the pool starts balanced at the first price;
 - donations arrive as a continuous rate.
 
-We added two patches: one fixes output only, the other lets parameters change during a run (needed for the May 2026 pools). Unless stated otherwise, **"simulator" on this page means one specific run per pool**: the pool's real parameter history, and the real donations of each UTC day spread evenly over that day. "Simulator, no donations" is the same run with donations switched off.
+We added two patches: one fixes output only, the other lets parameters change during a run (needed for the May 2026 pools). Unless stated otherwise, **"simulator" on this page means one specific run per pool**: the pool's real parameter history, and the real donations of each UTC day spread evenly over that day. "Simulator, no donations" is the same run with donations switched off. One part of the parameter history is not real: from 21 November 2026 the May 2026 pools take their fee per trade from an external policy contract, which the simulator does not have. For that period it charges one flat fee per pool, the average the pool actually charged (0.61%, 0.58% and 0.97%), which is known only after the fact.
 
 **Benchmarks.** The 50/50 hold, and ten portfolios that rebalance to 50/50 by a simple rule (every hour to every 30 days, or whenever weights drift by 0.5 to 10 percentage points), paying 0.05% of the amount traded.
 
@@ -103,7 +103,7 @@ We added two patches: one fixes output only, the other lets parameters change du
 Three identities connect the quantities, day by day, on chain and in the simulator:
 
 ```
-virtual price growth  =  fees + donations − loss booked at re-pegs
+virtual price growth  =  fees + donations − re-peg loss
 marked gain           =  virtual price growth − open loss
 LP against 50/50 hold =  marked gain − cost of the net price move
 ```
@@ -113,18 +113,18 @@ What each term is, and how it is obtained:
 | Term | Meaning | Obtained from |
 |---|---|---|
 | Fees | Growth of the pool's fee counter `xcp_profit`. | Read from chain / simulator. |
-| Donations | Sum of each donation divided by pool value at that moment. | Donation events / simulator input. |
-| Virtual price growth | Growth of pool value per share at the price scale. | Read from chain / simulator. |
-| Loss booked at re-pegs | What re-pegs gave up. | **Defined** by the first identity (fees + donations − virtual price growth). |
+| Donations | Sum over donations of ln(1 + donation / pool value at that moment). | Donation events / simulator input. |
+| Virtual price growth | Growth of the pool's size number `xcp` per LP share (section 1). | Computed from chain state / simulator. |
+| Re-peg loss | What re-pegs gave up. | **Defined** as the remainder of the first identity (fees + donations − virtual price growth). It is not summed from individual re-pegs, and small other items fall into it: after the legacy cbBTC pool's last re-peg it still drifted from 12.23 to 12.04. |
 | Marked gain | Pool value at the outside price, relative to V₀·√(P/P₀), which is what a fee-less constant-product position would be worth. Zero means "kept pace with a fee-less constant-product pool". | Balances and outside price. |
-| Open loss | Loss the pool carries because the market is away from its scale, not yet booked by a re-peg. | **Defined** by the second identity. |
+| Open loss | Loss the pool carries because the market is away from its scale. A re-peg would turn it into re-peg loss; a return of the market would erase it. | **Defined** as the remainder of the second identity. |
 | Cost of the net price move | ln cosh(x/2), x = log price change since the start: how far a fee-less constant-product position falls behind the 50/50 hold. Depends on the price path only. | Outside price. |
 
-Because two terms are defined by the identities, the identities themselves cannot fail. The real check is this: by the pool's math, the open loss must be a fixed function of A and of the distance between market price and scale, with nothing left over. It is, for every pool and day, on chain and in the simulator:
+Because two terms are defined as remainders, the identities themselves cannot fail. The check is this: by the pool's math, the open loss of a pool that arbitrage keeps at the market price depends only on A and on the distance between market price and scale. On the daily chain data and in the simulator the open loss follows that one curve to within a few hundredths of a point (the real pool is not exactly at the market price, so small deviations of either sign remain):
 
 ![Open loss against distance from the scale](docs/open_loss_vs_distance.png)
 
-So "how much unbooked loss does the pool carry" is the same question as "how far is the market from the scale".
+So "how much open loss does the pool carry" is, to that precision, the same question as "how far is the market from the scale".
 
 **Worked example, legacy WBTC pool on chain, 24 Sep 2025 to 5 Dec 2026:**
 
@@ -145,13 +145,13 @@ fees 19.06 + donations 4.19 − re-peg loss 12.28  =  10.97  virtual price growt
 | cbBTC May 2026 | 6.64 | 0.35 | 4.72 | 2.26 | 8.89 | −6.63 | 3.55 | −10.18 |
 | tBTC May 2026 | 5.45 | 0.35 | 3.84 | 1.96 | 6.24 | −4.28 | 3.56 | −7.84 |
 
-The fee counter includes a small amount that is not swap fees (fees on liquidity operations): swap fees alone are 18.46 of the 19.06 for legacy WBTC and 5.47 of 6.05 for May 2026 WBTC.
+"Fees" in this table is the fee counter. It includes fees on unbalanced liquidity operations. Swap fees alone, summed swap by swap as a share of pool value, are 18.46 for legacy WBTC and 5.47 for May 2026 WBTC; the two measures also compound differently, so their difference is not exactly the liquidity fees.
 
 **The benchmark matters as much as the pool.** The same on-chain result against the 50/50 hold and the ten rebalancing rules:
 
 ![LP on chain against the 50/50 hold and rebalancing rules](docs/lp_against_benchmarks_chain.png)
 
-In a falling market a rebalancer keeps buying the falling asset and ends below the 50/50 hold. So the LP looks 7 to 8 points better against the best rebalancer than against the hold in the legacy pools, and about 2.4 points better in the May 2026 pools. Always say which benchmark a number is against.
+Over these windows every rebalancing rule ended below the 50/50 hold, because it kept buying an asset that went on falling. The best of the ten (rebalance every 30 days, in all six pools) ended 5.5 points below the hold in the legacy window and 0.2 below in the May 2026 window; the hourly rule ended about 7.6 and 2.4 below. So the LP looks that much better against a rebalancer than against the hold. Always say which benchmark a number is against.
 
 ### 3.2 Simulator against chain
 
@@ -163,37 +163,38 @@ In a falling market a rebalancer keeps buying the falling asset and ends below t
 
 *May 2026 WBTC pool. Donations are small here (0.4 points), so the two simulator lines nearly coincide.*
 
-**Simulator minus chain** at 5 December 2026, and in brackets the root-mean-square of the daily difference over the pool's life:
+**Simulator minus chain** at 5 December 2026, and in brackets the root-mean-square of the hourly difference over the pool's life:
 
 | Pool | Fees | Re-peg loss | Virtual price growth | Open loss |
 |---|---:|---:|---:|---:|
-| WBTC legacy | −1.2 (0.8) | −0.1 (0.4) | −1.1 (0.4) | −3.6 (0.8) |
+| WBTC legacy | −1.2 (0.8) | −0.1 (0.4) | −1.1 (0.4) | −3.5 (0.8) |
 | cbBTC legacy | −1.2 (0.8) | −0.3 (0.4) | −0.9 (0.4) | −3.0 (0.8) |
 | tBTC legacy | −3.2 (0.9) | −1.6 (0.4) | −1.6 (0.5) | +5.1 (0.5) |
-| WBTC May 2026 | −0.6 (0.4) | −1.1 (0.3) | +0.5 (0.1) | −3.0 (0.6) |
-| cbBTC May 2026 | −1.1 (0.8) | −1.4 (0.6) | +0.4 (0.3) | −6.2 (1.2) |
-| tBTC May 2026 | +0.3 (0.1) | −0.7 (0.1) | +0.9 (0.1) | −3.5 (0.4) |
+| WBTC May 2026 | −0.4 (0.3) | −0.3 (0.3) | −0.1 (0.1) | −3.2 (0.4) |
+| cbBTC May 2026 | −0.9 (0.8) | −0.7 (0.6) | −0.2 (0.3) | −6.4 (1.2) |
+| tBTC May 2026 | +0.4 (0.1) | +0.2 (0.1) | +0.2 (0.0) | −3.8 (0.4) |
 
 Reading it:
 
-- **Fees and virtual price.** The simulator tracks the chain day by day to under a point (root-mean-square) and ends 0.3 to 1.6 points away. The exception is the fees of the legacy tBTC pool, 3.2 short; that gap is largest at the end date. Donations are an input to the simulator, so their agreement is not a result.
-- **Re-peg loss.** For the May 2026 pools the chain gave up 20% to 40% more than the simulator (4.25 against 3.13 for WBTC).
+- **Fees and virtual price.** The root-mean-square difference is under a point, and the end values are 0.1 to 1.6 points apart. The exception is the fees of the legacy tBTC pool, 3.2 short; that gap is largest at the end date. Donations are an input to the simulator, so their agreement is not a result. Fees here are the fee counter; against swap fees only, the legacy tBTC simulator is 1.6 short.
+- **Re-peg loss.** Within 0.7 points, except legacy tBTC (1.6 low).
 - **Open loss.** Close for most of the life (root-mean-square 0.4 to 1.2), far apart at the end. Section 3.3.
-- **The three legacy simulator runs are nearly one experiment.** They share the BTC/USD path and the same parameters and differ only in the donation series. Their agreement with each other is not three confirmations.
+- **The three legacy simulator runs are nearly one experiment.** They share the BTC/USD path and the parameters, and differ in the donation series and by a few hours in start time. Their agreement with each other is not three confirmations.
+- **A correction made on 12 December 2026.** An earlier version of the May 2026 runs applied the reserved-profit fraction in force to the pool's whole profit history; the contract applies it to each piece of profit as it is earned. An outside audit found this. With the contract's rule the simulated May 2026 re-peg loss rose by 0.7 to 0.8 points and came within 0.7 of the chain (before: 0.7 to 1.4 low).
 
 **Donations change the pool's behaviour, they are not just added to the result.** Legacy WBTC pool:
 
-| | Fees | Donations | Re-peg loss | Virtual price growth | Open loss | Average distance from scale |
+| | Fees | Donations | Re-peg loss | Virtual price growth | Open loss | Average distance from scale (points) |
 |---|---:|---:|---:|---:|---:|---:|
-| Simulator, no donations | 12.76 | 0 | 5.66 | 7.10 | 13.45 | 17.3% |
-| Simulator | 17.85 | 4.19 | 12.21 | 9.83 | 9.38 | 7.9% |
-| Chain | 19.06 | 4.19 | 12.28 | 10.97 | 12.93 | 8.0% |
+| Simulator, no donations | 12.76 | 0 | 5.66 | 7.10 | 13.45 | 17.3 |
+| Simulator | 17.85 | 4.19 | 12.21 | 9.83 | 9.38 | 7.9 |
+| Chain | 19.06 | 4.19 | 12.28 | 10.97 | 12.93 | 8.0 |
 
-Adding 4.2 points of donations let the simulated pool spend 6.6 more on re-pegs, stay twice as close to the market, and earn 5.1 more in fees. This is a property of the simulator, where all fees come from arbitrage, so a pool nearer the market mechanically earns more. The chain row is consistent with it but is not a test of it: there is no on-chain pool without donations to compare.
+On the real price path, adding 4.2 points of donations let the simulated pool spend 6.6 more on re-pegs, stay twice as close to the market, and earn 5.1 more in fees. This is one path. On the 64 random-sign paths of section 3.3 donations raised fees in most runs for the legacy pools (44 to 52 of 64, by 1.3 to 2.2 at the median) and lowered them slightly in most runs for the May 2026 pools (42 to 48 of 64, by 0.1 to 0.2 at the median), where donations are a tenth as large. The chain row is consistent with the legacy result but is not a test of it: there is no on-chain pool without donations to compare.
 
-### 3.3 The unbooked loss depends on the day you stop
+### 3.3 The open loss depends on the day you stop
 
-BTC/USD fell 55 log points (−42%) between 4 November and 5 December 2026. The legacy WBTC pool on chain:
+BTC/USD fell 55 log points (−42%) between 4 November and 5 December 2026 (dated rows on this page are daily snapshots at about 14:39 UTC). The legacy WBTC pool on chain:
 
 | Date | BTC log change since launch | Virtual price growth | Open loss | LP vs 50/50 hold |
 |---|---:|---:|---:|---:|
@@ -209,68 +210,81 @@ The gap between simulator and chain in open loss also comes from these weeks:
 
 ![Distance from the scale and open loss through the fall](docs/november_fall_distance_and_open_loss.png)
 
-*Four of the six pools; cbBTC legacy and tBTC May 2026 are in the tables.*
+*Four of the six pools; all six are in the table.*
 
 | Pool | Market minus scale on 1 Nov, chain | Same, simulator | Open loss at the end, chain | Same, simulator |
 |---|---:|---:|---:|---:|
 | WBTC legacy | +1.2 | +8.6 | 12.9 | 9.4 |
+| cbBTC legacy | +0.9 | +9.0 | 13.5 | 10.5 |
 | tBTC legacy | +8.0 | +8.6 | 4.3 | 9.5 |
-| WBTC May 2026 | +7.6 | +13.5 | 5.9 | 2.9 |
-| cbBTC May 2026 | −0.2 | +7.4 | 8.9 | 2.7 |
+| WBTC May 2026 | +7.6 | +6.2 | 5.9 | 2.6 |
+| cbBTC May 2026 | −0.2 | +7.5 | 8.9 | 2.5 |
+| tBTC May 2026 | +7.8 | +7.5 | 6.2 | 2.5 |
 
 ("Market minus scale" is 100 × ln(market price / price scale).)
 
-In the simulator the scale sat 7 to 14 points below the market on 1 November, so the fall first closed that gap and only then opened one on the other side. Three of the four chain pools shown entered the fall nearer the market than the simulator did, and ended further from it.
+In the simulator the scale sat 6 to 9 points below the market on 1 November, so the fall first closed that gap and only then opened one on the other side. Three chain pools (WBTC and cbBTC legacy, cbBTC May 2026) entered the fall within about a point of the market; the other three entered where the simulator did. At the end the chain carried 3 to 6 points more open loss than the simulator in five pools, and 5 points less in legacy tBTC.
 
-**Why the positions differed on 1 November.** Through September all three legacy pools, and the simulator, sat 11 to 20 points below the market and hardly re-pegged. In October:
+**How the legacy positions came to differ by 1 November.** In early October all three legacy pools, and the simulator, sat 15 to 20 points below the market. During October:
 
-| October 2026, legacy pools | Swap fees earned | Scale moves (count, total size) | Market minus scale, 1 Oct → 1 Nov |
+| October 2026, legacy pools | Swap fees earned | Blocks in which the scale moved (count, total size) | Market minus scale, 1 Oct → 1 Nov |
 |---|---:|---:|---:|
-| WBTC, chain | 0.69 | 124, 10.3 points | +14.9 → +1.2 |
-| cbBTC, chain | 0.62 | 32, 5.2 points | +15.3 → +0.9 |
+| WBTC, chain | 0.69 | 174, 12.8 points | +14.9 → +1.2 |
+| cbBTC, chain | 0.62 | 52, 8.5 points | +15.3 → +0.9 |
 | tBTC, chain | 0.41 | 1, 3.1 points | +18.8 → +8.0 |
-| Simulator (WBTC run) | 0.36 | – | +19.6 → +8.6 |
+| Simulator (WBTC run) | 0.36 | 1, 3.3 points | +19.6 → +8.6 |
 
-October was quiet (BTC moved 8 log points), so an arbitrage-only pool earned little. The WBTC and cbBTC pools on chain earned almost twice the simulator's fees that month, which is flow the simulator does not have, and spent it on re-pegs that closed the gap. The tBTC pool earned about what the simulator did and ended October where the simulator did. So the different starting positions come from fee income the arbitrage-only model lacks, about 0.3 points in one month. A small difference in budget became a difference of 7 points in position.
+October was quiet (BTC's net move was 8 log points), so an arbitrage-only pool earned little. The WBTC and cbBTC pools on chain earned 1.9 and 1.7 times the simulator's fees that month and re-pegged many times; the tBTC pool earned about what the simulator did, re-pegged once like the simulator, and ended October where the simulator did. This fits the reading that fee income the arbitrage-only model lacks paid for the extra re-pegs. It is an association across three pools in one month, not a test: we did not replay those swaps through the simulator (open question 4).
 
-**Why the legacy tBTC pool kept re-pegging through the fall.** In the first days of November LPs withdrew most of the WBTC and tBTC legacy pools (from $5.7m to $1.2m and from $7.6m to $0.7m; cbBTC stayed near $20m). After that:
+**What happened in the legacy tBTC pool during the fall.** In the first days of November LPs withdrew most of the WBTC and tBTC legacy pools (pool value from 5.7m to 1.2m crvUSD and from 7.6m to 0.7m; cbBTC stayed near 20m). After that:
 
-| 7 Nov – 5 Dec 2026, legacy pools | Dollar volume | Turnover (volume / pool value) | Swap fees earned | Scale moves (count, total size) |
+| 7 Nov – 5 Dec 2026, legacy pools | Volume, crvUSD | Turnover (sum of volume / pool value) | Swap fees earned | Blocks in which the scale moved (count, total size) |
 |---|---:|---:|---:|---:|
-| WBTC | $1.2m | 0.94 | 1.05 | 2, 1.9 points |
-| cbBTC | $19.3m | 0.96 | 1.10 | 0 |
-| tBTC | $2.3m | 3.72 | 3.78 | 604, 57.7 points |
+| WBTC | 1.2m | 0.94 | 1.05 | 2, 1.9 points |
+| cbBTC | 19.3m | 0.96 | 1.11 | 0 |
+| tBTC | 2.3m | 3.71 | 3.78 | 839, 76.0 points |
 
-The tBTC pool turned over almost four times its value in four weeks, against about once for its siblings, and earned 2.7 points more in fees. Under the legacy rule half of that is re-peg budget, and it paid for 604 small re-pegs that kept the scale within a few points of the market until the first days of December. Two things feed each other here. A pool near its scale is up to ten times as deep as constant product, so the same price fall puts several times more arbitrage volume through it than through a pool 25 to 50 points away. And the legacy rule moves the scale a fifth of the remaining distance in one step, so a pool that has fallen far behind needs a large, expensive step and stays stuck, while a pool that is close needs small, cheap ones. tBTC entered the fall with a slightly larger budget (unspent profit of 0.10 points on 7 November against 0.02 and 0.05) and stayed on the near side; WBTC and cbBTC fell behind in the week of 7–13 November and did not re-peg again, although by 5 December each had about 1.1 points of unspent profit. Who traded in the small tBTC pool, and whether the volume was arbitrage or something else, we have not looked at.
+The tBTC pool's volume per day fell by a quarter from October, but the pool had shrunk by nine tenths, so it turned over 3.7 times its value in four weeks against about once for its siblings, and earned 2.7 points more in fees per share. Under the legacy rule half of fee profit is available to re-pegs. The pool re-pegged in 839 blocks and stayed within a few points of the market until the first days of December. WBTC and cbBTC fell behind in the week of 7–13 November and did not re-peg again, although by 5 December each held more than a point of profit above its floor.
 
-This also explains why the end state is so sensitive: near and far are both self-sustaining, and a small difference decides which one a pool is in when a large move starts. Numbers: `runs/tables/autumn_2026_legacy_periods.csv` and `autumn_2026_legacy_dates.csv`.
+A possible mechanism, which these data do not isolate: a pool near its scale is several times deeper than one 25 to 50 points away, so the same price fall puts more volume and fees through it; and the legacy rule moves the scale a fifth of the way to the pool's own price oracle in one step, so a pool far behind needs a large, costly step while a pool that is close needs small ones. Higher turnover, more re-pegs and a nearer scale went together in tBTC; which came first we cannot say, and we have not looked at who traded there. For the May 2026 pools we have no account of why the chain ended with more open loss than the simulator; from 21 November their fee and scale target come from the policy contract, which the simulator lacks.
 
-**The end state is fragile in the simulator too.** Feed the May 2026 WBTC simulator the same total donations at a constant rate, not day by day, and its open loss at the end is 9.4 against 2.9 (the chain: 5.9). For legacy WBTC the same change moves it from 9.4 to 10.5.
+Numbers: `runs/tables/autumn_2026_legacy_periods.csv` and `autumn_2026_legacy_dates.csv`.
+
+**The end state is fragile in the simulator too.** Feed the May 2026 WBTC simulator the same total donations at a constant rate, not day by day, and its open loss at the end is 8.3 against 2.6 (the chain: 5.9). For legacy WBTC the same change moves it from 9.4 to 10.5.
 
 **Across alternative paths.** Each grey dot below is the simulator on a path with exactly the same 12-second return sizes as the real one but random signs: the same volatility, a different direction. Orange is the simulator on the real path, blue the chain.
 
 ![Four quantities across 64 paths with the same volatility](docs/measure_stability_across_paths.png)
 
-For the May 2026 pools, fees and virtual price growth sit in a band of about one point (standard deviation 0.2 to 0.3 for virtual price). For the legacy pools the band is wider (2.3 to 2.7). The open loss ranges from zero to 6–17 points (May 2026) and to 24–36 (legacy), and marked gain inherits that spread. On chain, the cbBTC May 2026 marked gain (−6.6) lies outside almost all of the simulator's cloud.
+Standard deviation across the 64 paths, per pool:
 
-**Conclusion for anyone comparing parameter sets:** compare fees, re-peg spending and virtual price. Do not rank by marked gain or by LP-against-hold on a single history; that mostly ranks where the last large move happened to leave the pool.
+| | Fees | Virtual price growth | Open loss | Marked gain |
+|---|---:|---:|---:|---:|
+| May 2026 pools | 0.3 – 0.7 | 0.1 – 0.25 | 0.7 – 2.5 | 0.7 – 2.6 |
+| Legacy pools | 5.2 – 5.6 | 2.3 – 2.7 | 7.1 – 7.5 | 8.5 – 9.1 |
+
+The open loss ranges from zero up to 4–16 points (May 2026) and 24–36 (legacy), and marked gain inherits that. Virtual price growth is the steadiest quantity. Legacy fees vary a lot across these paths because a random-sign path can end anywhere (net move between −124 and +144 log points), and a pool that is left far behind earns little. This spread is conditional on the real return sizes with random signs; it is not an error bar for the chain.
+
+**Conclusion for anyone comparing parameter sets:** prefer virtual price growth, fees and re-peg spending, and look at them over several paths. Do not rank by marked gain or by LP-against-hold on a single history; that mostly ranks where the last large move happened to leave the pool.
 
 ### 3.4 Did fees cover the loss to arbitrage?
 
-The loss to arbitrage of a concentrated pool is RV/8 weighted, moment by moment, by how deep the pool was at the market price ("depth-weighted RV/8"). The average depth, weighted this way, was 5.8–6.4 of a possible 10 for the legacy pools and about 4.0 of 6 for the May 2026 pools.
+We do not observe what arbitrageurs took. The yardstick is an estimate: RV/8 of the outside price, with each hour's squared returns multiplied by how deep the pool's curve was at the market price at the start of that hour ("depth-weighted RV/8"). It assumes a pool kept at the market price with no fee band. The average depth, weighted this way, was 5.8–6.4 of a possible 10 for the legacy pools and about 4.0 of 6 for the May 2026 pools.
 
-**Fees minus depth-weighted RV/8, on chain** (negative = fees fell short):
+**Fees minus depth-weighted RV/8, on chain** (negative = fees fell short; in brackets, fees as a percentage of the estimate):
 
-| Pool | Against BTC/USD | Against the wrapper's own price |
-|---|---:|---:|
-| WBTC legacy | +0.35 | −4.15 |
-| cbBTC legacy | −0.71 | −5.26 |
-| tBTC legacy | +0.20 | −5.13 |
-| WBTC May 2026 | +0.73 | −1.46 |
-| cbBTC May 2026 | +1.34 | −1.01 |
-| tBTC May 2026 | +0.30 | −1.95 |
+| Pool | Fee counter, against BTC/USD | Swap fees only, against BTC/USD | Fee counter, against the wrapper's own price |
+|---|---:|---:|---:|
+| WBTC legacy | +0.35 (102%) | −0.25 (99%) | −4.15 (82%) |
+| cbBTC legacy | −0.71 (96%) | −1.07 (94%) | −5.26 (78%) |
+| tBTC legacy | +0.20 (101%) | −1.43 (93%) | −5.13 (80%) |
+| WBTC May 2026 | +0.73 (114%) | +0.16 (103%) | −1.46 (81%) |
+| cbBTC May 2026 | +1.34 (125%) | +0.85 (116%) | −1.01 (87%) |
+| tBTC May 2026 | +0.30 (106%) | −0.02 (100%) | −1.95 (74%) |
 
-Measured against BTC/USD, fees paid back the loss to arbitrage almost exactly. Measured against the wrapper price they did not. The wrapper series has more 12-second variance (RV/8 of 3.9 against 3.2 points for the legacy window), and that extra variance is transient: the variance of one-hour returns is 22% lower than twelve-second returns would imply (variance ratio 0.78, against 0.98 for BTC/USD; `runs/tables/variance_ratio.csv`). Price wiggles that reverse within the fee band earn no fees. Whether those wiggles are real tradable prices or an artefact of how the wrapper price is assembled from several feeds, we have not established.
+Weighting by depth every 12 seconds instead of every hour moves the first column by at most 0.3 (legacy: +0.58, −0.50, +0.51).
+
+Measured against BTC/USD, fees and the estimated loss to arbitrage are within about a point and a half of each other in every pool, on either fee measure. Measured against the wrapper price, fees fall 1 to 5 points short. The wrapper series have more 12-second variance (RV/8 of 3.9 to 4.0 against 3.2 points for the legacy window), and the extra variance does not last: squared one-hour returns add up to 22% less than squared twelve-second returns (ratio 0.78, against 0.98 for BTC/USD; `runs/tables/variance_ratio.csv`). Price wiggles that reverse within the fee band earn no fees. Whether those wiggles are tradable prices, or come from how the wrapper/crvUSD price is assembled from several feeds, we have not established.
 
 ### 3.5 Is all the flow arbitrage?
 
@@ -281,13 +295,14 @@ A separate study classified every swap by where the outside price stood just bef
 | WBTC legacy | 16.38 | 1.67 | 0.41 | – | 18.46 | 17.85 |
 | cbBTC legacy | 16.52 | 1.54 | 0.29 | – | 18.35 | 17.51 |
 | tBTC legacy | 17.68 | 1.34 | 0.20 | – | 19.21 | 17.64 |
-| WBTC May 2026 | 3.53 | 0.53 | 0.06 | 1.35 | 5.47 | 5.42 |
-| cbBTC May 2026 | 4.49 | 0.64 | 0.06 | 0.96 | 6.15 | 5.58 |
-| tBTC May 2026 | 3.60 | 0.35 | 0.02 | 1.15 | 5.13 | 5.72 |
+| WBTC May 2026 | 3.53 | 0.53 | 0.06 | 1.35 | 5.47 | 5.69 |
+| cbBTC May 2026 | 4.49 | 0.64 | 0.06 | 0.96 | 6.15 | 5.69 |
+| tBTC May 2026 | 3.60 | 0.35 | 0.02 | 1.15 | 5.13 | 5.81 |
 
 - In the legacy pools 89–92% of swap fees came from gap-closing swaps. The simulator's ideal arbitrage earns 1.0–1.5 points more than that for WBTC and cbBTC and the same for tBTC.
+- The class says which way a swap went relative to the outside price. It does not say who traded or whether the trade was profitable.
 - "Inside the band" is not proof of non-arbitrage flow: the class depends on which second's outside price is used, and a twelve-second mismatch moves swaps between classes.
-- For the May 2026 pools a fifth to a quarter of fees is unclassified, so no split is claimed there.
+- For the May 2026 pools 16% to 25% of fees is unclassified, so no split is claimed there.
 
 These are per-pool totals from that study (`runs/tables/flow_class_fee_share.csv`); the per-swap classification is not in this repository.
 
@@ -297,8 +312,8 @@ These are per-pool totals from that study (`runs/tables/flow_class_fee_share.csv
 
 A common idea: shuffle the historical returns to destroy any serial dependence, rerun the simulator, and call the difference from the real path the contribution of mean reversion. We ran two versions, 64 random draws each, on the legacy WBTC parameters without donations:
 
-- **Random signs:** keep the size of every 12-second return, flip each sign at random. Volatility is identical; the net move becomes random.
-- **Plain shuffle:** permute the returns. Volatility and the net move are identical.
+- **Random signs:** keep the size of every 12-second return, flip each sign at random. Volatility is identical; the net move becomes random (in these 64 draws from −124 to +144 log points, mean +2).
+- **Plain shuffle:** permute the returns. Volatility and the net move are identical; the order, and with it the clustering of volatility, is lost.
 
 ![The shuffle test, two versions](docs/shuffle_test_two_nulls.png)
 
@@ -308,27 +323,27 @@ A common idea: shuffle the historical returns to destroy any serial dependence, 
 | Random signs: mean (median) of 64 | +3.02 | +1.17 (+5.35) |
 | Plain shuffle: mean (median) of 64 | +3.06 | −13.35 (−13.77) |
 
-For constant product both versions agree with the real path to about 0.1 point (the standard deviation across draws is 0.08): the test is sound for a pool without memory. For the concentrated pool "real minus shuffled mean" is −7.5 by one version and +7.0 by the other.
+For constant product both versions agree with the real path to about 0.1 point (the standard deviation across draws is 0.08): for a pool without a price scale the two versions do not disagree. For the concentrated pool "real minus shuffled mean" is −7.5 by one version and +7.0 by the other.
 
-The reason is section 3.3. The plain shuffle keeps the whole −0.92 net move and spreads it evenly, which is a steady downtrend that leaves the pool far from its scale at the end (open loss 20.3 on average, against 13.5 on the real path). Random signs remove the net move (open loss 7.6). Of the two differences, 5.8 of 7.5 and 6.8 of 7.0 points are open loss at the end date. The test measures where the pool was standing when the clock stopped.
+The reason is section 3.3. The plain shuffle keeps the whole −0.92 net move and on average spreads it evenly over the window, which leaves the pool far from its scale at the end (open loss 20.3 on average, against 13.4 on the real path). Random signs make the net move random and small on average (open loss 7.6). Of the two differences, 5.8 of 7.5 and 6.8 of 7.0 points are open loss at the end date. Most of each difference is where the pool was standing when the clock stopped.
 
 Three further versions (shuffling or sign-flipping blocks of 5 minutes to 7 days, 16 draws each, and reversing time) are in [`runs/README.md`](runs/README.md); they do not rescue the idea.
 
-**What the price data say directly.** Variance ratios of BTC/USD over the legacy window (1 = random walk): 1.06 at 1 minute, 1.04 at 5 minutes, 0.98 at 1 hour, 0.98 at 4 hours, 0.99 at 1 day, 0.99 at 7 days, 1.22 at 30 days. Each is an average over 20 starting phases of the sampling grid; a single phase ranges over 0.87–1.13 at one day, 0.86–1.34 at seven days and 0.91–2.33 at thirty days, so the long horizons are loosely pinned. Up to a week there is no sign of mean reversion or trend in BTC/USD; it is not excluded at the size the sampling error allows. The window's "trend" is one net move.
+**What the price data say directly.** Take the sum of squared returns over a horizon and divide by the sum of squared 12-second returns over the same span. The ratio is 1 when returns are uncorrelated, below 1 when moves tend to reverse within the horizon, above 1 when they tend to continue. For BTC/USD over the legacy window: 1.06 at 1 minute, 1.04 at 5 minutes, 0.98 at 1 hour, 0.98 at 4 hours, 1.01 at 1 day, 1.07 at 7 days, 1.41 at 30 days. Each is the average over every possible starting point of the sampling grid; single starting points range over 0.90–1.20 at one day, 0.87–1.49 at seven days and 1.03–2.77 at thirty days. So: a small tendency to continue within a minute (well outside what random signs produce at that horizon), nothing visible from an hour to a day, and at a week and a month estimates too loose to read, with 62 and 14 independent periods. A ratio near 1 does not rule out dependence of other kinds, such as clustering of volatility. The window's "trend" is one net move.
 
 ---
 
 ## 5. What follows, and what is open
 
-- **Use the accounting split, not counterfactual paths, to describe a pool's history.** It is exact and needs no model.
-- **The arbitrage-only simulator is usable for fees, re-peg spending and virtual price** of these pools, provided it is given the real donation flow and parameter history. Known misses: legacy tBTC fees (3.2 short), May 2026 re-peg loss (17% to 30% low).
-- **It is not usable for the marked value on a given date**, only for its spread over paths.
-- **It cannot choose A or the fee.** In an arbitrage-only world on a driftless price, every trade the pool makes is one an arbitrageur chose because it was profitable after the fee. So the pool's expected value cannot exceed the 50/50 hold; fees only narrow the gap. An optimum needs the flow that is not arbitrage and a statement of what the LP is paid for.
-- **A ceiling of RV/8 on "harvesting" holds for constant product only.** For a concentrated pool the yardstick is depth-weighted RV/8, and virtual price growth can exceed RV/8 without any harvesting, because virtual price ignores the open loss.
+- **Use the accounting split, not counterfactual paths, to describe a pool's history.** It needs no model. Two of its terms are remainders, so read "re-peg loss" and "open loss" as defined in section 3.1.
+- **The arbitrage-only simulator is usable for fees, re-peg spending and virtual price** of these pools, provided it is given the real donation flow and parameter history. Known misses: legacy tBTC fees (3.2 short) and re-peg loss (1.6 low). For the May 2026 pools it was told the average fee of the last period after the fact.
+- **It did not reproduce the marked value at the end date** in any of the six pools (3 to 6 points off in open loss), and across paths that value varies by many points.
+- **It cannot choose A or the fee for an LP's return.** In the model every trade the pool makes is one an arbitrageur chose because it was profitable after the fee. If the price in dollars has no drift, the pool's expected dollar value therefore cannot exceed that of holding its starting assets; fees only narrow the gap. (Donations are left out of this statement, and expected log return is a different measure.) The simulator can rank parameter sets by fees or virtual price growth in the model, but an optimum for the LP needs the flow that is not arbitrage, how that flow responds to depth and fee, and a statement of what the LP is paid for.
+- **RV/8 is not a ceiling on virtual price growth.** For a concentrated pool the yardstick for fees is depth-weighted RV/8, and virtual price growth can exceed RV/8 without any harvesting, because virtual price ignores the open loss. (For marked gain, RV/8 limits the average over paths of a pool without leverage; single paths exceed it, by up to 30% in our constant-product runs.)
 
 Open:
 
-1. Who traded in the legacy tBTC pool after it shrank in November, and whether that volume was arbitrage (section 3.3).
+1. Who traded in the legacy tBTC pool after it shrank in November, whether that volume was arbitrage, and why the May 2026 pools ended with more open loss than the simulator (section 3.3).
 2. Results with the window ended before the fall and extended past 5 December.
 3. Whether the wrapper-price noise is tradable.
 4. Replaying the measured non-gap-closing swaps through the simulator, to test whether they account for the fee and position gaps of section 3.3.
@@ -337,11 +352,11 @@ Open:
 
 ## 6. Checks behind the results
 
-- **Curve parameter.** 300 real swaps per pool were recomputed with the simulator's formulas. With A = 9 (legacy) and 5 (May 2026) the outputs match the chain to the last unit of the token; with A off by one they miss by about 1%. `runs/scripts/s00_check_A_convention.py`, `runs/tables/A_convention_summary.csv`
-- **On-chain state.** 20,351 decoded pool states were compared field by field with raw contract storage: no mismatch. [`onchain/README.md`](onchain/README.md) (the raw storage reads are not in the data bundle)
-- **Simulator defects found and avoided.** With more than one thread, upstream minisim silently drops configurations (27 of 100 in one test), so every run uses one thread per process. Its JSON writer ignores the output-stride option; `sim/patches/0001` fixes output only, and the patched binary reproduces upstream results byte for byte.
-- **Parameter schedule.** `sim/patches/0002` switches fee, profit share, step cap and donation rate at given times and carries the pool state through. Without a schedule its output is byte-identical to the previous binary. Each of its tests was first shown to fail against a deliberately broken build. [`runs/sched_README.md`](runs/sched_README.md)
-- **Synthetic paths.** On generated paths with known properties (random walk, planted mean reversion, planted trend, changing volatility), a constant-product pool's marked gain lands within 0.05 RV/8 of the κ formula, and the open-loss function holds to 7·10⁻¹⁶. Planted mean reversion and trend show the expected sign for concentrated pools, with size off by up to a factor of two. [`sim/validation/README.md`](sim/validation/README.md)
+- **Curve parameter.** 300 real swaps per pool were recomputed with the simulator's formulas. With A = 9 (legacy) and 5 (May 2026) the median error is zero and 99% of swaps agree to 1 part in 100,000 (the rest are tiny swaps where one base unit is a visible fraction); with A off by one the median error is 0.3% to 2.5%. This fixes the value of A; it is not a replay of the simulator against every swap. `runs/scripts/s00_check_A_convention.py`, `runs/tables/A_convention_summary.csv`
+- **On-chain state.** 20,351 decoded pool states (of 166,160) were compared field by field with raw contract storage: no mismatch. [`onchain/README.md`](onchain/README.md) (the raw storage reads are not in the data bundle)
+- **Simulator defects found and avoided.** With more than one thread, upstream minisim silently drops configurations (in 27 of 100 repeated jobs in one test), so every run uses one thread per process. Its JSON writer ignores the output-stride option; `sim/patches/0001` fixes output only, and the patched binary reproduces upstream results byte for byte.
+- **Parameter schedule.** `sim/patches/0002` switches fee, profit share, step cap and donation rate at given times and carries the pool state through, including the profit floor (see the correction in section 3.2). Without a schedule its results are identical to the previous binary. Its 53 tests were each first shown to fail against a deliberately broken build; the two floor tests were rewritten on 12 December 2026 with the correction. [`runs/sched_README.md`](runs/sched_README.md)
+- **Synthetic paths.** Three separate checks on generated paths. On random walks with constant volatility, a constant-product pool's marked gain, averaged over 64 paths per setting, is within 0.05 RV/8 of the κ formula. The constant-product accounting identity holds to 7·10⁻¹⁶. With mean reversion or trend planted in the path, "real minus random-sign mean" for a concentrated pool (A = 5) has the planted sign in all 14 settings, with size off by up to a factor of 2.9. [`sim/validation/README.md`](sim/validation/README.md)
 - **Tests.** 84 automated tests (`sim/harness/tests`).
 - **Independent review.** A first write-up of this work claimed a mean-reversion number from the random-signs test alone. An adversarial review by a different model found that the plain shuffle gives the opposite sign, and several weaker points; section 4 is the outcome. The review and the earlier write-up are kept in [`review/`](review/) and [`report/`](report/) for the record. Where they differ from this page, this page is current. One note for readers of `review/`: the theory note there uses depth 1 + 2A; the measured value is 1 + A.
 
@@ -361,14 +376,14 @@ git clone https://github.com/ovgeorge/volatiluty_harvesting.git && cd volatiluty
 1. clones the upstream simulator at the pinned commit, applies the two patches, builds three binaries (`sim/build.sh`);
 2. downloads the input data (232 MB: the four 12-second price series and the decoded tables of the six pools) and verifies every file against `data/SHA256SUMS` (`data/fetch.sh`);
 3. runs the 84 tests;
-4. computes the on-chain quantities, builds the simulator configurations from chain data (parameter changes, daily donation rates), runs the simulator on the real price path (12 runs), and collects the tables;
-5. rebuilds the tables behind sections 3.1 to 3.4 and redraws every figure on this page.
+4. computes the on-chain quantities, builds the simulator configurations from chain data (parameter changes, daily donation rates), runs the simulator on the real price path (12 tasks: six pools, two price series, several donation variants each), and collects the tables;
+5. rebuilds the tables behind sections 3.1 to 3.4 and redraws every figure on this page. The figure of section 4 and the grey dots of the 64-path figure are redrawn from stored tables.
 
 **Time.** On a 128-core machine with 24 processes: about three and a half minutes including the build. With 8 processes expect a few minutes more; the twelve simulator runs take about 25 seconds each.
 
-**Checked on 12 December 2026 from a fresh clone:** all tests passed and every regenerated number in the term tables and simulator tables equalled the stored one exactly; the figures were byte-identical.
+**Checked on 12 December 2026 from a fresh clone (see the commit log for the last such run):** all tests passed, and the regenerated CSV tables and figures were identical to the stored ones.
 
-`./reproduce.sh full N` also reruns the 64 random-sign paths per pool and price series (780 simulator runs; done on a cluster, not re-tested from a clone). In quick mode those rows keep their stored values.
+`./reproduce.sh full N` also reruns the 64 random-sign paths per pool and price series (780 simulator tasks, about 25 seconds each). In quick mode those rows keep their stored values.
 
 **Which numbers come from where:**
 
@@ -458,22 +473,22 @@ A reader with general Curve and YB background, and no knowledge of this project,
 It is the return of one plain LP share of the Curve pool. YB holds such shares with leverage and pays the donations out of its holders' interest; none of that is modelled. The results say how the underlying pool behaves, which is one input to a YB holder's return, not the return itself.
 
 **What exactly does "arbitrage-only" assume?**
-One arbitrageur per 12-second step, trading to the edge of the fee band whenever that is profitable, with no gas cost and no size limit; no other swaps; no deposits or withdrawals; the pool starts balanced. On chain, deposits and withdrawals do happen; they do not enter per-share quantities directly, but section 3.3 shows a case where a large withdrawal changed what happened next.
+One arbitrageur per 12-second step, trading to the edge of the fee band whenever that is profitable, with no gas cost; no other swaps; no deposits or withdrawals; the pool starts balanced. On chain, deposits and withdrawals do happen; balanced ones cancel out of per-share quantities, but section 3.3 shows a case where a large withdrawal was followed by very different behaviour.
 
 **Are the three identities a finding?**
-No. Re-peg loss and open loss are defined by them. The finding is that the open loss so defined is a fixed function of A and of the distance from the scale, with nothing left over, on chain as in the simulator (figure in 3.1).
+No. Re-peg loss and open loss are defined as their remainders. The finding is that the open loss so defined follows one curve in the distance from the scale, to within a few hundredths of a point, on chain as in the simulator (figure in 3.1).
 
 **Why BTC/USD and not the wrapper's own price?**
-Both were run. BTC/USD is the default because the wrapper series carry transient noise: about a fifth of their 12-second variance is gone at one hour. Fees, re-peg loss and virtual price differ little between the two; the comparison of fees with the loss to arbitrage differs by 2 to 5 points (3.4).
+Both were run. BTC/USD is the default because the wrapper series carry short-lived variation: about a fifth of their 12-second variance is gone at one hour. It is a proxy: it treats a wrapper token as one BTC and crvUSD as one dollar. Fees, re-peg loss and virtual price differ little between the two; the comparison of fees with the loss to arbitrage differs by 2 to 5 points (3.4).
 
 **Which simulator run is behind each number?**
-One per pool everywhere on this page: real parameter history, each day's real donations, BTC/USD. Exceptions are labelled where they occur: "no donations", "constant-rate donations" (3.3), and the shuffle test of section 4, which uses the legacy WBTC parameters without donations.
+Wherever the page says "simulator" without qualification: one run per pool with the real parameter history (the last May 2026 period approximated by a flat fee, section 2), each day's real donations, BTC/USD, real price path. Other runs are labelled where they occur: "no donations", "constant-rate donations", the 64 random-sign paths (3.3), and the shuffle test of section 4, which uses the legacy WBTC parameters without donations.
 
 **Why did the simulator's scale sit further from the market than the chain's before the November fall?**
-Because the WBTC and cbBTC pools earned almost twice the simulator's fees in the quiet month of October (0.69 and 0.62 points against 0.36) and spent them on re-pegs. The tBTC pool earned 0.41 and ended October where the simulator did (3.3).
+For the legacy WBTC and cbBTC pools the likely reason is fee income the model lacks: in the quiet month of October they earned 0.69 and 0.62 points against the simulator's 0.36 and re-pegged in 174 and 52 blocks, while the tBTC pool earned 0.41, re-pegged once, and ended October where the simulator did. This is an association in one month, not a test (3.3).
 
 **Why could the legacy tBTC pool keep re-pegging through the fall?**
-After LPs withdrew nine tenths of it in early November, its dollar volume did not shrink with it. It turned over 3.7 times its value in four weeks against about once for its siblings, earned 2.7 points more in fees, and spent the budget on 604 small re-pegs. Staying near the scale keeps a pool deep and its re-peg steps cheap, so the position sustained itself (3.3). Who supplied the volume is open.
+After LPs withdrew nine tenths of it in early November, its volume fell far less than its size. It turned over 3.7 times its value in four weeks against about once for its siblings, earned 2.7 points more in fees per share, and re-pegged in 839 blocks. Staying near the scale keeps a pool deep and its re-peg steps small, which may be why the position lasted; the data do not separate cause from effect (3.3). Who supplied the volume is open.
 
 **What differs between the legacy and May 2026 pools beyond A and the fee?**
 The May 2026 contract lets the share of profit reserved from re-pegs be set (0.30 to 0.49 here, against a fixed half), caps the size of one re-peg step (0.5%, later 0.6%), and can take its fee from an external policy contract (from 21 November 2026). See the table in section 1 and `onchain/pools.md`.
@@ -488,19 +503,25 @@ Three changes, giving four periods: from launch, from 17 August (WBTC) or 29 Aug
 The 12-second price series ends there. Chain data run two days further. The date falls inside a sharp fall, which is why section 3.3 shows the results at several dates.
 
 **"A re-peg may spend a share of profit" and "share of profit kept": which is it?**
-One parameter, stated from two sides. A re-peg is allowed only if, after it, the pool still holds at least the reserved share of its accumulated fee profit. With 0.5 reserved, re-pegs can use up to half; with 0.30 reserved, up to 0.70.
+One parameter, stated from two sides. A re-peg is allowed only if, after it, the pool's virtual price is still above a floor. In the legacy pools the floor is half of accumulated fee profit. In the May 2026 pools the floor rises by the reserved fraction of each new piece of profit, so with 0.30 reserved, re-pegs can use up to 0.70 of profit earned while that setting is in force.
 
 **Is the fee a percentage of the trade?**
 Yes, a fraction of the traded amount. 1.00% is 100 basis points.
 
 **Is the conclusion about mean reversion "there is none"?**
-No. It is that one history cannot measure its contribution, and that in this window BTC/USD shows no detectable serial dependence up to a week (section 4, with the sampling ranges).
+No. It is that one history cannot measure its contribution. In this window BTC/USD shows a small tendency to continue within a minute and nothing visible from an hour to a day; longer horizons are too loosely estimated to read (section 4).
 
 **Is "the simulator reproduces the pools" overstated?**
-For the end-of-window marked value, yes, and the page no longer says it. For fees and virtual price the per-pool differences are in the table of section 3.2: 0.3 to 1.6 points, with legacy tBTC fees 3.2 short. Donations are fed in, so they are not evidence. Re-peg loss is 17% to 30% low for the May 2026 pools.
+For the end-of-window marked value, yes, and the page no longer says it. For fees and virtual price the per-pool differences are in the table of section 3.2: 0.1 to 1.6 points, with legacy tBTC fees 3.2 short. Donations are fed in, so they are not evidence.
 
 **Do donations cause the extra fees, or is that an artefact of the simulator?**
-In the simulator, adding donations raises fees because the pool stays nearer the market and all its fees come from arbitrage. On chain there is no pool without donations to compare, so the causal statement is shown for the model only. The tBTC episode in 3.3 is on-chain evidence of the same mechanism running the other way round (more fees, more re-pegs, nearer the market).
+In the simulator on the real path, adding donations raised legacy fees by 5 points, with the pool staying twice as near the market. Across random-sign paths the effect is positive in most runs for the legacy pools and slightly negative in most for the May 2026 pools, so it is not a general law of the model. On chain there is no pool without donations to compare.
 
 **What does `reproduce.sh` not verify?**
-The inputs (price series and decoded pool tables are taken as given, with checksums), the wide sweep behind section 4, the synthetic-path checks, and the per-pool flow totals of section 3.5. The table in section 7 lists each.
+The inputs (price series and decoded pool tables are taken as given, with checksums), the wide sweep behind section 4, the synthetic-path checks, the per-pool flow totals of section 3.5, and the on-chain check of the donation source. The table in section 7 lists each.
+
+**Are donations really paid by the same people who receive them?**
+Almost entirely. Checked on chain on 12 December 2026: every YB donation matches an interest collection from the YB position's own debt in the same transaction, the totals agree per pool, and the only other donation in six pools is a single one of 10⁻¹⁸ crvUSD. YB held 99.4% to 99.99% of the LP shares, so 0.01% to 0.13% of donations went to outside LPs. The interest rate is set by YB's admin, not by a market. Within a legacy pool, which two YB vaults share, the older and smaller vault gets back 81% to 92% of what it pays and the rest goes to the other vault's holders. The scripts and tables of this check are not in the repository.
+
+**Has this page been audited?**
+Yes, on 12 December 2026, by a second model asked to question every number and wording. It recomputed the tables and found, among other things: the May 2026 simulator applied the profit-floor rule differently from the contract (fixed and rerun; section 3.2); the rebalancer comparison quoted the worst rule as the best (fixed; 3.1); the variance-ratio estimator averaged a duplicated starting point and mismatched spans (fixed; section 4); re-peg counts that left out moves made outside swaps (fixed; 3.3); and a number of statements that claimed a cause or an exactness the data do not support (reworded throughout). Its remaining objection that we do not act on: "re-peg loss" and "open loss" are names for remainders, which a stricter page would call residuals.

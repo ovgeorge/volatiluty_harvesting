@@ -294,6 +294,13 @@ def moved_rows(a):
     return [i for i in range(1, len(a["t"])) if a["n_moves"][i] > a["n_moves"][i - 1]]
 
 
+def carried_margin(a, i, first, second):
+    """Margin above the contract's floor after a switch at row SW: the floor rises by the fraction in force at each profit
+    increment, so floor(i) = 1 + first*(xcp_profit[SW-1] - 1) + second*(xcp_profit[i] - xcp_profit[SW-1]) for i >= SW."""
+    f, g = np.longdouble(first), np.longdouble(second)
+    return a["xcp_real"][i] - (1 + f * (a["xcp_profit"][SW - 1] - 1) + g * (a["xcp_profit"][i] - a["xcp_profit"][SW - 1]))
+
+
 @pytest.mark.parametrize("lo,hi", [(0.1, 0.4), (0.4, 0.1)])
 def test_4b_lpf_rule_after_switch(tmp_path, lo, hi):
     first, second = (lo, hi)
@@ -305,30 +312,33 @@ def test_4b_lpf_rule_after_switch(tmp_path, lo, hi):
     pre = [i for i in mv if i < SW]
     post = [i for i in mv if i >= SW]
     assert len(pre) > 20 and len(post) > 20
-    # every kept re-peg satisfies the rule with the fraction in force at that time (strict, as `<=` reverts)
+    # before the switch every kept re-peg satisfies the rule with the first fraction (strict, as `<=` reverts)
     for i in pre:
         assert kept_move_margin(b, i, first) > 0, i
+    # after it, the floor is carried: profit earned before the switch stays reserved at the first fraction
     for i in post:
-        assert kept_move_margin(b, i, second) > 0, i
-    # and the data discriminate: with the other fraction the rule would have been violated by some kept moves
+        assert carried_margin(b, i, first, second) > -1e-15, i
+    # and the data discriminate against applying one fraction to the whole profit history
     if second > first:
-        assert any(kept_move_margin(b, i, second) <= 0 for i in pre)
+        assert any(kept_move_margin(b, i, second) <= 0 for i in post)      # current fraction on all profit: would have reverted
     else:
-        assert any(kept_move_margin(b, i, first) <= 0 for i in post)
+        assert any(kept_move_margin(b, i, first) <= 0 for i in post)       # old fraction on all profit: would have reverted
+        assert min(carried_margin(b, i, first, second) for i in post) < min(kept_move_margin(b, i, second) for i in post)
     assert eq19(b["lpf_now"][:SW], np.longdouble(first)) and eq19(b["lpf_now"][SW:], np.longdouble(second))
 
 
-def test_4b_lpf_one_freezes_price_scale(tmp_path):
-    """lp_profit_fraction = 1: the kept-move test needs xcp_real > xcp_profit + eps, impossible (xcp_real <= xcp_profit with fees >= 0
-    and no donation), so after the switch no re-peg is kept; the unscheduled run keeps moving."""
+def test_4b_lpf_one_spends_only_headroom_held_at_switch(tmp_path):
+    """lp_profit_fraction = 1 after the switch: all later profit is reserved, so re-pegs can spend only the headroom the pool
+    held at the switch, plus whatever a re-peg itself adds to value at the scale (no donation here).  The margin above the
+    carried floor never goes below zero, and the scale travels less than half as far as in the unscheduled run."""
     c = cfg("A", flat(0.003), lpf=0.3)
     cs = copy.deepcopy(c)
     cs["schedule"] = [{"t": T_SW, "lp_profit_fraction": 1.0}]
     a = run(tmp_path, c, "none")
     b = run(tmp_path, cs, "sw")
-    assert a["n_moves"][-1] - a["n_moves"][SW] > 10
-    assert b["n_moves"][-1] == b["n_moves"][SW - 1]          # no kept move at any row from SW on (the not_adjusted attempt is reverted)
-    assert np.all(b["s"][SW:] == b["s"][SW - 1])
+    m = np.array([carried_margin(b, i, 0.3, 1.0) for i in range(SW - 1, len(b["t"]))])
+    assert m[0] > 0 and np.all(m > -1e-15)
+    assert np.sum(np.abs(np.diff(np.log(b["s"][SW - 1:])))) < 0.5 * np.sum(np.abs(np.diff(np.log(a["s"][SW - 1:]))))
 
 
 def test_4b_step_cap_after_switch(tmp_path):
