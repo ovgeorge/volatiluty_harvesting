@@ -41,8 +41,8 @@ def anatomy(pool, title, fn):
     F, D, R, O, H = [100 * g[k].values for k in ["F", "D", "R", "Open", "H"]]
     a1.fill_between(x, 0, F, color=BLUE, lw=0, label="fees earned")
     a1.fill_between(x, F, F + D, color=AQUA, lw=0, label="donations")
-    a1.fill_between(x, 0, -R, color=ORANGE, lw=0, label="loss booked at re-pegs")
-    a1.fill_between(x, -R, -R - O, color=YELLOW, lw=0, label="open (unbooked) loss")
+    a1.fill_between(x, 0, -R, color=ORANGE, lw=0, label="re-peg loss")
+    a1.fill_between(x, -R, -R - O, color=YELLOW, lw=0, label="open loss")
     a1.fill_between(x, -R - O, -R - O - H, color="#c9c9c9", lw=0, label="cost of the net price move against the 50/50 hold")
     a1.plot(x, 100 * g.M4, color=INK, lw=2.2, label="LP against 50/50 hold = gains above zero minus losses below")
     a1.plot(x, 100 * g.M1, color="white", lw=2.6); a1.plot(x, 100 * g.M1, color=INK, lw=1.2, ls=(0, (4, 2)), label="net virtual price = fees + donations − re-peg loss")
@@ -55,7 +55,7 @@ anatomy("wbtc_v21", "Where the LP's result came from: legacy WBTC/crvUSD pool on
 anatomy("wbtc_v3", "Where the LP's result came from: May 2026 WBTC pool on chain", "anatomy_may26_wbtc_chain.png")
 
 # 2. four terms, chain against simulator
-TERMS = [("F", "Fees earned"), ("R", "Loss booked at re-pegs"), ("M1", "Net virtual price"), ("Open", "Open (unbooked) loss")]
+TERMS = [("F", "Fees earned"), ("R", "Re-peg loss"), ("M1", "Net virtual price"), ("Open", "Open loss")]
 for pool, fn in [("wbtc_v21", "terms_legacy_wbtc_btc_usd.png"), ("wbtc_v3", "terms_may26_wbtc_btc_usd.png")]:
     fig, ax = plt.subplots(1, 4, figsize=(13, 3.4), sharex=True)
     for a, (k, title) in zip(ax, TERMS):
@@ -71,7 +71,7 @@ for pool, fn in [("wbtc_v21", "terms_legacy_wbtc_btc_usd.png"), ("wbtc_v3", "ter
 te = pd.read_parquet(f"{T}/sim_sched_terminal.parquet"); te = te[te.source == "btc_usd_12s"].copy()
 te["pool"] = te.unit.str.replace("sched__", ""); te["Open"] = te.lnM1 - te.lnM3
 ch = pd.read_csv(f"{T}/terms_terminal.csv"); ch = ch[(ch.kind == "sched") & (ch.driver == "btc_usd") & (ch.src == "chain")].set_index("pool")
-MEAS = [("lnM2", "F", "Fees earned"), ("lnM1", "M1", "Net virtual price"), ("Open", "Open", "Open (unbooked) loss"), ("lnM3", "M3", "Marked gain")]
+MEAS = [("lnM2", "F", "Fees earned"), ("lnM1", "M1", "Net virtual price"), ("Open", "Open", "Open loss"), ("lnM3", "M3", "Marked gain")]
 fig, ax = plt.subplots(1, 4, figsize=(13, 3.8), sharey=True)
 rng = np.random.default_rng(0)
 for a, (k, kc, title) in zip(ax, MEAS):
@@ -103,7 +103,7 @@ for ver, c, lab in [("v21", BLUE, "legacy pools, A = 9"), ("v3", ORANGE, "May 20
     g = ser[ser.pool.str.endswith(ver)]
     a.scatter(100 * g.z, 100 * g.Open, s=5, color=c, alpha=0.5, lw=0, label=lab)
 a.set_xlabel("distance of market price from price scale, points (ln P/scale × 100)"); a.set_ylabel("open loss, points"); style(a, dates=False)
-a.set_title("Open loss against distance from the scale\n(one dot per pool and day, chain and simulator, BTC/USD)"); a.legend(markerscale=3)
+a.set_title("Open loss against distance from the scale\n(one dot per pool, day and run: chain and every simulator variant, BTC/USD)"); a.legend(markerscale=3)
 fig.tight_layout(); fig.savefig(f"{OUT}/open_loss_vs_distance.png", dpi=140); plt.close(fig)
 
 # 6. the November fall

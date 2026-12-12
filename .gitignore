@@ -5,6 +5,7 @@ sim/_upstream/
 sim/upstream-minisim/
 sim/patched-minisim/
 sim/sched-minisim/
+sim/*.old.*/
 sim/json.hpp
 sim/scratch/
 sim/validation/data/

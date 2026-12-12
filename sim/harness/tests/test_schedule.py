@@ -338,6 +338,7 @@ def test_4b_lpf_one_spends_only_headroom_held_at_switch(tmp_path):
     b = run(tmp_path, cs, "sw")
     m = np.array([carried_margin(b, i, 0.3, 1.0) for i in range(SW - 1, len(b["t"]))])
     assert m[0] > 0 and np.all(m > -1e-15)
+    assert b["n_moves"][-1] - b["n_moves"][SW - 1] > 50      # headroom held at the switch is still spendable: re-pegs go on
     assert np.sum(np.abs(np.diff(np.log(b["s"][SW - 1:])))) < 0.5 * np.sum(np.abs(np.diff(np.log(a["s"][SW - 1:]))))
 
 

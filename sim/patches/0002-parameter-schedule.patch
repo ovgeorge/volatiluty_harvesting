@@ -1,6 +1,6 @@
 diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' -x .patched patched-minisim/minisim.cpp sched-minisim/minisim.cpp
 --- patched-minisim/minisim.cpp	2026-12-10 14:21:40.872999919 +0000
-+++ sched-minisim/minisim.cpp	2026-12-12 20:34:44.037704447 +0000
++++ sched-minisim/minisim.cpp	2026-12-12 21:36:54.773770226 +0000
 @@ -68,6 +68,17 @@
      money imbalance_integral = 0;
  };
@@ -82,6 +82,15 @@ diff -ruN -x build -x '*.a' -x minisim '--exclude=*.o' -x .patched patched-minis
          auto apply_tweak_trade = [&](const FullAMMState& oldst, FullAMMState& st) {
              money ps_before = st.amm.price[1];
              money cur_get_p = curve->computeP(st.amm);
+@@ -304,7 +356,7 @@
+ 
+         agg.aggImbalance(last_time, state.amm);
+ 
+-        money ideal_vp = 1 + (xcp_profit - 1) * lp_profit_fraction;
++        money ideal_vp = 1 + (xcp_profit - 1) * lp_profit_fraction + lpf_floor_offset;   // PATCH: the carried floor
+         money ARU_y    = (86400.L * 365.L / (d.t - start_t + 1.L));
+         APY            = powl(ideal_vp,                      ARU_y) - 1.L;
+         APY_boost      = powl(ideal_vp / agg.boost_integral, ARU_y) - 1.L;
 @@ -329,6 +381,13 @@
              diag.int_fee += fee_model->computeFee(state.amm) * last_time;
              diag.p_ext   = d.price;
