@@ -17,7 +17,7 @@ Fees add. Losses from re-pegging and the net move of the price subtract. In the 
 Fees and virtual price: yes, to within about a point and a half.² How far the pool sits from the market on a given day, and so what the LP share is worth that day: no. → sections 3.2, 3.3
 
 **3. Do fees pay for the loss to arbitrage, and is anything harvested on top?**
-Fees paid for it almost exactly, within about a point either way in all six pools. Nothing material was harvested on top.³ → section 3.4
+Fees covered 96% to 102% of it in the three legacy pools, so they paid for the loss and harvested nothing on top. In the younger May 2026 pools the cover was 106% to 125%, a surplus of 0.3 to 1.3 points.³ → section 3.4
 
 **4. How much of the result is due to mean reversion of the price?**
 One price history cannot tell. The two usual "shuffle the returns" tests give opposite signs. → section 4
@@ -30,7 +30,7 @@ No. With arbitrage as the only flow, the pool cannot beat the 50/50 hold on aver
 
 <sub>¹ Over the pool's life to 5 December 2026: fees +19.1, donations +4.2, re-peg loss booked −12.3 and not yet booked −12.9, net price move −10.2; total −12.2.
 ² With the real donations and parameter changes fed in. The exception is the legacy tBTC pool, whose fees the simulator puts 3.2 points low.
-³ Measured against BTC/USD. Against the wrapper tokens' own noisier prices, fees fall 1 to 5 points short.</sub>
+³ Fees divided by the loss to arbitrage at the pool's actual depth, measured against BTC/USD. Against the wrapper tokens' own noisier prices the cover is 74% to 87% (1 to 5 points short).</sub>
 
 All numbers are in **points: 100 × natural-log growth per LP share since the start of the window** (1 point ≈ 1%). Gains are positive and losses negative, except in columns explicitly named "loss" or "cost", where a positive number is a loss.
 
