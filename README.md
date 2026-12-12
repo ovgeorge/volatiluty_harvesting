@@ -10,14 +10,27 @@ This repository studies the six Yield Basis (YB) BTC/crvUSD pools on Ethereum, f
 
 ## The questions and the answers
 
-| # | Question | Answer | Where |
-|---|---|---|---|
-| 1 | When such a pool makes or loses money against a 50/50 hold, which parts are fees, donations, losses from re-pegging, and the price move itself? | This split is exact accounting and is computed day by day for every pool. Legacy WBTC pool at 5 December 2026: fees +19.1, donations +4.2, loss booked at re-pegs −12.3, unbooked loss −12.9, cost of the net price move −10.2; total −12.2 points. | 3.1 |
-| 2 | Does an arbitrage-only simulator reproduce what the pools did? | Fees and virtual price: yes, to within 0.3–1.6 points at the end, when the simulator is given the real donation flow and the real parameter changes. The one exception is the fees of the legacy tBTC pool, 3.2 short. The unbooked loss on a given day: no. | 3.2, 3.3 |
-| 3 | How much of the fee income is volatility harvesting, meaning fees that pay back the loss to arbitrage? | Against the BTC/USD price, fees on chain covered the depth-weighted arbitrage loss to within −0.7 to +1.3 points in all six pools. Against the wrapper's own price series fees fall 1 to 5 points short; that series has transient noise. | 3.4 |
-| 4 | How much of the result is due to mean reversion of the price? | Not identifiable from one price history. The two standard "shuffle the returns" tests give opposite signs for a concentrated pool (−7.5 and +7.0 points). | 4 |
-| 5 | Is all the swap flow arbitrage? | About nine tenths of legacy-pool swap fees came from swaps that closed a price gap. The simulator's ideal arbitrageur earns the WBTC and cbBTC legacy pools 1.0–1.5 points more than real gap-closing flow did. | 3.5 |
-| 6 | Can this simulator choose A and the fee? | No. With arbitrage as the only flow and a price without drift, the pool cannot beat the 50/50 hold on average; the best it can do is trade less. Choosing parameters needs a model of the other flow. | 5 |
+**1. Where does an LP's gain or loss against a 50/50 hold come from?**
+Fees and donations add. Losses from re-pegging and the net move of the price subtract. In the legacy WBTC pool fees brought +19 points and re-pegging losses took −25.¹ → [section 3.1](#31-the-accounting-split)
+
+**2. Does a simulator with arbitrageurs only reproduce the pools?**
+Fees and virtual price: yes, to within about a point and a half.² How far the pool sits from the market on a given day, and so what the LP share is worth that day: no. → sections 3.2, 3.3
+
+**3. Do fees pay for the loss to arbitrage, and is anything harvested on top?**
+Fees paid for it almost exactly, within about a point either way in all six pools. Nothing material was harvested on top.³ → section 3.4
+
+**4. How much of the result is due to mean reversion of the price?**
+One price history cannot tell. The two usual "shuffle the returns" tests give opposite signs. → section 4
+
+**5. Is the swap flow all arbitrage?**
+Mostly. About nine tenths of the legacy pools' swap fees came from swaps that closed a price gap. → section 3.5
+
+**6. Can this simulator choose A and the fee?**
+No. With arbitrage as the only flow, the pool cannot beat the 50/50 hold on average. Choosing parameters needs a model of the other flow. → section 5
+
+<sub>¹ Over the pool's life to 5 December 2026: fees +19.1, donations +4.2, re-peg loss booked −12.3 and not yet booked −12.9, net price move −10.2; total −12.2.
+² With the real donations and parameter changes fed in. The exception is the legacy tBTC pool, whose fees the simulator puts 3.2 points low.
+³ Measured against BTC/USD. Against the wrapper tokens' own noisier prices, fees fall 1 to 5 points short.</sub>
 
 All numbers are in **points: 100 × natural-log growth per LP share since the start of the window** (1 point ≈ 1%). Gains are positive and losses negative, except in columns explicitly named "loss" or "cost", where a positive number is a loss.
 
