@@ -2,16 +2,16 @@
 
 ![Where the LP's result came from: legacy WBTC pool on chain](docs/anatomy_legacy_wbtc_chain.png)
 
-*One Curve pool (WBTC/crvUSD, used by Yield Basis) over fourteen months, per pool LP share. Above zero: fees and donations received. Below zero: loss booked when the pool re-pegged, loss not yet booked, and what BTC's 60% fall cost a liquidity provider compared with holding the starting 50/50 basket. The thick line is the LP against that 50/50 hold; the dashed line is the pool's virtual price. On 1 November 2026 the LP was 7.5 points ahead of the 50/50 hold; five weeks and one fall later, 12.2 behind.*
+*One Curve pool (WBTC/crvUSD, used by Yield Basis) over fourteen months, per pool LP share. Above zero: fees, and donations (a transfer from YB's own interest payments, not income). Below zero: loss booked when the pool re-pegged, loss not yet booked, and what BTC's 60% fall cost a liquidity provider compared with holding the starting 50/50 basket. The thick line is the LP against that 50/50 hold; the dashed line is the pool's virtual price. On 1 November 2026 the LP was 7.5 points ahead of the 50/50 hold; five weeks and one fall later, 12.2 behind.*
 
 This repository studies the six Yield Basis (YB) BTC/crvUSD pools on Ethereum, from each pool's launch to 5 December 2026, with a simulator in which the only traders are arbitrageurs. It was written in December 2026. Everything on this page can be rebuilt with one command (section 7).
 
-**Scope.** "LP" here means a holder of the plain pool LP token. YB's leverage on top of the pool is outside this study. The simulator has no flow other than arbitrage.
+**Scope.** "LP" here means a holder of the plain pool LP token. YB's leverage on top of the pool is outside this study, with one consequence to keep in mind: the pool share's value includes the donations it received but not the interest that paid for them. The simulator has no flow other than arbitrage.
 
 ## The questions and the answers
 
 **1. Where does an LP's gain or loss against a 50/50 hold come from?**
-Fees and donations add. Losses from re-pegging and the net move of the price subtract. In the legacy WBTC pool fees brought +19 points and re-pegging losses took −25.¹ → [section 3.1](#31-the-accounting-split)
+Fees add. Losses from re-pegging and the net move of the price subtract. In the legacy WBTC pool fees brought +19 points and re-pegging losses took −25. Donations also raise the pool share (+4), but they are not income: YB pays them from the interest on its own crvUSD debt, so for a YB holder they are money moved from one pocket to the other.¹ → [section 3.1](#31-the-accounting-split)
 
 **2. Does a simulator with arbitrageurs only reproduce the pools?**
 Fees and virtual price: yes, to within about a point and a half.² How far the pool sits from the market on a given day, and so what the LP share is worth that day: no. → sections 3.2, 3.3
@@ -58,7 +58,7 @@ Skip this if you know how Curve cryptoswap pools work.
 
 **Virtual price and the fee counter.** The pool tracks its value per share measured at the price scale: the **virtual price**. A second on-chain number, `xcp_profit`, counts all fee income and never goes down. Virtual price growth is the fee counter's growth, plus donations, minus what re-pegs gave up.
 
-**Donations.** YB adds value to these pools continuously without receiving shares. The money comes from interest paid by YB's own position holders. For the pool it is extra budget for re-pegs.
+**Donations.** YB adds value to these pools continuously without receiving shares. The money is the interest on the crvUSD that YB borrows to lever its position, a cost borne by YB's own holders. So a donation is a transfer, not a return: it raises the value of the pool share by what the same holders paid as interest. We show donations as a separate line and never count them as earnings of the pool. They still matter for the pool's behaviour, because they are extra budget for re-pegs (section 3.2).
 
 **The two pool generations.**
 
