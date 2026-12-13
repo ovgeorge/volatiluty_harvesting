@@ -24,7 +24,7 @@ def style(a, dates=True):
 
 
 ser = pd.read_parquet(f"{T}/terms_daily_series.parquet")
-ser = ser[(ser.kind == "sched") & (ser.driver == "btc_usd")].copy()
+ser = ser[(ser.kind == "sched") & (ser.driver == "wrapper")].copy()
 ser["date"] = pd.to_datetime(ser.t, unit="s")
 
 
@@ -36,7 +36,7 @@ def S(pool, src):
 def anatomy(pool, title, fn):
     g = S(pool, "chain"); x = g.date
     fig, (a0, a1) = plt.subplots(2, 1, figsize=(11, 6.2), sharex=True, gridspec_kw=dict(height_ratios=[1, 2.6], hspace=0.08))
-    a0.plot(x, 100 * (np.exp(g.x) - 1), color=INK, lw=1.6); a0.set_ylabel("BTC price, % change\nsince pool launch"); style(a0)
+    a0.plot(x, 100 * (np.exp(g.x) - 1), color=INK, lw=1.6); a0.set_ylabel("WBTC price in crvUSD,\n% change since pool launch"); style(a0)
     a0.set_title(title, fontsize=12)
     F, D, R, O, H = [100 * g[k].values for k in ["F", "D", "R", "Open", "H"]]
     a1.fill_between(x, 0, F, color=BLUE, lw=0, label="fees earned")
@@ -56,7 +56,7 @@ anatomy("wbtc_v3", "Where the LP's result came from: May 2026 WBTC pool on chain
 
 # 2. four terms, chain against simulator
 TERMS = [("F", "Fees earned"), ("R", "Re-peg loss"), ("M1", "Net virtual price"), ("Open", "Open loss")]
-for pool, fn in [("wbtc_v21", "terms_legacy_wbtc_btc_usd.png"), ("wbtc_v3", "terms_may26_wbtc_btc_usd.png")]:
+for pool, fn in [("wbtc_v21", "terms_legacy_wbtc.png"), ("wbtc_v3", "terms_may26_wbtc.png")]:
     fig, ax = plt.subplots(1, 4, figsize=(13, 3.4), sharex=True)
     for a, (k, title) in zip(ax, TERMS):
         for src, c, lab, lw in [(SIM0[pool], AQUA, "simulator, no donations", 1.6), (SIM[pool], ORANGE, "simulator, with donations", 1.6), ("chain", BLUE, "on chain", 2)]:
@@ -68,9 +68,9 @@ for pool, fn in [("wbtc_v21", "terms_legacy_wbtc_btc_usd.png"), ("wbtc_v3", "ter
     fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(f"{OUT}/{fn}", dpi=140); plt.close(fig)
 
 # 3. which measures are stable across paths with the same volatility
-te = pd.read_parquet(f"{T}/sim_sched_terminal.parquet"); te = te[te.source == "btc_usd_12s"].copy()
+te = pd.read_parquet(f"{T}/sim_sched_terminal.parquet"); te = te[te.source != "btc_usd_12s"].copy()   # each pool on its own wrapper/crvUSD series
 te["pool"] = te.unit.str.replace("sched__", ""); te["Open"] = te.lnM1 - te.lnM3
-ch = pd.read_csv(f"{T}/terms_terminal.csv"); ch = ch[(ch.kind == "sched") & (ch.driver == "btc_usd") & (ch.src == "chain")].set_index("pool")
+ch = pd.read_csv(f"{T}/terms_terminal.csv"); ch = ch[(ch.kind == "sched") & (ch.driver == "wrapper") & (ch.src == "chain")].set_index("pool")
 MEAS = [("lnM2", "F", "Fees earned"), ("lnM1", "M1", "Net virtual price"), ("Open", "Open", "Open loss"), ("lnM3", "M3", "Marked gain")]
 fig, ax = plt.subplots(1, 4, figsize=(13, 3.8), sharey=True)
 rng = np.random.default_rng(0)
@@ -87,7 +87,7 @@ h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, loc="lower center", n
 fig.tight_layout(rect=(0, 0.08, 1, 1)); fig.savefig(f"{OUT}/measure_stability_across_paths.png", dpi=140); plt.close(fig)
 
 # 4. the shuffle test: two nulls, opposite answers
-nu = pd.read_csv(f"{T}/null_arms_life_by_seed.csv"); nu = nu[(nu.unit == "life__wbtc_v21") & (nu.source == "btc_usd_12s")]
+nu = pd.read_csv(f"{T}/null_arms_life_by_seed.csv"); nu = nu[(nu.unit == "life__wbtc_v21") & (nu.source == "wbtc_crvusd_12s")]
 fig, ax = plt.subplots(1, 2, figsize=(11, 3.6))
 for a, cid, title in [(ax[0], "cp|real|L|b0", "Constant product, no donations: the test behaves"), (ax[1], "A|real|L|b0", "Legacy WBTC parameters (A = 9), no donations: the two tests disagree")]:
     g = nu[nu.cid == cid]; p1 = 100 * g[g.arm == "P1"].lnM3; p2 = 100 * g[g.arm == "P2"].lnM3; p0 = 100 * g[g.arm == "P0"].lnM3.iloc[0]
@@ -103,7 +103,7 @@ for ver, c, lab in [("v21", BLUE, "legacy pools, A = 9"), ("v3", ORANGE, "May 20
     g = ser[ser.pool.str.endswith(ver)]
     a.scatter(100 * g.z, 100 * g.Open, s=5, color=c, alpha=0.5, lw=0, label=lab)
 a.set_xlabel("distance of market price from price scale, points (ln P/scale × 100)"); a.set_ylabel("open loss, points"); style(a, dates=False)
-a.set_title("Open loss against distance from the scale\n(one dot per pool, day and run: chain and every simulator variant, BTC/USD)"); a.legend(markerscale=3)
+a.set_title("Open loss against distance from the scale\n(one dot per pool, day and run: chain and every simulator variant)"); a.legend(markerscale=3)
 fig.tight_layout(); fig.savefig(f"{OUT}/open_loss_vs_distance.png", dpi=140); plt.close(fig)
 
 # 6. the November fall
@@ -120,7 +120,7 @@ ax[0, 0].set_ylabel("market price minus scale, points"); ax[1, 0].set_ylabel("op
 fig.tight_layout(); fig.savefig(f"{OUT}/november_fall_distance_and_open_loss.png", dpi=140); plt.close(fig)
 
 # 7. LP against HODL and against rebalancing rules (on chain)
-om = pd.read_csv(f"{T}/onchain_measures.csv"); om = om[(om.window == "life") & (om.driver == "btc_usd")].set_index("pool")
+om = pd.read_csv(f"{T}/onchain_measures.csv"); om = om[(om.window == "life") & (om.driver == "wrapper")].set_index("pool")
 rows = [("lnM4", "50/50 hold, never rebalanced"), ("lnM5_per30d", "rebalance monthly"), ("lnM5_per1w", "weekly"), ("lnM5_per1d", "daily"), ("lnM5_per4h", "every 4 h"), ("lnM5_per1h", "hourly"),
         ("lnM5_band10", "when 10 points off"), ("lnM5_band5", "5 points off"), ("lnM5_band2", "2 points off"), ("lnM5_band1", "1 point off"), ("lnM5_band0.5", "0.5 points off")]
 fig, ax = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)

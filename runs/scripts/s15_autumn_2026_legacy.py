@@ -7,7 +7,7 @@ Two tables:
      swaps, dollar volume, median swap, turnover (volume / pool value before each swap), swap fees in points,
      price-scale moves counted two ways (swaps that moved the scale; blocks in which the stored scale changed, which also
      catches moves at liquidity operations), median pool value, net LP deposits minus withdrawals.  Periods are UTC calendar days
- runs/tables/autumn_2026_legacy_dates.csv     per pool and date, chain and simulator (real parameters, daily donations, BTC/USD):
+ runs/tables/autumn_2026_legacy_dates.csv     per pool and date, chain and simulator (real parameters, daily donations, wrapper price in crvUSD):
      cumulative fees, re-peg loss, virtual price growth, market minus scale, open loss (points), and
      headroom = exp(virtual price growth) - (exp(fees) + 1)/2 in points: profit above the half the legacy rule reserves.
      Rows are the first stored daily snapshot on or after each date (about 14:39 UTC), not midnight
@@ -32,7 +32,7 @@ for pool in LEGACY:
                          n_blocks_scale_changed=len(eb), sum_abs_scale_change_pts=100 * eb.dls.abs().sum(),
                          median_pool_value_musd=g.pool_value_before_crvusd.median() / 1e6, net_lp_flow_musd=q.value_crvusd.sum() / 1e6))
 per = pd.DataFrame(rows); per.to_csv(f"{RUNS}/tables/autumn_2026_legacy_periods.csv", index=False, float_format="%.4g")
-d = pd.read_parquet(f"{RUNS}/tables/terms_daily_series.parquet"); d = d[(d.kind == "sched") & (d.driver == "btc_usd")].copy()
+d = pd.read_parquet(f"{RUNS}/tables/terms_daily_series.parquet"); d = d[(d.kind == "sched") & (d.driver == "wrapper")].copy()
 d["date"] = pd.to_datetime(d.t, unit="s"); d["headroom"] = np.exp(d.M1) - (np.exp(d.F) + 1) / 2
 rows = []
 for pool in LEGACY:

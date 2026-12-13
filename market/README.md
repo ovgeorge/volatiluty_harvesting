@@ -8,7 +8,7 @@
 |---|---|
 | wrapper | one of the three BTC tokens held by the pools: WBTC, cbBTC or tBTC |
 | wrapper series | the price of the wrapper in crvUSD (`wbtc_crvusd` and so on), in crvUSD per token; README.md calls it the wrapper own-price series |
-| `btc_usd` | BTC/USD, in US dollars; README.md uses it unless it says otherwise |
+| `btc_usd` | BTC/USD, in US dollars; README.md uses it only in labelled comparisons (its default is the wrapper series) |
 | slot, fresh, forward-filled | a slot is one 12-second step of the grid; it is fresh if an Ethereum block exists in it, and forward-filled (the previous price repeated) if not |
 | log return | ln(price at the end of a slot / price at its start), a plain fraction (0.01 is 1 point) |
 | RV | realized variance: the sum of squared log returns inside a calendar month at the stated sampling interval, annualised (a fraction of variance per year, not a volatility and not a percentage) |
