@@ -78,6 +78,8 @@ def run_task(unit, task, threads, workdir, outdir, binary=BIN, cfgs=None, write=
     bench = {k: v.value(idx) for k, v in fam.items()}
     cfgs = unit["configs"] if cfgs is None else cfgs
     wd = os.path.join(workdir, task["id"])
+    # optional cap on the arbitrageur's trade per 12 s step, as a fraction of the starting pool value (experiments only)
+    VOLUME = minisim_io.BIG_VOLUME if "VH_STEP_CAP" not in os.environ else 2 * float(os.environ["VH_STEP_CAP"]) * 2e7 / float(price[0])
     failed, rows = {}, [None] * len(cfgs)
     try:
         rows = list(minisim_io.simulate(t, price, cfgs, stride, wd, threads=min(threads, len(cfgs)), volume=VOLUME, tag="j", binary=binary))

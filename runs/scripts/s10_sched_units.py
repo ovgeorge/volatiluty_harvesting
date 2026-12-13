@@ -131,7 +131,7 @@ def main():
                                  n_schedule_entries=len(sched), lpf_base=base["lpf"], step_base=base["step"],
                                  boost_rate_base=boost0, boost_rate_flat=rate_flat if dv == "donflat" else np.nan))
         spec = {"D": 2e7, "common": {"adjustment_step": 0.006, "ma_half_time": 600, "gas_fee": 0, "n": 2, "log": 0,
-                                     "allowed_extra_profit": 1e-10, "ext_fee": 0.0}, "explicit": ex}
+                                     "allowed_extra_profit": 1e-10, "ext_fee": float(os.environ.get("VH_EXT_FEE_BP", "0")) / 1e4}, "explicit": ex}
         cfgs = cfgmod.expand(spec)
         unit = f"sched__{pool}"
         out = dict(unit=unit, pool=pool, window="life", kind="sched", start_ts=t0, end_ts=t1, sources=life["sources"], arms=ARMS,
