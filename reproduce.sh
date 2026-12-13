@@ -13,6 +13,12 @@ cd sim
 ./py -m pytest harness/tests -q
 ./py ../runs/scripts/s03_onchain.py --procs "$N"          # on-chain measures of every window
 ./py ../runs/scripts/s10_sched_units.py                    # configurations: parameter schedule and donation rates from chain data
+# finished simulator tasks are kept in runs/out_sched and skipped on a rerun; set them aside when the
+# configurations, the price series or the simulator patches have changed
+stamp=$(cat ../runs/units_sched/*.json patches/* UPSTREAM_COMMIT | sha256sum | cut -d' ' -f1)
+if [ -d ../runs/out_sched ] && [ "$(cat ../runs/out_sched/.inputs 2>/dev/null)" != "$stamp" ]; then
+    mv ../runs/out_sched "../runs/out_sched.old.$$"; fi
+mkdir -p ../runs/out_sched; echo "$stamp" > ../runs/out_sched/.inputs
 if [ "$MODE" = full ]; then ./py ../runs/scripts/s11_sched_sweep.py --procs "$N" --threads 1
 else cp ../runs/tables/sim_sched_terminal.parquet ../runs/tables/.stored_terminal.parquet
      ./py ../runs/scripts/s11_sched_sweep.py --procs "$N" --threads 1 --arms P0; fi

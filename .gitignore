@@ -22,3 +22,4 @@ runs/out_sched/
 market/*.npz
 onchain/*.parquet
 runs/logs/
+runs/out_sched.old.*/

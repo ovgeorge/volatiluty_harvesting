@@ -80,7 +80,7 @@ Checks of the runs themselves (`tables/sched_checks_*.csv`): parameters in force
 Compared all 86 numeric terminal columns (lnM1..lnM5, turnover, mean_fee, counts, reference estimates, `_u` columns, benchmarks) with `sim_terminal_life.parquet`:
 * stored configuration run with `sim/sched-minisim`: difference exactly 0 in every column; the same with `sim/patched-minisim`: exactly 0.
 * `A|real|L|donflat` of the scheduled units (no schedule): exactly 0.
-* The stored fee is 0.009999991046522626, not 0.01. With a flat 100 bp exactly (what an earlier plan had called the legacy realised fee) the run is different: lnM1 +1.703e-9, lnM2 +4.451e-8, lnM3/lnM4/lnM5_* about -7.39e-11, turnover -1.539e-5, n_trades +9, max_trade_notional -0.794; so the sweep uses the stored realized fee to stay on the stored row.
+* The stored fee is 0.009999991046522626, not 0.01. With a flat 100 bp exactly (what an earlier plan had called the legacy realised fee) the run is different: lnM1 +1.703e-9, lnM2 +4.451e-8, lnM3/lnM4/lnM5_* about -7.39e-11, turnover -1.539e-5, n_trades +9, max_trade_notional -0.794; so the sweep used the stored realized fee to stay on the stored row. **Changed on 13 December 2026:** the legacy configurations now charge exactly 100 bp, the contract's fee (`s10_sched_units.py`); the configuration name `A|real|L` is kept. With daily donations the WBTC run then ends with open loss 10.45 in place of 9.38 (README.md section 3.3); the numbers in this file predate the change.
 * c_local, c_bar, ref_c_kappa_window are NaN in both (no depth table for A = 9).
 
 ## 5. Things noticed

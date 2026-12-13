@@ -13,8 +13,8 @@ Configurations (cid = A|<fee variant>|<parameter set>|<donation variant>; curve 
     fee `nat`  R1 std_fee 146/170 bp fee_gamma 0.0542, R2 std_fee 128/328 bp fee_gamma 0.03, R3 flat 130 bp,
                R4 flat = realized volume-weighted fee of the regime (the oracle fee policy is not expressible),
     fee `real` flat realized volume-weighted fee of each regime, in every regime.
- Legacy pools: parameter set `L` (lp_profit_fraction 0.5, step cap 1e9, flat realized fee of the window = the stored
-    `A|real|L` fee), no schedule except for the donation variant.
+ Legacy pools: parameter set `L` (lp_profit_fraction 0.5, step cap 1e9, flat 100 bp = the contract's fee; the
+    configuration keeps the name `A|real|L`), no schedule except for the donation variant.
  Donation variants: b0 (none), donflat (one constant annual rate = life donation log growth / years, as the existing `don`
     arm), dondaily (rate changes at every UTC midnight: annual rate of a day = that day's donation log growth / (covered
     seconds / YEAR_S), donation log growth of an interval as common.donation_log_growth; days without donations: 0).
@@ -78,7 +78,9 @@ def main():
 
         # base run: the window's realized fee (stored `real` arm) / regime tables
         if ver_of(pool) == "v21":
-            real_bp = float(wl.realized_fee_bp)
+            # the legacy contract charges a flat 100 bp; the volume-weighted average computed from swaps
+            # (wl.realized_fee_bp, 99.9999 to 100.0000) differs from it only by rounding in the swap data
+            real_bp = 100.0
             regimes = [dict(k=0, t=t0, real_bp=real_bp, nat=("flat", 100.0), lpf=0.5, step=BIG_STEP)]
         else:
             rt = regime_table(pool)

@@ -169,7 +169,7 @@ Over these windows every rebalancing rule ended below the 50/50 hold, because it
 
 | Pool | Fees | Re-peg loss | Virtual price growth | Open loss |
 |---|---:|---:|---:|---:|
-| WBTC legacy | −1.2 (0.8) | −0.1 (0.4) | −1.1 (0.4) | −3.5 (0.8) |
+| WBTC legacy | −1.4 (0.8) | −0.5 (0.4) | −1.0 (0.4) | −2.5 (0.8) |
 | cbBTC legacy | −1.2 (0.8) | −0.3 (0.4) | −0.9 (0.4) | −3.0 (0.8) |
 | tBTC legacy | −3.2 (0.9) | −1.6 (0.4) | −1.6 (0.5) | +5.1 (0.5) |
 | WBTC May 2026 | −0.4 (0.3) | −0.3 (0.3) | −0.1 (0.1) | −3.2 (0.4) |
@@ -181,7 +181,7 @@ Reading it:
 - **Fees and virtual price.** The root-mean-square difference is under a point, and the end values are 0.1 to 1.6 points apart. The exception is the fees of the legacy tBTC pool, 3.2 short; that gap is largest at the end date. This comparison is against BTC/USD; driven by the wrapper price the May 2026 WBTC simulator earns 1.2 less in fees. Donations are an input to the simulator, so their agreement is not a result. Fees here are the fee counter; against swap fees only, the legacy tBTC simulator is 1.6 short.
 - **Re-peg loss.** Within 0.7 points, except legacy tBTC (1.6 low).
 - **Open loss.** Close for most of the life (root-mean-square 0.4 to 1.2), far apart at the end. Section 3.3.
-- **The three legacy simulator runs are nearly one experiment.** They share the BTC/USD path and the parameters, and differ in the donation series, by under a minute in start time, and in the seventh digit of the fee. Their agreement with each other is not three confirmations.
+- **The three legacy simulator runs are nearly one experiment.** They share the BTC/USD path and the parameters, and differ only in the donation series and by under a minute in start time. Their agreement with each other is not three confirmations.
 - **A correction made on 12 December 2026.** An earlier version of the May 2026 runs applied the reserved-profit fraction in force to the pool's whole profit history; the contract applies it to each piece of profit as it is earned. An outside audit found this. With the contract's rule the simulated May 2026 re-peg loss rose by 0.7 to 0.8 points and came within 0.7 of the chain (before: 0.7 to 1.4 low).
 
 **Donations change the pool's behaviour, they are not just added to the result.** Legacy WBTC pool:
@@ -189,10 +189,10 @@ Reading it:
 | | Fees | Donations | Re-peg loss | Virtual price growth | Open loss | Average distance from scale (points) |
 |---|---:|---:|---:|---:|---:|---:|
 | Simulator, no donations | 12.76 | 0 | 5.66 | 7.10 | 13.45 | 17.3 |
-| Simulator | 17.85 | 4.19 | 12.21 | 9.83 | 9.38 | 7.9 |
+| Simulator | 17.65 | 4.19 | 11.83 | 10.01 | 10.45 | 8.0 |
 | Chain | 19.06 | 4.19 | 12.28 | 10.97 | 12.93 | 8.0 |
 
-On the real price path, adding 4.2 points of donations let the simulated pool spend 6.6 more on re-pegs, stay twice as close to the market, and earn 5.1 more in fees. This is one path. On the 64 random-sign paths of section 3.3 donations raised fees in most runs for the legacy pools (44 to 52 of 64, by 1.2 to 2.2 at the median) and lowered them slightly in most runs for the May 2026 pools (42 to 48 of 64, by 0.1 to 0.2 at the median), where donations are a tenth as large. The chain row is consistent with the legacy result but is not a test of it: there is no on-chain pool without donations to compare.
+On the real price path, adding 4.2 points of donations let the simulated pool spend 6.2 more on re-pegs, stay twice as close to the market, and earn 4.9 more in fees. This is one path. On the 64 random-sign paths of section 3.3 donations raised fees in most runs for the legacy pools (43 to 52 of 64, by 1.2 to 2.1 at the median) and lowered them slightly in most runs for the May 2026 pools (42 to 48 of 64, by 0.1 to 0.2 at the median), where donations are a tenth as large. The chain row is consistent with the legacy result but is not a test of it: there is no on-chain pool without donations to compare.
 
 ### 3.3 The open loss depends on the day you stop
 
@@ -216,7 +216,7 @@ The gap between simulator and chain in open loss also comes from these weeks:
 
 | Pool | Market minus scale on 1 Nov, chain | Same, simulator | Open loss at the end, chain | Same, simulator |
 |---|---:|---:|---:|---:|
-| WBTC legacy | +1.2 | +8.6 | 12.9 | 9.4 |
+| WBTC legacy | +1.2 | +8.5 | 12.9 | 10.4 |
 | cbBTC legacy | +0.9 | +9.0 | 13.5 | 10.4 |
 | tBTC legacy | +8.0 | +8.6 | 4.3 | 9.5 |
 | WBTC May 2026 | +7.6 | +6.2 | 5.9 | 2.6 |
@@ -225,7 +225,7 @@ The gap between simulator and chain in open loss also comes from these weeks:
 
 ("Market minus scale" is 100 × ln(market price / price scale).)
 
-In the simulator the scale sat 6 to 9 points below the market on 1 November, so the fall first closed that gap and only then opened one on the other side. Three chain pools (WBTC and cbBTC legacy, cbBTC May 2026) entered the fall within about a point of the market; the other three entered where the simulator did. At the end the chain carried 3 to 6 points more open loss than the simulator in five pools, and 5 points less in legacy tBTC.
+In the simulator the scale sat 6 to 9 points below the market on 1 November, so the fall first closed that gap and only then opened one on the other side. Three chain pools (WBTC and cbBTC legacy, cbBTC May 2026) entered the fall within about a point of the market; the other three entered where the simulator did. At the end the chain carried 2.5 to 6.4 points more open loss than the simulator in five pools, and 5 points less in legacy tBTC.
 
 **How the legacy positions came to differ by 1 November.** In early October all three legacy pools, and the simulator, sat 15 to 20 points below the market. During October:
 
@@ -234,7 +234,7 @@ In the simulator the scale sat 6 to 9 points below the market on 1 November, so 
 | WBTC, chain | 0.69 | 174, 12.8 points | +14.9 → +1.2 |
 | cbBTC, chain | 0.62 | 52, 8.5 points | +15.3 → +0.9 |
 | tBTC, chain | 0.41 | 1, 3.1 points | +18.8 → +8.0 |
-| Simulator (WBTC run) | 0.36 | 1, 3.3 points | +19.6 → +8.6 |
+| Simulator (WBTC run) | 0.36 | 1, 3.3 points | +19.5 → +8.5 |
 
 October was quiet (BTC's net move was 8 log points), so an arbitrage-only pool earned little. The WBTC and cbBTC pools on chain earned 1.9 and 1.7 times the simulator's fees that month and re-pegged many times; the tBTC pool earned about what the simulator did, re-pegged once like the simulator, and ended October where the simulator did. This fits the reading that fee income the arbitrage-only model lacks paid for the extra re-pegs. It is an association across three pools in one month, not a test: we did not replay those swaps through the simulator (open question 4).
 
@@ -252,7 +252,7 @@ A possible mechanism, which these data do not isolate: a pool near its scale is 
 
 Numbers: `runs/tables/autumn_2026_legacy_periods.csv` and `autumn_2026_legacy_dates.csv`.
 
-**The end state is fragile in the simulator too.** Three examples. Driven by the wrapper price in place of BTC/USD, the May 2026 WBTC simulator ends with open loss 9.1, not 2.6, so it is below the chain (5.9) on one price series and above it on the other. Charging the legacy WBTC simulator exactly 1.00% in place of the 0.9999991% average computed from the swaps (a difference in the seventh digit) moves its open loss at the end from 9.4 to 10.4 and its result against the 50/50 hold by 0.9 points (found by the audit of 12 December 2026, which also notes that the simulator rounds the price oracle's averaging time to ten minutes). Feed the May 2026 WBTC simulator the same total donations at a constant rate, not day by day, and its open loss at the end is 8.3 against 2.6 (the chain: 5.9). For legacy WBTC the same change moves it from 9.4 to 10.5.
+**The end state is fragile in the simulator too.** Three examples. Driven by the wrapper price in place of BTC/USD, the May 2026 WBTC simulator ends with open loss 9.1, not 2.6, so it is below the chain (5.9) on one price series and above it on the other. Until 13 December 2026 the legacy simulator runs charged the average fee computed from the swaps, 0.9999991% for WBTC, in place of the contract's 1.00%. Switching to the contract's value, a change in the seventh digit, moved the legacy WBTC open loss at the end from 9.4 to 10.4 and its result against the 50/50 hold by 0.9 points; the two runs part on 13 November, during the fall. (The audit of 12 December 2026 found this; it also notes that the simulator rounds the price oracle's averaging time to ten minutes.) Feed the May 2026 WBTC simulator the same total donations at a constant rate, not day by day, and its open loss at the end is 8.3 against 2.6 (the chain: 5.9).
 
 **Across alternative paths.** Each grey dot below is the simulator on a path with exactly the same 12-second return sizes as the real one but random signs: the same volatility, a different direction. Orange is the simulator on the real path, blue the chain.
 
@@ -294,14 +294,14 @@ A separate study classified every swap by where the outside price stood just bef
 
 | Pool | Outside price beyond the band in the swap's direction ("closes a gap") | Inside the band | Wrong side | Band unknown | Total swap fees | Simulator fees |
 |---|---:|---:|---:|---:|---:|---:|
-| WBTC legacy | 16.38 | 1.67 | 0.41 | – | 18.46 | 17.85 |
+| WBTC legacy | 16.38 | 1.67 | 0.41 | – | 18.46 | 17.65 |
 | cbBTC legacy | 16.52 | 1.54 | 0.29 | – | 18.35 | 17.51 |
 | tBTC legacy | 17.68 | 1.34 | 0.20 | – | 19.21 | 17.64 |
 | WBTC May 2026 | 3.53 | 0.53 | 0.06 | 1.35 | 5.47 | 5.69 |
 | cbBTC May 2026 | 4.49 | 0.64 | 0.06 | 0.96 | 6.15 | 5.69 |
 | tBTC May 2026 | 3.60 | 0.35 | 0.02 | 1.15 | 5.13 | 5.81 |
 
-- In the legacy pools 89–92% of swap fees came from gap-closing swaps. The simulator's ideal arbitrage earns 1.0–1.5 points more than that for WBTC and cbBTC and the same for tBTC.
+- In the legacy pools 89–92% of swap fees came from gap-closing swaps. The simulator's ideal arbitrage earns 1.0–1.3 points more than that for WBTC and cbBTC and the same for tBTC.
 - The class says where the outside price stood before the swap. It does not say who traded or whether the trade was profitable. Some swaps in the first class overshoot: counting only those that ended nearer the outside price, the legacy share is 86% to 88% (computed by the audit from the per-swap data).
 - "Inside the band" is not proof of non-arbitrage flow: the class depends on which second's outside price is used, and a twelve-second mismatch moves swaps between classes.
 - For the May 2026 pools 16% to 25% of fees is unclassified, so no split is claimed there.
@@ -338,7 +338,7 @@ Three further versions (shuffling or sign-flipping blocks of 5 minutes to 7 days
 ## 5. What follows, and what is open
 
 - **Use the accounting split, not counterfactual paths, to describe a pool's history.** It needs no model. Two of its terms are remainders, so read "re-peg loss" and "open loss" as defined in section 3.1.
-- **The arbitrage-only simulator is usable for fees, re-peg spending and virtual price** of these pools, provided it is given the real donation flow and parameter history. Known misses: legacy tBTC fees (3.2 short) and re-peg loss (1.6 low). It is a retrospective replay with approximations: average fees computed after the fact, a rounded oracle averaging time, and no policy contract for the May 2026 pools.
+- **The arbitrage-only simulator is usable for fees, re-peg spending and virtual price** of these pools, provided it is given the real donation flow and parameter history. Known misses: legacy tBTC fees (3.2 short) and re-peg loss (1.6 low). It is a retrospective replay with approximations: for the May 2026 pools average fees computed after the fact where the fee policy cannot be expressed, a rounded oracle averaging time, and no policy contract for the May 2026 pools.
 - **It did not reproduce the marked value at the end date** in any of the six pools (3 to 6 points off in open loss), and across paths that value varies by many points.
 - **It cannot choose A or the fee for an LP's return.** In the model every trade the pool makes is one an arbitrageur chose because it was profitable after the fee. If the price in dollars has no drift, the pool's expected dollar value therefore cannot exceed that of holding its starting assets; fees only narrow the gap. (Donations are left out of this statement, and expected log return is a different measure.) The simulator can rank parameter sets by fees or virtual price growth in the model, but an optimum for the LP needs the flow that is not arbitrage, how that flow responds to depth and fee, and a statement of what the LP is paid for.
 - **RV/8 is not a ceiling on virtual price growth.** For a concentrated pool the yardstick for fees is depth-weighted RV/8, and virtual price growth can exceed RV/8 without any harvesting, because virtual price ignores the open loss. (Marked gain can exceed RV/8 too on a single path, by up to 30% in our constant-product runs.)
@@ -521,7 +521,7 @@ For the end-of-window marked value, yes, and the page no longer says it. For fee
 In the simulator on the real path, adding donations raised legacy fees by 5 points, with the pool staying twice as near the market. Across random-sign paths the effect is positive in most runs for the legacy pools and slightly negative in most for the May 2026 pools, so it is not a general law of the model. On chain there is no pool without donations to compare.
 
 **What does `reproduce.sh` not verify?**
-The inputs (price series and decoded pool tables are taken as given, with checksums), the wide sweep behind section 4, the synthetic-path checks, the per-pool flow totals of section 3.5, and the on-chain check of the donation source. The table in section 7 lists each.
+The inputs (price series and decoded pool tables are taken as given, with checksums), the wide sweep behind section 4 (run before 13 December 2026 with the averaged legacy fee of 0.9999991%; its real-path row is the same to two decimals at 1.00%, the random draws were not repeated), the synthetic-path checks, the per-pool flow totals of section 3.5, and the on-chain check of the donation source. The table in section 7 lists each.
 
 **Are donations really paid by the same people who receive them?**
 Almost entirely. Checked on chain on 12 December 2026, twice and independently: per pool, YB's donations equal the interest collected from the YB position's own debt to the last unit; all but five of 82,529 donations pay out a collection made in the same transaction, and the five pay out an earlier one; the only other donation in six pools is a single one of 10⁻¹⁸ crvUSD. Outside LPs received at most about 0.1% of donations (0.002% to 0.13%, depending on whether the pool's own unreleased donation shares are counted in the supply). The interest rate is set by YB's admin, not by a market. Within a legacy pool, which two YB vaults share, 81% to 92% of what the older, smaller vault pays comes back to it directly, and the rest goes to the other vault's holders; that vault pays into the same pool, so counting both directions the older vault receives about as much as it pays. These are allocations by share at the time of each donation; actual receipts through the seven-day release were not tracked. The scripts and tables of this check are not in the repository.
